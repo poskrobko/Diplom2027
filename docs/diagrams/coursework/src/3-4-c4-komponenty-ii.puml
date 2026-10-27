@@ -1,0 +1,39 @@
+@startuml 3-4-c4-komponenty-ii
+' C4, уровень 3: компоненты интеллектуального сервиса — курсовая редакция
+!include <C4/C4_Component>
+!include ../../common/c4style.iuml
+LAYOUT_TOP_DOWN()
+
+Container_Ext(api, "Сервер", "единственный клиент")
+
+Boundary(ai, "Интеллектуальный сервис (FastAPI)", "контейнер") {
+  Component(routers, "Роутеры /v1", "app/routers", "health, methods, rank, embed, match/groups, match/items, profile/parse")
+  Component(sec, "Проверка токена", "app/security.py", "X-Service-Token, hmac.compare_digest")
+  Component(reg, "Реестр методов МПР", "app/methods/registry.py", "register(code, name, flag); загрузка модулей по флагам")
+  Component(topsis, "TOPSIS", "app/methods/topsis.py", "NumPy: нормализация, A+, A−, D±, C, вклады")
+  Component(parse, "Разбор текста", "services/parse_profile, profile_schema", "Промпт, JSON-схема, проверка, обоснованность, гибридный режим, повтор")
+  Component(match, "Сопоставление интересов", "services/matching, embedding", "Косинусная близость, среднее top-k")
+  Component(fb, "Резервные алгоритмы", "app/fallback", "keyword_parser, keyword_similarity, стеммер Портера")
+  Component(res, "Устойчивость", "app/resilience", "Выключатель (3 ошибки / 30 с), LRU-кэш с TTL")
+  Component(llm, "Адаптер LLM", "app/llm", "LLMProvider: OllamaProvider, OpenAICompatibleProvider")
+  Component(emb, "Адаптер эмбеддингов", "app/embeddings", "EmbeddingProvider: Ollama /api/embed, L2-нормализация")
+  Component(prm, "Промпты", "app/prompts", "parse_profile_v1.md, версия в meta")
+}
+System_Ext(ollama, "Ollama", "qwen3:4b, bge-m3")
+
+Rel(api, routers, "HTTP, JSON")
+Rel_L(routers, sec, "")
+Rel(routers, reg, "rank")
+Rel(reg, topsis, "")
+Rel(routers, parse, "profile/parse")
+Rel(routers, match, "match, embed")
+Rel(parse, prm, "")
+Rel(parse, res, "")
+Rel(match, res, "")
+Rel(parse, fb, "при отказе")
+Rel(match, fb, "при отказе")
+Rel(parse, llm, "chat_json")
+Rel(match, emb, "embed")
+Rel(llm, ollama, "/api/chat")
+Rel(emb, ollama, "/api/embed")
+@enduml

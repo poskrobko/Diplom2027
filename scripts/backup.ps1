@@ -12,8 +12,7 @@ try {
     Write-Step 'Резервное копирование БД'
     Push-Location (Join-Path $Root 'backend')
     try {
-        & (Join-Path $Root 'backend\.venv\Scripts\python.exe') -m app.cli backup
-        if ($LASTEXITCODE -ne 0) { throw 'Резервное копирование завершилось с ошибкой' }
+        if ((Invoke-Native (Join-Path $Root 'backend\.venv\Scripts\python.exe') @('-m', 'app.cli', 'backup')) -ne 0) { throw 'Резервное копирование завершилось с ошибкой' }
     } finally { Pop-Location }
     Write-Ok 'Копия сохранена в каталоге backups\'
     if (-not $wasRunning -and -not $KeepRunning) { Stop-PgCluster }

@@ -63,6 +63,7 @@ function Start-OllamaIfNeeded {
 }
 
 function Ensure-OllamaModels {
+    $ErrorActionPreference = 'Continue'
     $vars = Import-DotEnv
     $o = Find-Ollama
     $have = (& $o list) -join "`n"
@@ -72,8 +73,8 @@ function Ensure-OllamaModels {
         if ($name -notmatch ':') { $name = "${name}:latest" }
         if ($have -match [regex]::Escape($name)) { Write-Ok "Модель $m загружена"; continue }
         Write-Step "Загрузка модели $m (однократно, может занять несколько минут)"
-        & $o pull $m
-        if ($LASTEXITCODE -ne 0) { throw "Не удалось загрузить модель $m" }
+        $code = Invoke-Native $o @('pull', $m)
+        if ($code -ne 0) { throw "Не удалось загрузить модель $m" }
     }
 }
 
@@ -105,7 +106,7 @@ function Stop-Caddy {
     if (-not (Test-ProcessAlive 'caddy')) { return }
     $caddy = Find-Caddy
     Write-Step 'Остановка Caddy'
-    if ($caddy) { & $caddy stop --address 127.0.0.1:2019 *> $null }
+    if ($caddy) { Invoke-Native $caddy @('stop', '--address', '127.0.0.1:2019') -Quiet | Out-Null }
     Start-Sleep -Milliseconds 800
     Stop-SavedProcess 'caddy'
 }

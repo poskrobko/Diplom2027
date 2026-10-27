@@ -1,0 +1,44 @@
+@startuml 3-3-c4-komponenty-servera
+' C4, уровень 3: компоненты сервера — курсовая редакция
+!include <C4/C4_Component>
+!include ../../common/c4style.iuml
+LAYOUT_TOP_DOWN()
+
+Container_Ext(spa, "Клиентская часть", "через Caddy, /api/*")
+
+Boundary(api, "Сервер (FastAPI)", "контейнер") {
+  Component(routers, "Роутеры API", "app/api/*", "system, auth, reference, catalog, kb, profiles, recommendations, selections, admin")
+  Component(sec, "Безопасность", "app/security", "Argon2id, JWT + refresh, AES-256-GCM, require_role, ограничение попыток входа")
+  Component(prof, "Профили", "services/profiles, profile_parsing", "Проверка и сохранение профиля, снимок профиля, дополнение черновика умолчаниями")
+  Component(rec, "Подбор уровня 1", "services/recommendation, constraints, criteria_values, matrix", "Фильтрация, расчёт критериев, матрица, сохранение запуска")
+  Component(city, "Подбор уровня 2", "services/city_recommendation", "Ранжирование отелей, отбор достопримечательностей, стоимость")
+  Component(sel, "Подборки и обоснование", "services/selections, explanation", "Сохранение подборки, шаблонное обоснование")
+  Component(kb, "База знаний", "services/catalog, embeddings, seed", "Каталог, CRUD, архивирование, векторы")
+  Component(adm, "Обслуживание", "services/backup, cli", "Резервное копирование, восстановление, миграции, демо-данные")
+  Component(aic, "Клиент ИИ-сервиса", "app/ai_client.py", "X-Service-Token, тайм-ауты, повтор, запись ai_call_log")
+  Component(feat, "Флаги и реестр", "app/features", "EDITION, FEATURE_<ИМЯ>, подключение дипломных роутеров")
+  Component(orm, "Модели данных", "app/models, Alembic", "SQLAlchemy 2 (async), миграции cw0001")
+}
+ContainerDb(db, "PostgreSQL 17", "tourpodbor")
+Container_Ext(ai, "Интеллектуальный сервис", "/v1")
+
+Rel(spa, routers, "REST, JSON")
+Rel(routers, sec, "Зависимости require_role")
+Rel(routers, prof, "")
+Rel(routers, rec, "")
+Rel(routers, city, "")
+Rel(routers, sel, "")
+Rel(routers, kb, "")
+Rel(routers, adm, "")
+Rel_L(routers, feat, "")
+Rel(rec, aic, "rank, match/groups")
+Rel(city, aic, "rank, match/items")
+Rel(prof, aic, "profile/parse")
+Rel(kb, aic, "embed")
+Rel(aic, ai, "HTTP, X-Service-Token")
+Rel(prof, orm, "")
+Rel(rec, orm, "")
+Rel(sel, orm, "")
+Rel(kb, orm, "")
+Rel(orm, db, "asyncpg")
+@enduml

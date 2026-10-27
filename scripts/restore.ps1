@@ -22,8 +22,7 @@ try {
     Start-PgCluster
     Push-Location (Join-Path $Root 'backend')
     try {
-        & (Get-VenvPython 'backend') -m app.cli restore --file $path --yes
-        if ($LASTEXITCODE -ne 0) { throw 'Восстановление завершилось с ошибкой' }
+        if ((Invoke-Native (Get-VenvPython 'backend') @('-m', 'app.cli', 'restore', '--file', $path, '--yes')) -ne 0) { throw 'Восстановление завершилось с ошибкой' }
     } finally { Pop-Location }
     Write-Ok 'База восстановлена. Запустите систему: start.cmd'
 } catch {

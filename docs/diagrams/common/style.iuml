@@ -45,3 +45,57 @@ skinparam legend {
 skinparam stereotype {
   CBackgroundColor #FFFFFF
 }
+skinparam note {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+}
+skinparam artifact {
+  BorderColor #000000
+  BackgroundColor #FFFFFF
+}
+skinparam folder {
+  BorderColor #000000
+  BackgroundColor #FFFFFF
+}
+skinparam entity {
+  BorderColor #000000
+  BackgroundColor #FFFFFF
+}
+skinparam class {
+  BorderColor #000000
+  BackgroundColor #FFFFFF
+  HeaderBackgroundColor #FFFFFF
+}
+skinparam activity {
+  BorderColor #000000
+  BackgroundColor #FFFFFF
+  DiamondBorderColor #000000
+  DiamondBackgroundColor #FFFFFF
+}
+skinparam partition {
+  BorderColor #000000
+}
+skinparam swimlane {
+  BorderColor #000000
+  TitleFontStyle bold
+}
+skinparam sequence {
+  ParticipantBorderColor #000000
+  ParticipantBackgroundColor #FFFFFF
+  ActorBorderColor #000000
+  ActorBackgroundColor #FFFFFF
+  LifeLineBorderColor #000000
+  LifeLineBackgroundColor #FFFFFF
+  BoxBorderColor #000000
+  BoxBackgroundColor #FFFFFF
+  GroupBorderColor #000000
+  GroupBackgroundColor #FFFFFF
+  DividerBackgroundColor #FFFFFF
+  ReferenceBackgroundColor #FFFFFF
+}
+skinparam state {
+  BorderColor #000000
+  BackgroundColor #FFFFFF
+  StartColor #000000
+  EndColor #000000
+}

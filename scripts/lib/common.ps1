@@ -18,6 +18,22 @@ function Write-Ok([string]$Text) { Write-Host "    [OK] $Text" -ForegroundColor 
 function Write-Warn2([string]$Text) { Write-Host "    [!] $Text" -ForegroundColor Yellow }
 function Write-Fail([string]$Text) { Write-Host "    [ОШИБКА] $Text" -ForegroundColor Red }
 
+# Запуск внешней программы с выводом в консоль. Успех определяется только кодом возврата:
+# Windows PowerShell 5.1 при ErrorActionPreference=Stop считает ошибкой любую строку в stderr
+# (так пишут журналы alembic, pip, npm), поэтому stderr превращается в обычный текст.
+function Invoke-Native([string]$Exe, [string[]]$ArgList, [switch]$Quiet) {
+    $ErrorActionPreference = 'Continue'
+    if ($Quiet) {
+        & $Exe @ArgList *> $null
+    } else {
+        & $Exe @ArgList 2>&1 | ForEach-Object {
+            if ($_ -is [System.Management.Automation.ErrorRecord]) { Write-Host "    $($_.Exception.Message)" -ForegroundColor DarkGray }
+            else { Write-Host "    $_" -ForegroundColor DarkGray }
+        }
+    }
+    return $LASTEXITCODE
+}
+
 function Ensure-Dir([string]$Path) {
     if (-not (Test-Path $Path)) { New-Item -ItemType Directory -Force -Path $Path | Out-Null }
 }

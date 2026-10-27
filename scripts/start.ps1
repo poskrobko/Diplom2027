@@ -29,8 +29,7 @@ try {
     Write-Step 'Проверка векторов базы знаний'
     Push-Location (Join-Path $Root 'backend')
     try {
-        & (Get-VenvPython 'backend') -m app.cli embeddings-rebuild --only-stale
-        if ($LASTEXITCODE -ne 0) { Write-Warn2 'Векторы не пересчитаны — подбор будет работать в упрощённом режиме сопоставления интересов' }
+        if ((Invoke-Native (Get-VenvPython 'backend') @('-m', 'app.cli', 'embeddings-rebuild', '--only-stale')) -ne 0) { Write-Warn2 'Векторы не пересчитаны — подбор будет работать в упрощённом режиме сопоставления интересов' }
     } finally { Pop-Location }
 
     Start-Caddy
@@ -40,8 +39,7 @@ try {
     if ((Test-Path $trustWanted) -and -not (Test-Path $trusted)) {
         Write-Step 'Установка сертификата Caddy в хранилище пользователя (подтвердите в окне Windows)'
         $env:XDG_DATA_HOME = (Join-Path $Runtime 'caddy-data')
-        & (Find-Caddy) trust --address 127.0.0.1:2019
-        if ($LASTEXITCODE -eq 0) { Set-Content -Path $trusted -Value '1' -Encoding ASCII; Write-Ok 'Сертификат установлен' }
+        if ((Invoke-Native (Find-Caddy) @('trust', '--address', '127.0.0.1:2019')) -eq 0) { Set-Content -Path $trusted -Value '1' -Encoding ASCII; Write-Ok 'Сертификат установлен' }
     }
 
     $url = "https://localhost:$($vars['CADDY_PORT'])"

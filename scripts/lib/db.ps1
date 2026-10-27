@@ -15,6 +15,7 @@ function Get-PgEnv {
 }
 
 function Test-PgRunning {
+    $ErrorActionPreference = 'Continue'
     $bin = Find-PgBin
     if (-not $bin -or -not (Test-Path (Join-Path $PgData 'PG_VERSION'))) { return $false }
     & (Join-Path $bin 'pg_ctl.exe') status -D $PgData *> $null
@@ -22,6 +23,7 @@ function Test-PgRunning {
 }
 
 function Invoke-PgSql([string]$Sql, [string]$Database = 'postgres') {
+    $ErrorActionPreference = 'Continue'
     $bin = Find-PgBin
     $pg = Get-PgEnv
     $env:PGPASSWORD = $pg.SuperPassword
@@ -33,6 +35,7 @@ function Invoke-PgSql([string]$Sql, [string]$Database = 'postgres') {
 }
 
 function Initialize-PgCluster {
+    $ErrorActionPreference = 'Continue'
     $bin = Find-PgBin
     if (-not $bin) { throw 'Не найдены программы PostgreSQL (pg_ctl.exe). Установите PostgreSQL 17.' }
     if (Test-Path (Join-Path $PgData 'PG_VERSION')) { Write-Ok 'Кластер БД уже создан'; return }
@@ -85,6 +88,7 @@ function Start-PgCluster {
 # Безопасная остановка: smart (ждём отключения клиентов), затем fast (корректное завершение с контрольной точкой).
 # Режим immediate и принудительное завершение процесса не используются.
 function Stop-PgCluster {
+    $ErrorActionPreference = 'Continue'
     if (-not (Test-PgRunning)) { Write-Ok 'PostgreSQL не запущен'; return }
     $bin = Find-PgBin
     $ctl = Join-Path $bin 'pg_ctl.exe'

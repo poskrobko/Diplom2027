@@ -1,0 +1,22 @@
+' Монохромный стиль C4-PlantUML для «ТурПодбор» (подписи — на русском, стереотипы скрыты)
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+skinparam dpi 200
+skinparam shadowing false
+skinparam backgroundColor #FFFFFF
+skinparam ArrowColor #000000
+skinparam ArrowFontColor #000000
+skinparam ArrowFontSize 12
+HIDE_STEREOTYPE()
+UpdateElementStyle("person", $bgColor="#FFFFFF", $fontColor="#000000", $borderColor="#000000")
+UpdateElementStyle("external_person", $bgColor="#FFFFFF", $fontColor="#000000", $borderColor="#000000")
+UpdateElementStyle("system", $bgColor="#FFFFFF", $fontColor="#000000", $borderColor="#000000")
+UpdateElementStyle("external_system", $bgColor="#EDEDED", $fontColor="#000000", $borderColor="#000000")
+UpdateElementStyle("container", $bgColor="#FFFFFF", $fontColor="#000000", $borderColor="#000000")
+UpdateElementStyle("external_container", $bgColor="#EDEDED", $fontColor="#000000", $borderColor="#000000")
+UpdateElementStyle("component", $bgColor="#FFFFFF", $fontColor="#000000", $borderColor="#000000")
+UpdateElementStyle("external_component", $bgColor="#EDEDED", $fontColor="#000000", $borderColor="#000000")
+UpdateBoundaryStyle($bgColor="#FFFFFF", $fontColor="#000000", $borderColor="#000000")
+UpdateRelStyle($textColor="#000000", $lineColor="#000000")
+AddElementTag("new", $bgColor="#F5DD61", $fontColor="#000000", $borderColor="#000000")
+AddRelTag("new", $textColor="#000000", $lineColor="#B08800", $lineStyle=DashedLine())

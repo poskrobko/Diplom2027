@@ -21,16 +21,14 @@ function Ensure-Venv([string]$Service, [string]$Python) {
     $venvPy = Get-VenvPython $Service
     if (-not (Test-Path $venvPy)) {
         Write-Step "Создание окружения Python: $Service"
-        & $Python -m venv (Join-Path $dir '.venv')
-        if ($LASTEXITCODE -ne 0) { throw "Не удалось создать окружение $Service\.venv" }
+        if ((Invoke-Native $Python @('-m', 'venv', (Join-Path $dir '.venv'))) -ne 0) { throw "Не удалось создать окружение $Service\.venv" }
     }
     $req = Join-Path $dir 'requirements.txt'
     $stamp = Join-Path $dir '.venv\.requirements.sha256'
     $hash = Get-FileHashText $req
     if ((Test-Path $stamp) -and ((Get-Content $stamp -Raw).Trim() -eq $hash)) { Write-Ok "Зависимости $Service актуальны"; return }
     Write-Step "Установка зависимостей: $Service"
-    & $venvPy -m pip install --disable-pip-version-check -q -r $req
-    if ($LASTEXITCODE -ne 0) { throw "Не удалось установить зависимости $Service" }
+    if ((Invoke-Native $venvPy @('-m', 'pip', 'install', '--disable-pip-version-check', '-q', '-r', $req)) -ne 0) { throw "Не удалось установить зависимости $Service" }
     Set-Content -Path $stamp -Value $hash -Encoding ASCII
     Write-Ok "Зависимости $Service установлены"
 }
@@ -39,8 +37,7 @@ function Invoke-BackendCli([string[]]$CliArgs) {
     $py = Get-VenvPython 'backend'
     Push-Location (Join-Path $Root 'backend')
     try {
-        & $py -m app.cli @CliArgs
-        if ($LASTEXITCODE -ne 0) { throw "Команда сервера «$($CliArgs -join ' ')» завершилась с ошибкой" }
+        if ((Invoke-Native $py (@('-m', 'app.cli') + $CliArgs)) -ne 0) { throw "Команда сервера «$($CliArgs -join ' ')» завершилась с ошибкой" }
     } finally { Pop-Location }
 }
 
@@ -57,12 +54,10 @@ function Build-Frontend {
     try {
         if (-not (Test-Path (Join-Path $dir 'node_modules'))) {
             Write-Step 'Установка зависимостей клиента (npm ci)'
-            & npm.cmd ci --no-audit --no-fund
-            if ($LASTEXITCODE -ne 0) { throw 'npm ci завершился с ошибкой' }
+            if ((Invoke-Native 'npm.cmd' @('ci', '--no-audit', '--no-fund')) -ne 0) { throw 'npm ci завершился с ошибкой' }
         }
         Write-Step 'Сборка клиента'
-        & npm.cmd run build
-        if ($LASTEXITCODE -ne 0) { throw 'Сборка клиента завершилась с ошибкой' }
+        if ((Invoke-Native 'npm.cmd' @('run', 'build')) -ne 0) { throw 'Сборка клиента завершилась с ошибкой' }
     } finally { Pop-Location }
     Set-Content -Path $stamp -Value $sha -Encoding ASCII
     Write-Ok 'Клиент собран'
@@ -124,6 +119,7 @@ try {
     Set-Content -Path (Join-Path $Runtime 'setup.done') -Value (Get-Date -Format s) -Encoding ASCII
     Write-Host ''
     Write-Ok 'Установка завершена. Запуск: start.cmd (или .\scripts\start.ps1)'
+    exit 0
 } catch {
     Write-Fail $_.Exception.Message
     exit 1

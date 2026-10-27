@@ -236,7 +236,8 @@ class ParseProfileService:
                 result = finalize(raw, allowed, text, grounding=True)
                 notes = summary_notes(result.draft, allowed) + result.notes
                 if supplemented:
-                    notes.append("Дополнено разбором по ключевым словам: " + ", ".join(supplemented))
+                    labels = [_supplement_label(p, allowed) for p in supplemented]
+                    notes.append("Дополнено разбором по ключевым словам: " + ", ".join(labels))
                 meta = Meta(
                     operation="parse_profile",
                     provider=self.llm.name,
@@ -275,6 +276,27 @@ _SCALARS = (
     "month", "nights", "adults", "children", "budget_usd", "visa_free_only",
     "max_flight_hours", "preferred_climate", "min_stars",
 )
+
+
+# Подписи полей для заметок пользователю (вместо технических путей вида «interest_categories.museum»).
+_FIELD_LABELS = {
+    "month": "месяц поездки", "nights": "количество ночей", "adults": "взрослые", "children": "дети",
+    "budget_usd": "бюджет", "visa_free_only": "без визы", "max_flight_hours": "длительность перелёта",
+    "preferred_climate": "климат", "min_stars": "звёздность отеля", "interests_text": "интересы",
+}
+
+
+def _supplement_label(path: str, allowed: Allowed) -> str:
+    group, _, code = path.partition(".")
+    if group == "interest_categories":
+        return "категория «" + allowed.category_names.get(code, code) + "»"
+    if group == "city_weights":
+        return "важность «" + allowed.criteria_names.get(code, code) + "»"
+    if group == "hotel_weights":
+        return "важность для отеля «" + allowed.criteria_names.get(code, code) + "»"
+    if group == "amenities":
+        return "удобство отеля"
+    return _FIELD_LABELS.get(path, path)
 
 
 def supplement_with_rules(raw: LLMRawProfile, rules: dict) -> tuple[LLMRawProfile, list[str]]:

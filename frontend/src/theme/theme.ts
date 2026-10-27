@@ -91,6 +91,8 @@ export const theme = createTheme({
     Card: { defaultProps: { radius: 'lg', withBorder: true, shadow: 'md', padding: 'lg' } },
     Paper: { defaultProps: { radius: 'lg' } },
     Badge: { defaultProps: { radius: 'xl' } },
+    // Подпись кнопки «показать пароль» для экранных дикторов — на русском (по умолчанию в Mantine английская).
+    PasswordInput: { defaultProps: { visibilityToggleButtonProps: { 'aria-label': 'Показать или скрыть пароль' } } },
     Button: { defaultProps: { radius: 'md' } },
   },
 });

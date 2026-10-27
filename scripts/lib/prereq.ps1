@@ -6,6 +6,7 @@ function Test-Winget {
 }
 
 function Install-WithWinget([string]$Id, [string]$Title, [string]$Override = $null) {
+    $ErrorActionPreference = 'Continue'
     if (-not (Test-Winget)) { throw "Не найден winget. Установите «$Title» вручную и повторите запуск." }
     Write-Step "Установка: $Title (winget, может потребоваться подтверждение администратора)"
     $argList = @('install', '--id', $Id, '--exact', '--silent', '--accept-package-agreements', '--accept-source-agreements')
@@ -20,6 +21,7 @@ function Install-WithWinget([string]$Id, [string]$Title, [string]$Override = $nu
 }
 
 function Get-PythonVersion([string]$Exe) {
+    $ErrorActionPreference = 'Continue'
     $v = & $Exe -c "import sys; print('%d.%d' % sys.version_info[:2])" 2>$null
     if ($LASTEXITCODE -ne 0 -or -not $v) { return $null }
     return [version]$v.Trim()
@@ -38,6 +40,7 @@ function Ensure-Python {
 }
 
 function Ensure-Node {
+    $ErrorActionPreference = 'Continue'
     $node = Get-Command node.exe -ErrorAction SilentlyContinue
     if ($node) {
         $v = (& node.exe --version).TrimStart('v')
