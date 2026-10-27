@@ -1,0 +1,21 @@
+{
+  "editions": {
+    "coursework": [],
+    "diploma": ["saw", "vikor", "ahp", "sensitivity", "route", "ai_explanation", "profile_learning", "multi_profiles", "selection_compare", "kb_import", "osm_lookup", "kb_completeness", "catalog_map"]
+  },
+  "features": {
+    "saw": "Метод SAW",
+    "vikor": "Метод VIKOR и сводный рейтинг",
+    "ahp": "Попарные сравнения (МАИ)",
+    "sensitivity": "Анализ чувствительности",
+    "route": "Маршрут по дням",
+    "ai_explanation": "Обоснование подборки от языковой модели",
+    "profile_learning": "Обучение профиля по оценкам",
+    "multi_profiles": "Несколько профилей и история",
+    "selection_compare": "Сравнение подборок",
+    "kb_import": "Импорт справочника из файла",
+    "osm_lookup": "Поиск объекта в OpenStreetMap",
+    "kb_completeness": "Контроль полноты базы знаний",
+    "catalog_map": "Карта в каталоге"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "attraction_categories": [
+    {"code": "museum", "name": "Музеи"},
+    {"code": "history", "name": "История и архитектура"},
+    {"code": "religion", "name": "Храмы и святыни"},
+    {"code": "nature", "name": "Природа и парки"},
+    {"code": "beach", "name": "Пляжи"},
+    {"code": "viewpoint", "name": "Смотровые площадки"},
+    {"code": "entertainment", "name": "Развлечения"},
+    {"code": "food", "name": "Гастрономия и рынки"},
+    {"code": "nightlife", "name": "Ночная жизнь"},
+    {"code": "shopping", "name": "Шопинг"},
+    {"code": "family", "name": "Для детей"},
+    {"code": "active", "name": "Активный отдых"}
+  ],
+  "amenities": [
+    {"code": "wifi", "name": "Wi‑Fi"},
+    {"code": "breakfast", "name": "Завтрак"},
+    {"code": "pool", "name": "Бассейн"},
+    {"code": "parking", "name": "Парковка"},
+    {"code": "beach_access", "name": "Свой пляж"},
+    {"code": "spa", "name": "СПА"},
+    {"code": "gym", "name": "Спортзал"},
+    {"code": "family_rooms", "name": "Семейные номера"},
+    {"code": "airport_shuttle", "name": "Трансфер из аэропорта"},
+    {"code": "kitchen", "name": "Кухня в номере"}
+  ],
+  "visa_regimes": [
+    {"code": "none", "name": "Без визы"},
+    {"code": "on_arrival", "name": "Виза по прибытии"},
+    {"code": "evisa", "name": "Электронная виза"},
+    {"code": "required", "name": "Нужна виза"}
+  ],
+  "climates": [
+    {"code": "hot", "name": "Жарко", "min_temp_c": 27, "max_temp_c": 35},
+    {"code": "warm", "name": "Тепло", "min_temp_c": 21, "max_temp_c": 27},
+    {"code": "mild", "name": "Умеренно", "min_temp_c": 14, "max_temp_c": 21},
+    {"code": "cool", "name": "Прохладно", "min_temp_c": 0, "max_temp_c": 14}
+  ],
+  "profile_defaults": {
+    "nights": 7, "adults": 2, "children": 0, "city_weight": 3, "hotel_weight": 3
+  }
+}
