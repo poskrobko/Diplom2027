@@ -1,0 +1,39 @@
+@startuml 3-18-posledovatelnost-mai
+' Диаграмма последовательности: задание весов попарными сравнениями (МАИ) с проверкой согласованности — ПРОЕКТ (диплом)
+!include ../../common/style.iuml
+autonumber
+skinparam maxMessageSize 240
+skinparam sequence {
+  ParticipantBackgroundColor #F5DD61
+  ActorBackgroundColor #F5DD61
+}
+
+actor "Турист" as T
+participant "Клиентская часть\nраздел МАИ" as C
+participant "Сервер\nfeatures/ahp" as S
+database "PostgreSQL" as D
+participant "ИИ-сервис\nmethods/ahp.py" as A
+
+T -> C : «Уточнить веса попарно»
+C -> C : выбрать критерии с весом > 0 (n);\nпоказать n(n−1)/2 пар
+loop для каждой пары (i, j)
+  T -> C : оценка по шкале Саати 1/9 … 9
+end
+C -> S : PUT /api/profiles/{id}/pairwise {comparisons}
+S -> S : проверка: значения шкалы, коды критериев
+S -> A : POST /v1/rank {method: ahp, matrix P}
+A -> A : P·w = λmax·w (собственный вектор),\nCI = (λmax − n)/(n − 1), CR = CI / RI(n)
+A --> S : веса w, λmax, CI, CR, наиболее\nпротиворечивые пары
+alt CR ≤ 0,1
+  S -> D : pairwise_comparisons;\nверсия профиля в profile_versions
+  S -> S : перевести w в веса профиля 0–5\n(пропорционально, с округлением)
+  S --> C : веса и CR
+  C --> T : «Сравнения согласованы», новые веса
+else CR > 0,1
+  S --> C : CR и подсказка по противоречивым парам
+  C --> T : предложение пересмотреть сравнения
+end
+legend right
+  <back:#F5DD61>      </back>  Добавлено в дипломе: вся диаграмма — проект функции ahp
+endlegend
+@enduml

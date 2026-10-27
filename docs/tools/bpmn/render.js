@@ -57,6 +57,16 @@ async function renderOne(browser, file, outFile) {
   return res;
 }
 
+async function renderSvg(browser, file, outFile) {
+  const page = await browser.newPage();
+  await page.setViewport({ width: 3000, height: 3000, deviceScaleFactor: SCALE });
+  // Пирамида и другие схемы, нарисованные вручную в SVG
+  await page.goto('file:///' + file.split(path.sep).join('/'), { waitUntil: 'load' });
+  const el = await page.$("svg");
+  await el.screenshot({ path: outFile, omitBackground: false });
+  await page.close();
+}
+
 async function main() {
   const sets = process.argv.slice(2).length ? process.argv.slice(2) : ['coursework', 'diploma'];
   const browser = await puppeteer.launch({ headless: 'shell', args: ['--font-render-hinting=none'] });
@@ -66,6 +76,11 @@ async function main() {
       const src = path.join(DOCS, 'diagrams', set, 'src');
       const img = path.join(DOCS, 'diagrams', set, 'img');
       fs.mkdirSync(img, { recursive: true });
+      for (const f of fs.readdirSync(src).filter((f) => f.endsWith(".svg")).sort()) {
+        await renderSvg(browser, path.join(src, f), path.join(img, f.replace(/.svg$/, ".png")));
+        count++;
+        console.log("[svg→png] " + set + "/" + f);
+      }
       for (const f of fs.readdirSync(src).filter((f) => f.endsWith('.bpmn')).sort()) {
         const out = path.join(img, f.replace(/\.bpmn$/, '.png'));
         const r = await renderOne(browser, path.join(src, f), out);

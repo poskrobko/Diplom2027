@@ -24,6 +24,7 @@
   figure { margin: 0 0 22px; background: var(--paper); border: 1px solid var(--line); padding: 14px; }
   figure a.img { display: block; overflow: hidden; }
   figure img { display: block; max-width: 100%; height: auto; margin: 0 auto; }
+  figure img.shot { max-height: 900px; width: auto; object-fit: contain; border: 1px solid var(--line); }
   figcaption { text-align: center; margin-top: 10px; font-size: 1rem; }
   .src { display: block; text-align: center; font-size: .85rem; color: var(--muted); margin-top: 2px; }
   .src a { color: var(--muted); }
@@ -41,7 +42,7 @@
   <p class="legend"><i></i> Добавлено в дипломе</p>
   <p class="meta"><a href="../index.html">← ко всем наборам диаграмм</a></p>
 </div></header>
-<nav aria-label="Разделы"><ul><li><a href="#s21">Текущий процесс (AS-IS)</a></li><li><a href="#s22">Концепция и целевые процессы (TO-BE)</a></li><li><a href="#s23">Пользовательские сценарии</a></li></ul></nav>
+<nav aria-label="Разделы"><ul><li><a href="#s21">Текущий процесс (AS-IS)</a></li><li><a href="#s22">Концепция и целевые процессы (TO-BE)</a></li><li><a href="#s23">Пользовательские сценарии</a></li><li><a href="#s31">Архитектура</a></li><li><a href="#s33">Информационная база</a></li><li><a href="#s34">Интеллектуальный компонент и интерфейс</a></li><li><a href="#s37">Алгоритмы бизнес-логики и безопасность</a></li><li><a href="#s39">Дипломные функции (проект)</a></li><li><a href="#s41">Тестирование</a></li></ul></nav>
 <main class="wrap">
   <section id="s21">
     <h2>Текущий процесс (AS-IS)</h2>
@@ -90,6 +91,134 @@
       <a class="img" href="img/2-8-varianty-ispolzovaniya.png" target="_blank" rel="noopener" title="Открыть в полном размере"><img src="img/2-8-varianty-ispolzovaniya.png" alt="Диаграмма вариантов использования (дипломная редакция)"></a>
       <figcaption>Рисунок 2.8 – Диаграмма вариантов использования (дипломная редакция)</figcaption>
       <span class="src">исходник: <a href="src/2-8-varianty-ispolzovaniya.puml">src/2-8-varianty-ispolzovaniya.puml</a></span>
+    </figure>
+  </section>
+  <section id="s31">
+    <h2>Архитектура</h2>
+    <figure id="fig-3-1">
+      <a class="img" href="img/3-1-c4-kontekst.png" target="_blank" rel="noopener" title="Открыть в полном размере"><img src="img/3-1-c4-kontekst.png" alt="Диаграмма контекста (C4, уровень 1), дипломная редакция"></a>
+      <figcaption>Рисунок 3.1 – Диаграмма контекста (C4, уровень 1), дипломная редакция</figcaption>
+      <span class="src">исходник: <a href="src/3-1-c4-kontekst.puml">src/3-1-c4-kontekst.puml</a></span>
+    </figure>
+    <figure id="fig-3-2">
+      <a class="img" href="img/3-2-c4-kontejnery.png" target="_blank" rel="noopener" title="Открыть в полном размере"><img src="img/3-2-c4-kontejnery.png" alt="Диаграмма контейнеров (C4, уровень 2), дипломная редакция"></a>
+      <figcaption>Рисунок 3.2 – Диаграмма контейнеров (C4, уровень 2), дипломная редакция</figcaption>
+      <span class="src">исходник: <a href="src/3-2-c4-kontejnery.puml">src/3-2-c4-kontejnery.puml</a></span>
+    </figure>
+    <figure id="fig-3-3">
+      <a class="img" href="img/3-3-c4-komponenty-servera.png" target="_blank" rel="noopener" title="Открыть в полном размере"><img src="img/3-3-c4-komponenty-servera.png" alt="Диаграмма компонентов сервера (C4, уровень 3), дипломная редакция"></a>
+      <figcaption>Рисунок 3.3 – Диаграмма компонентов сервера (C4, уровень 3), дипломная редакция</figcaption>
+      <span class="src">исходник: <a href="src/3-3-c4-komponenty-servera.puml">src/3-3-c4-komponenty-servera.puml</a></span>
+    </figure>
+    <figure id="fig-3-4">
+      <a class="img" href="img/3-4-c4-komponenty-ii.png" target="_blank" rel="noopener" title="Открыть в полном размере"><img src="img/3-4-c4-komponenty-ii.png" alt="Диаграмма компонентов интеллектуального сервиса (C4, уровень 3), дипломная редакция"></a>
+      <figcaption>Рисунок 3.4 – Диаграмма компонентов интеллектуального сервиса (C4, уровень 3), дипломная редакция</figcaption>
+      <span class="src">исходник: <a href="src/3-4-c4-komponenty-ii.puml">src/3-4-c4-komponenty-ii.puml</a></span>
+    </figure>
+    <figure id="fig-3-5">
+      <a class="img" href="img/3-5-razvertyvanie.png" target="_blank" rel="noopener" title="Открыть в полном размере"><img src="img/3-5-razvertyvanie.png" alt="Диаграмма развёртывания, дипломная редакция"></a>
+      <figcaption>Рисунок 3.5 – Диаграмма развёртывания, дипломная редакция</figcaption>
+      <span class="src">исходник: <a href="src/3-5-razvertyvanie.puml">src/3-5-razvertyvanie.puml</a></span>
+    </figure>
+  </section>
+  <section id="s33">
+    <h2>Информационная база</h2>
+    <figure id="fig-3-6">
+      <a class="img" href="img/3-6-er-polzovateli-profili.png" target="_blank" rel="noopener" title="Открыть в полном размере"><img src="img/3-6-er-polzovateli-profili.png" alt="ER-диаграмма, лист 1: пользователи и профили предпочтений"></a>
+      <figcaption>Рисунок 3.6 – ER-диаграмма, лист 1: пользователи и профили предпочтений</figcaption>
+      <span class="src">исходник: <a href="src/3-6-er-polzovateli-profili.puml">src/3-6-er-polzovateli-profili.puml</a></span>
+    </figure>
+    <figure id="fig-3-7">
+      <a class="img" href="img/3-7-er-spravochnik.png" target="_blank" rel="noopener" title="Открыть в полном размере"><img src="img/3-7-er-spravochnik.png" alt="ER-диаграмма, лист 2: справочник"></a>
+      <figcaption>Рисунок 3.7 – ER-диаграмма, лист 2: справочник</figcaption>
+      <span class="src">исходник: <a href="src/3-7-er-spravochnik.puml">src/3-7-er-spravochnik.puml</a></span>
+    </figure>
+    <figure id="fig-3-8">
+      <a class="img" href="img/3-8-er-podbor.png" target="_blank" rel="noopener" title="Открыть в полном размере"><img src="img/3-8-er-podbor.png" alt="ER-диаграмма, лист 3: запуски подбора, подборки и служебные таблицы"></a>
+      <figcaption>Рисунок 3.8 – ER-диаграмма, лист 3: запуски подбора, подборки и служебные таблицы</figcaption>
+      <span class="src">исходник: <a href="src/3-8-er-podbor.puml">src/3-8-er-podbor.puml</a></span>
+    </figure>
+    <figure id="fig-3-9">
+      <a class="img" href="img/3-9-er-diplomnaja-vetka.png" target="_blank" rel="noopener" title="Открыть в полном размере"><img src="img/3-9-er-diplomnaja-vetka.png" alt="ER-диаграмма, лист 4: дипломная ветка миграций (проект)"></a>
+      <figcaption>Рисунок 3.9 – ER-диаграмма, лист 4: дипломная ветка миграций (проект)</figcaption>
+      <span class="src">исходник: <a href="src/3-9-er-diplomnaja-vetka.puml">src/3-9-er-diplomnaja-vetka.puml</a></span>
+    </figure>
+  </section>
+  <section id="s34">
+    <h2>Интеллектуальный компонент и интерфейс</h2>
+    <figure id="fig-3-10">
+      <a class="img" href="img/3-10-dejatelnost-topsis.png" target="_blank" rel="noopener" title="Открыть в полном размере"><img src="img/3-10-dejatelnost-topsis.png" alt="Диаграмма деятельности алгоритма TOPSIS"></a>
+      <figcaption>Рисунок 3.10 – Диаграмма деятельности алгоритма TOPSIS</figcaption>
+      <span class="src">исходник: <a href="src/3-10-dejatelnost-topsis.puml">src/3-10-dejatelnost-topsis.puml</a></span>
+    </figure>
+    <figure id="fig-3-11">
+      <a class="img" href="img/3-11-posledovatelnost-razbor-teksta.png" target="_blank" rel="noopener" title="Открыть в полном размере"><img src="img/3-11-posledovatelnost-razbor-teksta.png" alt="Диаграмма последовательности разбора описания поездки"></a>
+      <figcaption>Рисунок 3.11 – Диаграмма последовательности разбора описания поездки</figcaption>
+      <span class="src">исходник: <a href="src/3-11-posledovatelnost-razbor-teksta.puml">src/3-11-posledovatelnost-razbor-teksta.puml</a></span>
+    </figure>
+    <figure id="fig-3-12">
+      <a class="img" href="img/3-12-navigacija.png" target="_blank" rel="noopener" title="Открыть в полном размере"><img src="img/3-12-navigacija.png" alt="Схема навигации клиентской части, дипломная редакция"></a>
+      <figcaption>Рисунок 3.12 – Схема навигации клиентской части, дипломная редакция</figcaption>
+      <span class="src">исходник: <a href="src/3-12-navigacija.puml">src/3-12-navigacija.puml</a></span>
+    </figure>
+  </section>
+  <section id="s37">
+    <h2>Алгоритмы бизнес-логики и безопасность</h2>
+    <figure id="fig-3-13">
+      <a class="img" href="img/3-13-dejatelnost-filtracija.png" target="_blank" rel="noopener" title="Открыть в полном размере"><img src="img/3-13-dejatelnost-filtracija.png" alt="Диаграмма деятельности фильтрации городов и расчёта критериев, дипломная редакция"></a>
+      <figcaption>Рисунок 3.13 – Диаграмма деятельности фильтрации городов и расчёта критериев, дипломная редакция</figcaption>
+      <span class="src">исходник: <a href="src/3-13-dejatelnost-filtracija.puml">src/3-13-dejatelnost-filtracija.puml</a></span>
+    </figure>
+    <figure id="fig-3-14">
+      <a class="img" href="img/3-14-posledovatelnost-podbor.png" target="_blank" rel="noopener" title="Открыть в полном размере"><img src="img/3-14-posledovatelnost-podbor.png" alt="Диаграмма последовательности подбора направлений, дипломная редакция"></a>
+      <figcaption>Рисунок 3.14 – Диаграмма последовательности подбора направлений, дипломная редакция</figcaption>
+      <span class="src">исходник: <a href="src/3-14-posledovatelnost-podbor.puml">src/3-14-posledovatelnost-podbor.puml</a></span>
+    </figure>
+    <figure id="fig-3-15">
+      <a class="img" href="img/3-15-posledovatelnost-gorod-podborka.png" target="_blank" rel="noopener" title="Открыть в полном размере"><img src="img/3-15-posledovatelnost-gorod-podborka.png" alt="Диаграмма последовательности подбора в городе, подборки, маршрута и оценки"></a>
+      <figcaption>Рисунок 3.15 – Диаграмма последовательности подбора в городе, подборки, маршрута и оценки</figcaption>
+      <span class="src">исходник: <a href="src/3-15-posledovatelnost-gorod-podborka.puml">src/3-15-posledovatelnost-gorod-podborka.puml</a></span>
+    </figure>
+    <figure id="fig-3-16">
+      <a class="img" href="img/3-16-posledovatelnost-autentifikacija.png" target="_blank" rel="noopener" title="Открыть в полном размере"><img src="img/3-16-posledovatelnost-autentifikacija.png" alt="Диаграмма последовательности аутентификации и ротации токена обновления"></a>
+      <figcaption>Рисунок 3.16 – Диаграмма последовательности аутентификации и ротации токена обновления</figcaption>
+      <span class="src">исходник: <a href="src/3-16-posledovatelnost-autentifikacija.puml">src/3-16-posledovatelnost-autentifikacija.puml</a></span>
+    </figure>
+    <figure id="fig-3-17">
+      <a class="img" href="img/3-17-dejatelnost-rezervnoe-kopirovanie.png" target="_blank" rel="noopener" title="Открыть в полном размере"><img src="img/3-17-dejatelnost-rezervnoe-kopirovanie.png" alt="Диаграмма деятельности резервного копирования и безопасной остановки СУБД"></a>
+      <figcaption>Рисунок 3.17 – Диаграмма деятельности резервного копирования и безопасной остановки СУБД</figcaption>
+      <span class="src">исходник: <a href="src/3-17-dejatelnost-rezervnoe-kopirovanie.puml">src/3-17-dejatelnost-rezervnoe-kopirovanie.puml</a></span>
+    </figure>
+  </section>
+  <section id="s39">
+    <h2>Дипломные функции (проект)</h2>
+    <figure id="fig-3-18">
+      <a class="img" href="img/3-18-posledovatelnost-mai.png" target="_blank" rel="noopener" title="Открыть в полном размере"><img src="img/3-18-posledovatelnost-mai.png" alt="Диаграмма последовательности задания весов попарными сравнениями (МАИ) с проверкой CR"></a>
+      <figcaption>Рисунок 3.18 – Диаграмма последовательности задания весов попарными сравнениями (МАИ) с проверкой CR</figcaption>
+      <span class="src">исходник: <a href="src/3-18-posledovatelnost-mai.puml">src/3-18-posledovatelnost-mai.puml</a></span>
+    </figure>
+    <figure id="fig-3-19">
+      <a class="img" href="img/3-19-dejatelnost-chuvstvitelnost.png" target="_blank" rel="noopener" title="Открыть в полном размере"><img src="img/3-19-dejatelnost-chuvstvitelnost.png" alt="Диаграмма деятельности анализа чувствительности рейтинга к весам"></a>
+      <figcaption>Рисунок 3.19 – Диаграмма деятельности анализа чувствительности рейтинга к весам</figcaption>
+      <span class="src">исходник: <a href="src/3-19-dejatelnost-chuvstvitelnost.puml">src/3-19-dejatelnost-chuvstvitelnost.puml</a></span>
+    </figure>
+    <figure id="fig-3-20">
+      <a class="img" href="img/3-20-dejatelnost-vikor-borda.png" target="_blank" rel="noopener" title="Открыть в полном размере"><img src="img/3-20-dejatelnost-vikor-borda.png" alt="Диаграмма деятельности метода VIKOR и сводного рейтинга по Борда"></a>
+      <figcaption>Рисунок 3.20 – Диаграмма деятельности метода VIKOR и сводного рейтинга по Борда</figcaption>
+      <span class="src">исходник: <a href="src/3-20-dejatelnost-vikor-borda.puml">src/3-20-dejatelnost-vikor-borda.puml</a></span>
+    </figure>
+    <figure id="fig-3-21">
+      <a class="img" href="img/3-21-dejatelnost-marshrut.png" target="_blank" rel="noopener" title="Открыть в полном размере"><img src="img/3-21-dejatelnost-marshrut.png" alt="Диаграмма деятельности построения маршрута по дням"></a>
+      <figcaption>Рисунок 3.21 – Диаграмма деятельности построения маршрута по дням</figcaption>
+      <span class="src">исходник: <a href="src/3-21-dejatelnost-marshrut.puml">src/3-21-dejatelnost-marshrut.puml</a></span>
+    </figure>
+  </section>
+  <section id="s41">
+    <h2>Тестирование</h2>
+    <figure id="fig-4-1">
+      <a class="img" href="img/4-1-piramida-testirovanija.png" target="_blank" rel="noopener" title="Открыть в полном размере"><img src="img/4-1-piramida-testirovanija.png" alt="Пирамида тестирования (с планом дипломных тестов)"></a>
+      <figcaption>Рисунок 4.1 – Пирамида тестирования (с планом дипломных тестов)</figcaption>
+      <span class="src">исходник: <a href="src/4-1-piramida-testirovanija.svg">src/4-1-piramida-testirovanija.svg</a></span>
     </figure>
   </section>
 </main>

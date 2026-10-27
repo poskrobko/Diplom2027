@@ -1,0 +1,44 @@
+@startuml 3-15-posledovatelnost-gorod-podborka
+' Диаграмма последовательности: подбор в городе, сохранение подборки, маршрут и оценка — дипломная редакция
+!include ../../common/style.iuml
+autonumber
+skinparam maxMessageSize 230
+
+actor "Турист" as T
+participant "Клиентская часть" as C
+participant "Сервер" as S
+database "PostgreSQL" as D
+participant "ИИ-сервис" as A
+
+T -> C : «Подобрать отель и места»
+C -> S : POST /api/recommendations/{run_id}/cities/{city_id}
+S -> D : снимок профиля, город, отели, достопримечательности
+S -> A : POST /v1/rank (критерии отеля)
+A --> S : рейтинг отелей
+S -> A : POST /v1/match/items
+A --> S : similarity
+S -> S : десять лучших мест, оценка стоимости
+S --> C : отели, места, стоимость
+T -> C : Выбрать отель и места, «Сохранить подборку»
+C -> S : POST /api/selections
+S -> D : selections, selection_attractions
+S --> C : 201 Selection
+group #F5DD61 Добавлено в дипломе
+  T -> C : «Построить маршрут по дням»
+  C -> S : POST /api/selections/{id}/route
+  S -> A : POST /v1/route {места: координаты, длительность,\nopening_hours; число дней}
+  A -> A : распределение по дням, порядок обхода\n(минимум переездов, часы работы)
+  A --> S : дни и элементы маршрута
+  S -> D : route_days, route_items
+  S --> C : маршрут
+  T -> C : Оценить подборку (1–5)
+  C -> S : POST /api/selections/{id}/rating
+  S -> D : selection_ratings
+  S -> A : расчёт корректировки весов
+  A --> S : предлагаемые веса
+  S --> C : текущие и предлагаемые веса
+  T -> C : «Принять изменения»
+  C -> S : PUT профиль
+  S -> D : новая версия в profile_versions
+end
+@enduml

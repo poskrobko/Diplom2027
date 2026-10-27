@@ -16,6 +16,7 @@ try {
     } finally { Pop-Location }
     Write-Ok 'Копия сохранена в каталоге backups\'
     if (-not $wasRunning -and -not $KeepRunning) { Stop-PgCluster }
+    exit 0
 } catch {
     Write-Fail $_.Exception.Message
     exit 1

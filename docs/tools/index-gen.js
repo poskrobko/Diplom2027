@@ -23,6 +23,57 @@ const SETS = {
       { id: 's23', title: '2.3 Бизнес-требования и пользовательские сценарии', figs: [
         { n: '2.6', file: '2-6-varianty-ispolzovaniya', src: 'puml', cap: 'Диаграмма вариантов использования' },
       ] },
+      { id: 's31', title: '3.1 Архитектура', figs: [
+        { n: '3.1', file: '3-1-c4-kontekst', src: 'puml', cap: 'Диаграмма контекста программного средства (C4, уровень 1)' },
+        { n: '3.2', file: '3-2-c4-kontejnery', src: 'puml', cap: 'Диаграмма контейнеров программного средства (C4, уровень 2)' },
+        { n: '3.3', file: '3-3-c4-komponenty-servera', src: 'puml', cap: 'Диаграмма компонентов сервера (C4, уровень 3)' },
+        { n: '3.4', file: '3-4-c4-komponenty-ii', src: 'puml', cap: 'Диаграмма компонентов интеллектуального сервиса (C4, уровень 3)' },
+        { n: '3.5', file: '3-5-razvertyvanie', src: 'puml', cap: 'Диаграмма развёртывания программного средства' },
+      ] },
+      { id: 's33', title: '3.3 Информационная база', figs: [
+        { n: '3.6', file: '3-6-er-polzovateli-profili', src: 'puml', cap: 'ER-диаграмма базы данных, лист 1: пользователи и профили предпочтений' },
+        { n: '3.7', file: '3-7-er-spravochnik', src: 'puml', cap: 'ER-диаграмма базы данных, лист 2: справочник' },
+        { n: '3.8', file: '3-8-er-podbor', src: 'puml', cap: 'ER-диаграмма базы данных, лист 3: запуски подбора, подборки и служебные таблицы' },
+      ] },
+      { id: 's34', title: '3.4 Интеллектуальный компонент', figs: [
+        { n: '3.9', file: '3-9-dejatelnost-topsis', src: 'puml', cap: 'Диаграмма деятельности алгоритма TOPSIS' },
+        { n: '3.10', file: '3-10-posledovatelnost-razbor-teksta', src: 'puml', cap: 'Диаграмма последовательности разбора описания поездки' },
+      ] },
+      { id: 's35', title: '3.5 Интерфейс пользователя', figs: [
+        { n: '3.11', file: '3-11-navigacija', src: 'puml', cap: 'Схема навигации клиентской части' },
+      ] },
+      { id: 's37', title: '3.7 Алгоритмы бизнес-логики', figs: [
+        { n: '3.17', file: '3-17-dejatelnost-filtracija', src: 'puml', cap: 'Диаграмма деятельности фильтрации городов и расчёта значений критериев' },
+        { n: '3.18', file: '3-18-posledovatelnost-podbor', src: 'puml', cap: 'Диаграмма последовательности подбора направлений' },
+        { n: '3.19', file: '3-19-posledovatelnost-gorod-podborka', src: 'puml', cap: 'Диаграмма последовательности подбора в городе и сохранения подборки' },
+      ] },
+      { id: 's38', title: '3.8 Информационная безопасность', figs: [
+        { n: '3.20', file: '3-20-posledovatelnost-autentifikacija', src: 'puml', cap: 'Диаграмма последовательности аутентификации и ротации токена обновления' },
+        { n: '3.21', file: '3-21-dejatelnost-rezervnoe-kopirovanie', src: 'puml', cap: 'Диаграмма деятельности резервного копирования и безопасной остановки СУБД' },
+      ] },
+      { id: 's41', title: '4.1 Стратегия тестирования', figs: [
+        { n: '4.1', file: '4-1-piramida-testirovanija', src: 'svg', cap: 'Пирамида тестирования программного средства' },
+      ] },
+      { id: 'shots', title: 'Скриншоты рабочих окон (плакат 6.6)', figs: [
+        { n: '3.12', shot: '01-glavnaya', cap: 'Главная страница' },
+        { n: '3.13', shot: '05-master-tekst', cap: 'Мастер предпочтений: разбор описания поездки' },
+        { n: '3.14', shot: '08-rezultaty', cap: 'Страница результатов подбора' },
+        { n: '3.15', shot: '09-podbor-v-gorode', cap: 'Страница подбора в городе' },
+        { n: '3.16', shot: '18-mobilnaya-glavnaya', cap: 'Главная страница на экране смартфона' },
+        { n: '5.1', shot: '03-katalog', cap: 'Каталог стран' },
+        { n: '5.2', shot: '04-gorod', cap: 'Карточка города' },
+        { n: '5.3', shot: '02-vhod', cap: 'Страница входа' },
+        { n: '5.4', shot: '06-master-ogranicheniya', cap: 'Мастер предпочтений: ограничения поездки' },
+        { n: '5.5', shot: '07-master-vazhnost', cap: 'Мастер предпочтений: важность критериев' },
+        { n: '5.6', shot: '10-moi-podborki', cap: 'Мои подборки' },
+        { n: '5.7', shot: '11-kartochka-podborki', cap: 'Карточка подборки' },
+        { n: '5.8', shot: '12-istoriya', cap: 'История подборов' },
+        { n: '5.9', shot: '13-baza-znanij', cap: 'База знаний' },
+        { n: '5.10', shot: '14-baza-znanij-goroda', cap: 'База знаний: список городов' },
+        { n: '5.11', shot: '15-admin-polzovateli', cap: 'Администрирование: пользователи' },
+        { n: '5.12', shot: '16-admin-zhurnal-ii', cap: 'Администрирование: журнал обращений к интеллектуальному сервису' },
+        { n: '5.13', shot: '17-admin-sistema', cap: 'Администрирование: состояние системы' },
+      ] },
     ],
   },
   diploma: {
@@ -42,6 +93,40 @@ const SETS = {
       ] },
       { id: 's23', title: 'Пользовательские сценарии', figs: [
         { n: '2.8', file: '2-8-varianty-ispolzovaniya', src: 'puml', cap: 'Диаграмма вариантов использования (дипломная редакция)' },
+      ] },
+      { id: 's31', title: 'Архитектура', figs: [
+        { n: '3.1', file: '3-1-c4-kontekst', src: 'puml', cap: 'Диаграмма контекста (C4, уровень 1), дипломная редакция' },
+        { n: '3.2', file: '3-2-c4-kontejnery', src: 'puml', cap: 'Диаграмма контейнеров (C4, уровень 2), дипломная редакция' },
+        { n: '3.3', file: '3-3-c4-komponenty-servera', src: 'puml', cap: 'Диаграмма компонентов сервера (C4, уровень 3), дипломная редакция' },
+        { n: '3.4', file: '3-4-c4-komponenty-ii', src: 'puml', cap: 'Диаграмма компонентов интеллектуального сервиса (C4, уровень 3), дипломная редакция' },
+        { n: '3.5', file: '3-5-razvertyvanie', src: 'puml', cap: 'Диаграмма развёртывания, дипломная редакция' },
+      ] },
+      { id: 's33', title: 'Информационная база', figs: [
+        { n: '3.6', file: '3-6-er-polzovateli-profili', src: 'puml', cap: 'ER-диаграмма, лист 1: пользователи и профили предпочтений' },
+        { n: '3.7', file: '3-7-er-spravochnik', src: 'puml', cap: 'ER-диаграмма, лист 2: справочник' },
+        { n: '3.8', file: '3-8-er-podbor', src: 'puml', cap: 'ER-диаграмма, лист 3: запуски подбора, подборки и служебные таблицы' },
+        { n: '3.9', file: '3-9-er-diplomnaja-vetka', src: 'puml', cap: 'ER-диаграмма, лист 4: дипломная ветка миграций (проект)' },
+      ] },
+      { id: 's34', title: 'Интеллектуальный компонент и интерфейс', figs: [
+        { n: '3.10', file: '3-10-dejatelnost-topsis', src: 'puml', cap: 'Диаграмма деятельности алгоритма TOPSIS' },
+        { n: '3.11', file: '3-11-posledovatelnost-razbor-teksta', src: 'puml', cap: 'Диаграмма последовательности разбора описания поездки' },
+        { n: '3.12', file: '3-12-navigacija', src: 'puml', cap: 'Схема навигации клиентской части, дипломная редакция' },
+      ] },
+      { id: 's37', title: 'Алгоритмы бизнес-логики и безопасность', figs: [
+        { n: '3.13', file: '3-13-dejatelnost-filtracija', src: 'puml', cap: 'Диаграмма деятельности фильтрации городов и расчёта критериев, дипломная редакция' },
+        { n: '3.14', file: '3-14-posledovatelnost-podbor', src: 'puml', cap: 'Диаграмма последовательности подбора направлений, дипломная редакция' },
+        { n: '3.15', file: '3-15-posledovatelnost-gorod-podborka', src: 'puml', cap: 'Диаграмма последовательности подбора в городе, подборки, маршрута и оценки' },
+        { n: '3.16', file: '3-16-posledovatelnost-autentifikacija', src: 'puml', cap: 'Диаграмма последовательности аутентификации и ротации токена обновления' },
+        { n: '3.17', file: '3-17-dejatelnost-rezervnoe-kopirovanie', src: 'puml', cap: 'Диаграмма деятельности резервного копирования и безопасной остановки СУБД' },
+      ] },
+      { id: 's39', title: 'Дипломные функции (проект)', figs: [
+        { n: '3.18', file: '3-18-posledovatelnost-mai', src: 'puml', cap: 'Диаграмма последовательности задания весов попарными сравнениями (МАИ) с проверкой CR' },
+        { n: '3.19', file: '3-19-dejatelnost-chuvstvitelnost', src: 'puml', cap: 'Диаграмма деятельности анализа чувствительности рейтинга к весам' },
+        { n: '3.20', file: '3-20-dejatelnost-vikor-borda', src: 'puml', cap: 'Диаграмма деятельности метода VIKOR и сводного рейтинга по Борда' },
+        { n: '3.21', file: '3-21-dejatelnost-marshrut', src: 'puml', cap: 'Диаграмма деятельности построения маршрута по дням' },
+      ] },
+      { id: 's41', title: 'Тестирование', figs: [
+        { n: '4.1', file: '4-1-piramida-testirovanija', src: 'svg', cap: 'Пирамида тестирования (с планом дипломных тестов)' },
       ] },
     ],
   },
@@ -67,6 +152,7 @@ const CSS = `
   figure { margin: 0 0 22px; background: var(--paper); border: 1px solid var(--line); padding: 14px; }
   figure a.img { display: block; overflow: hidden; }
   figure img { display: block; max-width: 100%; height: auto; margin: 0 auto; }
+  figure img.shot { max-height: 900px; width: auto; object-fit: contain; border: 1px solid var(--line); }
   figcaption { text-align: center; margin-top: 10px; font-size: 1rem; }
   .src { display: block; text-align: center; font-size: .85rem; color: var(--muted); margin-top: 2px; }
   .src a { color: var(--muted); }
@@ -83,13 +169,17 @@ function page(key, set) {
   const nav = set.sections.map((s) => `<li><a href="#${s.id}">${esc(s.title)}</a></li>`).join('');
   const body = set.sections.map((s) => {
     const figs = s.figs.map((f) => {
-      const img = `img/${f.file}.png`;
-      const src = `src/${f.file}.${f.src}`;
+      // Скриншоты лежат в docs/screenshots и подключаются относительным путём
+      const img = f.shot ? `../../screenshots/${f.shot}.png` : `img/${f.file}.png`;
+      const src = f.shot ? null : `src/${f.file}.${f.src}`;
       const exists = fs.existsSync(path.join(DIAG, key, img));
+      const srcLine = src
+        ? `<span class="src">исходник: <a href="${src}">${esc(src)}</a></span>`
+        : `<span class="src">снимок экрана: docs/screenshots/${esc(f.shot)}.png</span>`;
       return `    <figure id="fig-${f.n.replace('.', '-')}">
-      <a class="img" href="${img}" target="_blank" rel="noopener" title="Открыть в полном размере">${exists ? `<img src="${img}" alt="${esc(f.cap)}">` : '<p>Изображение не найдено — выполните docs/tools/render.ps1</p>'}</a>
+      <a class="img" href="${img}" target="_blank" rel="noopener" title="Открыть в полном размере">${exists ? `<img src="${img}" alt="${esc(f.cap)}"${f.shot ? ' loading="lazy" class="shot"' : ''}>` : '<p>Изображение не найдено — выполните docs/tools/render.ps1</p>'}</a>
       <figcaption>Рисунок ${f.n} – ${esc(f.cap)}</figcaption>
-      <span class="src">исходник: <a href="${src}">${esc(src)}</a></span>
+      ${srcLine}
     </figure>`;
     }).join('\n');
     return `  <section id="${s.id}">\n    <h2>${esc(s.title)}</h2>\n${figs}\n  </section>`;

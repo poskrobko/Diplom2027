@@ -1,0 +1,92 @@
+@startuml 3-6-er-polzovateli-profili
+' ER-диаграмма, лист 1: пользователи, доступ, профили предпочтений (схема cw0001)
+!include ../../common/er.iuml
+
+entity users {
+  * id : bigint <<PK>>
+  --
+  * email : text <<UQ>>, нижний регистр
+  * password_hash : text (Argon2id)
+  * full_name_enc : bytea (AES-256-GCM)
+  * role : text {tourist, expert, admin}
+  * is_active : boolean
+  * created_at : timestamptz
+  last_login_at : timestamptz
+}
+entity refresh_tokens {
+  * id : bigint <<PK>>
+  --
+  * user_id : bigint <<FK>>
+  * token_hash : text <<UQ>> (SHA-256)
+  * expires_at : timestamptz
+  revoked_at : timestamptz
+  * created_at : timestamptz
+}
+entity preference_profiles {
+  * id : bigint <<PK>>
+  --
+  * user_id : bigint <<FK>>
+  * name : text
+  * source : text {form, text}
+  * month : smallint 1–12
+  * nights : smallint 1–30
+  * adults : smallint 1–10
+  * children : smallint 0–10
+  budget_usd : numeric(10,2) 100–100000
+  * visa_free_only : boolean
+  max_flight_hours : numeric(4,1) 1–24
+  preferred_climate : text {hot, warm, mild, cool}
+  interests_text_enc : bytea (AES-256-GCM)
+  min_stars : smallint 1–5
+  * created_at, updated_at : timestamptz
+}
+entity profile_weights {
+  * profile_id : bigint <<PK, FK>>
+  * criterion_id : bigint <<PK, FK>>
+  --
+  * weight : smallint 0–5
+}
+entity profile_interest_categories {
+  * profile_id : bigint <<PK, FK>>
+  * category_id : bigint <<PK, FK>>
+}
+entity profile_amenities {
+  * profile_id : bigint <<PK, FK>>
+  * amenity_id : bigint <<PK, FK>>
+}
+entity profile_excluded_countries {
+  * profile_id : bigint <<PK, FK>>
+  * country_id : bigint <<PK, FK>>
+}
+entity criteria {
+  * id : bigint <<PK>>
+  --
+  (см. лист 2)
+}
+entity attraction_categories {
+  * id : bigint <<PK>>
+  --
+  (см. лист 2)
+}
+entity amenities {
+  * id : bigint <<PK>>
+  --
+  (см. лист 2)
+}
+entity countries {
+  * id : bigint <<PK>>
+  --
+  (см. лист 2)
+}
+
+users ||--o{ refresh_tokens
+users ||--o{ preference_profiles
+preference_profiles ||--o{ profile_weights
+preference_profiles ||--o{ profile_interest_categories
+preference_profiles ||--o{ profile_amenities
+preference_profiles ||--o{ profile_excluded_countries
+profile_weights }o--|| criteria
+profile_interest_categories }o--|| attraction_categories
+profile_amenities }o--|| amenities
+profile_excluded_countries }o--|| countries
+@enduml

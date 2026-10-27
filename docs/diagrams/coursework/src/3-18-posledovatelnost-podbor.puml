@@ -1,0 +1,41 @@
+@startuml 3-18-posledovatelnost-podbor
+' Диаграмма последовательности: подбор направлений (уровень 1)
+!include ../../common/style.iuml
+autonumber
+skinparam maxMessageSize 230
+
+actor "Турист" as T
+participant "Клиентская часть" as C
+participant "Сервер\nrecommendation.py" as S
+database "PostgreSQL" as D
+participant "ИИ-сервис" as A
+participant "Ollama\nbge-m3" as O
+
+T -> C : «Сохранить и подобрать»
+C -> S : POST /api/recommendations {profile_id}\nAuthorization: Bearer
+S -> D : профиль, веса, справочник критериев
+S -> D : города, климат, оценки, отели, достопримечательности, векторы
+S -> S : find_exclusion() для каждого города
+opt кандидаты есть и учитывается «Соответствие интересам»
+  S -> A : POST /v1/match/groups {query, top_k 3, groups}
+  alt эмбеддинги доступны
+    A -> O : /api/embed (текст интересов, тексты без векторов)
+    O --> A : векторы 1024
+    A -> A : max(0, cos), среднее трёх лучших
+    A --> S : scores, mode = embeddings
+  else модель недоступна
+    A --> S : scores по ключевым словам, mode = fallback
+  end
+end
+S -> S : city_value(): trip_cost, climate_comfort, beach, ...
+alt кандидатов ≥ 2
+  S -> A : POST /v1/rank {method: topsis, criteria, alternatives}
+  A --> S : weights, ranking (score, normalized, contributions)
+else ИИ-сервис недоступен
+  S --> C : 503 ai_unavailable
+end
+S -> D : recommendation_runs, run_exclusions,\nrun_results, run_result_criteria
+S -> S : strengths_weaknesses(), level1_explanation()
+S --> C : 201 {run_id, criteria, results, excluded,\nexplanation, warnings}
+C --> T : Рейтинг (балл 0–100), разложение,\nтаблица значений, «Не подошли по ограничениям»
+@enduml

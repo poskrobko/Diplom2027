@@ -24,6 +24,7 @@ try {
     Stop-PgCluster
     Write-Host ''
     Write-Ok 'Все узлы остановлены'
+    exit 0
 } catch {
     Write-Fail $_.Exception.Message
     exit 1

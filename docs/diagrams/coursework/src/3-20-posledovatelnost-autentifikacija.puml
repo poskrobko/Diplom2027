@@ -1,0 +1,50 @@
+@startuml 3-20-posledovatelnost-autentifikacija
+' Диаграмма последовательности: вход, обращение к API, ротация refresh-токена
+!include ../../common/style.iuml
+autonumber
+skinparam maxMessageSize 230
+
+actor "Пользователь" as U
+participant "Клиентская часть\napi/client.ts" as C
+participant "Caddy\nHTTPS :8443" as P
+participant "Сервер\nservices/auth.py" as S
+database "PostgreSQL" as D
+
+U -> C : адрес почты и пароль
+C -> P : POST /api/auth/login (TLS)
+P -> S : проксирование
+S -> S : не более 5 неудачных попыток\nза 5 мин для пары (IP, email)
+alt лимит превышен
+  S --> C : 429 «Слишком много попыток, повторите позже»
+end
+S -> D : пользователь по email
+S -> S : Argon2id verify(password_hash, пароль)
+alt неверный пароль
+  S -> S : register_failure(IP, email)
+  S --> C : 401 invalid_credentials
+else пользователь заблокирован
+  S --> C : 403
+else успешно
+  S -> S : access JWT HS256 (sub, role, iat, exp = 15 мин, jti);\nrefresh = token_urlsafe(32)
+  S -> D : refresh_tokens: SHA-256(refresh), expires_at = +14 дней
+  S --> C : TokenPair
+  C -> C : access — в памяти, refresh — в localStorage
+end
+== Обращение к API ==
+C -> S : GET /api/... Authorization: Bearer access
+S -> S : проверка подписи и срока; роль — из БД (require_role)
+alt срок access истёк
+  S --> C : 401
+  C -> S : POST /api/auth/refresh {refresh_token}
+  S -> D : найти запись по SHA-256
+  alt запись уже отозвана (повторное использование)
+    S -> D : отозвать все токены пользователя
+    S --> C : 401 token_reused
+    C --> U : требуется повторный вход
+  else действительна
+    S -> D : revoked_at = now; новая запись refresh
+    S --> C : новая пара токенов
+    C -> S : повтор исходного запроса
+  end
+end
+@enduml

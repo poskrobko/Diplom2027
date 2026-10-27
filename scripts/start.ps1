@@ -49,6 +49,7 @@ try {
     Write-Host "    Журналы:       runtime\logs\" -ForegroundColor Gray
     Write-Host "    Остановка:     stop.cmd (или .\scripts\stop.ps1)" -ForegroundColor Gray
     if (-not $NoBrowser) { Start-Process $url }
+    exit 0
 } catch {
     Write-Fail $_.Exception.Message
     Write-Host '    Частично запущенные узлы можно остановить: .\scripts\stop.ps1' -ForegroundColor Gray

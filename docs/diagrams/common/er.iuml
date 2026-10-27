@@ -1,0 +1,14 @@
+' Стиль ER-диаграмм (нотация IE, «вороньи лапки»)
+!include style.iuml
+hide circle
+hide methods
+hide stereotype
+skinparam linetype ortho
+skinparam nodesep 60
+skinparam ranksep 70
+skinparam class {
+  BorderColor #000000
+  BackgroundColor #FFFFFF
+  HeaderBackgroundColor #FFFFFF
+  AttributeFontSize 13
+}

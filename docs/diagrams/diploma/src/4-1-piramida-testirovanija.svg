@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="830" viewBox="0 0 1400 830" font-family="Arial, sans-serif">
+  <!-- Пирамида тестирования «ТурПодбор» (курсовая редакция); числа — фактические прогоны 27.10.2026 -->
+  <rect width="1400" height="830" fill="#ffffff"/>
+  <g stroke="#000" stroke-width="2" fill="#ffffff">
+    <polygon points="600,40 700,40 790,200 510,200"/>
+    <polygon points="510,200 790,200 880,360 420,360"/>
+    <polygon points="420,360 880,360 970,520 330,520"/>
+    <polygon points="330,520 970,520 1060,700 240,700"/>
+  </g>
+  <g text-anchor="middle" fill="#000">
+    <text x="650" y="118" font-size="20" font-weight="bold">Сквозные</text>
+    <text x="650" y="146" font-size="16">через HTTPS</text>
+    <text x="650" y="168" font-size="16">(ручные)</text>
+    <text x="650" y="268" font-size="20" font-weight="bold">Оценка ИИ-компонента</text>
+    <text x="650" y="298" font-size="16">разбор текста: 25 + 15 запросов</text>
+    <text x="650" y="322" font-size="16">сопоставление: 6 запросов × 12 описаний</text>
+    <text x="650" y="428" font-size="20" font-weight="bold">Интеграционные и API</text>
+    <text x="650" y="458" font-size="16">сервер + PostgreSQL tourpodbor_test: 44</text>
+    <text x="650" y="482" font-size="16">ИИ-сервис + живая Ollama: 4</text>
+    <text x="650" y="592" font-size="20" font-weight="bold">Модульные</text>
+    <text x="650" y="622" font-size="16">ИИ-сервис (модели замоканы): 137 · сервер (формулы, шифрование): 24</text>
+    <text x="650" y="646" font-size="16">клиент (Vitest): 37</text>
+  </g>
+  <g font-size="15" fill="#000">
+    <line x1="800" y1="120" x2="1000" y2="120" stroke="#000" stroke-dasharray="5,4"/>
+    <text x="1010" y="116">вход, ротация refresh, роли, лимиты,</text>
+    <text x="1010" y="136">подбор, разбор текста</text>
+    <line x1="890" y1="280" x2="1000" y2="280" stroke="#000" stroke-dasharray="5,4"/>
+    <text x="1010" y="276">python -m app.eval parse | match</text>
+    <text x="1010" y="296">отчёты ai-service/eval-results</text>
+    <line x1="980" y1="440" x2="1050" y2="440" stroke="#000" stroke-dasharray="5,4"/>
+    <text x="1060" y="436">pytest (httpx, фейк ИИ-сервиса);</text>
+    <text x="1060" y="456">pytest -m ollama</text>
+    <line x1="1070" y1="610" x2="1110" y2="610" stroke="#000" stroke-dasharray="5,4"/>
+    <text x="1120" y="606">pytest, respx;</text>
+    <text x="1120" y="626">npm test (Vitest)</text>
+  </g>
+  <g font-size="16" fill="#000">
+    <text x="40" y="70">Меньше тестов,</text>
+    <text x="40" y="92">выше стоимость,</text>
+    <text x="40" y="114">ближе к пользователю</text>
+    <text x="40" y="660">Больше тестов,</text>
+    <text x="40" y="682">быстрее выполнение</text>
+    <line x1="120" y1="640" x2="120" y2="140" stroke="#000" stroke-width="2" marker-end="url(#arr)"/>
+  </g>
+  <defs>
+    <marker id="arr" markerWidth="12" markerHeight="12" refX="6" refY="6" orient="auto">
+      <path d="M0,0 L12,6 L0,12 z" fill="#000"/>
+    </marker>
+  </defs>
+  <text x="700" y="740" font-size="16" text-anchor="middle" fill="#000">Курсовая редакция: 68 (сервер) + 141 (ИИ-сервис, из них 4 с живой Ollama) + 37 (клиент) = 246 автоматических тестов</text>
+  <rect x="200" y="758" width="1000" height="48" fill="#F5DD61" stroke="#000" stroke-width="1.5" rx="4"/>
+  <text x="700" y="778" font-size="15" text-anchor="middle" fill="#000">Добавить в дипломе (план): эталонные примеры SAW, VIKOR, МАИ (CR), анализа чувствительности и Борда;</text>
+  <text x="700" y="798" font-size="15" text-anchor="middle" fill="#000">маршрут по дням (часы работы); API дипломных роутеров; оценка обоснований LLM на фактологическую точность</text>
+</svg>

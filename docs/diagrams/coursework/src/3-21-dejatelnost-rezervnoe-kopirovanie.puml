@@ -1,0 +1,44 @@
+@startuml 3-21-dejatelnost-rezervnoe-kopirovanie
+' Диаграмма деятельности: резервное копирование и безопасная остановка СУБД (scripts/backup.ps1, stop.ps1, services/backup.py)
+!include ../../common/style.iuml
+
+partition "Резервное копирование (backup.ps1, кнопка в администрировании)" {
+  start
+  if (PostgreSQL запущен?) then (нет)
+    :Запустить кластер на время копирования;
+  else (да)
+  endif
+  :pg_dump -Fc во временный файл\n(пароль — через PGPASSWORD);
+  :Зашифровать AES-256-GCM ключом BACKUP_ENCRYPTION_KEY;
+  :Записать backups/tourpodbor_ГГГГММДД_ЧЧММСС.dump.enc,\nудалить временный файл;
+  :Оставить 14 последних копий;
+  :Записать результат в таблицу backups (ok / error);
+  if (Кластер запускался только для копии?) then (да)
+    :Безопасно остановить кластер;
+  else (нет)
+  endif
+  stop
+}
+
+partition "Безопасная остановка (stop.ps1)" {
+  start
+  :Остановить Caddy;
+  :Остановить сервер и интеллектуальный сервис;
+  if (Ключ -Backup?) then (да)
+    :Резервная копия перед остановкой;
+  else (нет)
+  endif
+  :Остановить Ollama, если её запускал проект;
+  :CHECKPOINT;
+  :pg_ctl stop -m smart -t 30\n(ожидание отключения клиентов);
+  if (Остановилась за 30 с?) then (да)
+  else (нет)
+    :pg_ctl stop -m fast -t 60\n(корректное завершение с контрольной точкой);
+  endif
+  note right
+    Режим immediate и принудительное
+    завершение процесса не применяются
+  end note
+  stop
+}
+@enduml

@@ -122,7 +122,14 @@ async function clickText(page, text) {
       },
     });
     await shot(page, '06-master-ogranicheniya', '/preferences', { before: (p) => clickText(p, 'Ограничения') });
-    await shot(page, '07-master-vazhnost', '/preferences', { before: (p) => clickText(p, 'Важность') });
+    await shot(page, '07-master-vazhnost', '/preferences', {
+      before: async (p) => {
+        await clickText(p, 'Ограничения');
+        await new Promise((r) => setTimeout(r, 400));
+        await clickText(p, 'Далее');
+        await p.waitForSelector('::-p-text(Важность критериев)', { timeout: 10000 }).catch(() => {});
+      },
+    });
     await shot(page, '08-rezultaty', `/results/${data.runId}`, { wait: 1500 });
     await shot(page, '09-podbor-v-gorode', `/results/${data.runId}/cities/${data.cityId}`, { wait: 2500 });
     await shot(page, '10-moi-podborki', '/selections');

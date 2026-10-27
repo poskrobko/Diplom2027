@@ -1,0 +1,50 @@
+@startuml 3-10-posledovatelnost-razbor-teksta
+' Диаграмма последовательности: разбор описания поездки (выключатель, повтор, резервный алгоритм)
+!include ../../common/style.iuml
+autonumber
+skinparam maxMessageSize 220
+
+actor "Турист" as T
+participant "Клиентская часть" as C
+participant "Сервер\n/api/profiles/parse-text" as S
+participant "ИИ-сервис\nParseProfileService" as A
+participant "Выключатель\n(llm)" as B
+participant "Ollama\nqwen3:4b" as O
+database "ai_call_log" as L
+
+T -> C : Ввести описание (10–1000 символов),\n«Разобрать»
+C -> S : POST /api/profiles/parse-text {text}
+S -> A : POST /v1/profile/parse\n{text, today, criteria, categories, amenities}\nX-Service-Token
+A -> A : Ключ кэша SHA-256\n(промпт, модель, текст, дата, коды)
+alt ответ есть в кэше (TTL 1 ч)
+  A --> S : черновик, meta.cached = true
+else кэша нет
+  A -> B : state
+  alt выключатель разомкнут (3 ошибки подряд, 30 с)
+    A -> A : Резервный разбор по ключевым словам
+  else замкнут или пробный запрос
+    A -> A : Захват семафора (1 запрос к LLM)
+    A -> O : /api/chat: системный промпт parse_profile@1,\nformat = JSON-схема, temperature 0, think false
+    O --> A : JSON
+    alt JSON не прошёл проверку формы
+      A -> O : Повторный запрос с описанием ошибки
+      O --> A : JSON
+    end
+    alt ответ корректен
+      A -> A : Гибридный режим: дополнить пропуски\nразбором по правилам
+      A -> A : finalize: приведение типов, диапазоны,\nнеизвестные коды, проверка обоснованности
+      A -> A : Сохранить в кэш
+    else ошибка, тайм-аут 60 с или повтор неудачен
+      A -> B : record_failure
+      A -> A : Резервный разбор по ключевым словам
+    end
+  end
+  A --> S : draft, recognized, notes,\nmeta {mode: llm | fallback, latency_ms, prompt_version}
+end
+S -> L : meta (без текста пользователя)
+S -> S : Дополнить черновик умолчаниями\n(nights 7, adults 2, веса 3)
+S --> C : ParseResult {draft, recognized, notes, mode, warning}
+C --> T : «Мы поняли ваш запрос так — проверьте\nи поправьте при необходимости»
+T -> C : Проверить и «Применить»
+note right of C : Черновик не сохраняется:\nпрофиль сохраняет турист (человек в контуре)
+@enduml

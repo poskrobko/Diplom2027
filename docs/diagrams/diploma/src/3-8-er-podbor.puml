@@ -1,0 +1,129 @@
+@startuml 3-8-er-podbor
+' ER-диаграмма, лист 3: запуски подбора, подборки, служебные таблицы
+!include ../../common/er.iuml
+
+entity recommendation_runs {
+  * id : bigint <<PK>>
+  --
+  * user_id : bigint <<FK>>
+  profile_id : bigint <<FK>>, SET NULL
+  * method : text
+  * edition : text
+  * profile_snapshot : jsonb
+  * warnings : jsonb
+  * created_at : timestamptz
+}
+entity run_exclusions {
+  * run_id : bigint <<PK, FK>>
+  * city_id : bigint <<PK, FK>>
+  --
+  * reason_code : text
+  * reason_text : text
+}
+entity run_results {
+  * run_id : bigint <<PK, FK>>
+  * city_id : bigint <<PK, FK>>
+  --
+  * rank : smallint
+  * score : numeric(6,4)
+}
+entity run_result_criteria {
+  * run_id : bigint <<PK, FK>>
+  * city_id : bigint <<PK, FK>>
+  * criterion_id : bigint <<PK, FK>>
+  --
+  * raw_value : numeric(12,4)
+  * normalized_value : numeric(8,6)
+  * weight : numeric(6,4)
+  * contribution : numeric(8,6)
+}
+entity selections {
+  * id : bigint <<PK>>
+  --
+  * user_id : bigint <<FK>>
+  run_id : bigint <<FK>>, SET NULL
+  * city_id : bigint <<FK>>
+  hotel_id : bigint <<FK>>
+  * title : text
+  * month, nights, travelers : smallint
+  city_score, hotel_score : numeric(6,4)
+  * explanation : text
+  * created_at : timestamptz
+}
+entity selection_attractions {
+  * selection_id : bigint <<PK, FK>>
+  * attraction_id : bigint <<PK, FK>>
+  --
+  * position : smallint
+  match_score : numeric(6,4)
+}
+entity ai_call_log {
+  * id : bigint <<PK>>
+  --
+  user_id : bigint <<FK>>, SET NULL
+  * operation : text
+  provider, model : text
+  * status : text {ok, fallback, error}
+  * cached : boolean
+  latency_ms : integer
+  error_text : text
+  * created_at : timestamptz
+}
+entity backups {
+  * id : bigint <<PK>>
+  --
+  * file_name : text
+  size_bytes : bigint
+  * status : text {ok, error}
+  created_by : bigint <<FK>>, SET NULL
+  * created_at : timestamptz
+  error_text : text
+}
+entity users {
+  * id : bigint <<PK>>
+  --
+  (см. лист 1)
+}
+entity preference_profiles {
+  * id : bigint <<PK>>
+  --
+  (см. лист 1)
+}
+entity cities {
+  * id : bigint <<PK>>
+  --
+  (см. лист 2)
+}
+entity hotels {
+  * id : bigint <<PK>>
+  --
+  (см. лист 2)
+}
+entity attractions {
+  * id : bigint <<PK>>
+  --
+  (см. лист 2)
+}
+entity criteria {
+  * id : bigint <<PK>>
+  --
+  (см. лист 2)
+}
+
+users ||--o{ recommendation_runs
+preference_profiles |o--o{ recommendation_runs
+recommendation_runs ||--o{ run_exclusions
+recommendation_runs ||--o{ run_results
+run_results ||--o{ run_result_criteria
+run_result_criteria }o--|| criteria
+run_results }o--|| cities
+run_exclusions }o--|| cities
+users ||--o{ selections
+recommendation_runs |o--o{ selections
+selections }o--|| cities
+selections }o--o| hotels
+selections ||--o{ selection_attractions
+selection_attractions }o--|| attractions
+users |o--o{ ai_call_log
+users |o--o{ backups
+@enduml

@@ -1,0 +1,45 @@
+@startuml 3-14-posledovatelnost-podbor
+' Диаграмма последовательности: подбор направлений — дипломная редакция (#F5DD61 — добавлено в дипломе, проект)
+!include ../../common/style.iuml
+autonumber
+skinparam maxMessageSize 230
+
+actor "Турист" as T
+participant "Клиентская часть" as C
+participant "Сервер\nrecommendation.py" as S
+database "PostgreSQL" as D
+participant "ИИ-сервис" as A
+participant "Ollama" as O
+
+T -> C : Выбрать профиль и методы ранжирования,\n«Подобрать поездку»
+C -> S : POST /api/recommendations {profile_id, methods}
+S -> D : профиль, веса (при МАИ — из попарных сравнений), справочник
+S -> D : города, климат, оценки, отели, достопримечательности, векторы
+S -> S : find_exclusion() для каждого города
+opt кандидаты есть и учитывается «Соответствие интересам»
+  S -> A : POST /v1/match/groups
+  A -> O : /api/embed (bge-m3)
+  A --> S : scores, mode
+end
+S -> S : city_value(): матрица «города × критерии»
+S -> A : POST /v1/rank {method: topsis}
+A --> S : ranking TOPSIS
+group #F5DD61 Добавлено в дипломе
+  S -> A : POST /v1/rank {method: saw}, {method: vikor}
+  A --> S : рейтинги SAW и VIKOR (Q, S, R)
+  S -> S : сводный рейтинг по Борда
+  S -> A : POST /v1/explain {факты: лидер, вклады, исключения}
+  A -> O : /api/chat (qwen3:4b), проверка текста по фактам
+  A --> S : текст обоснования или отказ → шаблон
+end
+S -> D : запуск, исключения, результаты по методам, вклады
+S --> C : 201 {results по методам, сводный рейтинг,\nexplanation, explanation_mode: llm | template}
+C --> T : Рейтинг, разложение, сравнение методов, обоснование
+opt #F5DD61 Анализ чувствительности
+  T -> C : «Проверить устойчивость»
+  C -> S : POST /api/recommendations/{run_id}/sensitivity
+  S -> A : POST /v1/rank {method: sensitivity}
+  A --> S : пороги изменения весов, при которых меняется лидер
+  S --> C : диапазоны устойчивости
+end
+@enduml

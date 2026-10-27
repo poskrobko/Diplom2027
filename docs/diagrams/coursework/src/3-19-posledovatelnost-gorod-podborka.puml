@@ -1,0 +1,36 @@
+@startuml 3-19-posledovatelnost-gorod-podborka
+' Диаграмма последовательности: подбор в городе (уровень 2) и сохранение подборки
+!include ../../common/style.iuml
+autonumber
+skinparam maxMessageSize 230
+
+actor "Турист" as T
+participant "Клиентская часть" as C
+participant "Сервер\ncity_recommendation.py,\nselections.py" as S
+database "PostgreSQL" as D
+participant "ИИ-сервис" as A
+
+T -> C : «Подобрать отель и места»
+C -> S : POST /api/recommendations/{run_id}/cities/{city_id}
+S -> D : запуск (снимок профиля), город, отели, удобства,\nдостопримечательности, векторы
+alt город не входит в результаты запуска
+  S --> C : 404 «Город не входит в результаты этого подбора»
+end
+S -> S : отели со stars ≥ min_stars;\nкритерии отеля с весом > 0
+S -> A : POST /v1/rank (topsis, критерии отеля)
+A --> S : ranking отелей
+opt задан текст интересов
+  S -> A : POST /v1/match/items {query, items}
+  A --> S : similarity по достопримечательностям
+end
+S -> S : score = 0,6·sim + 0,25·cat + 0,15·pop;\nдесять лучших; trip_cost по медиане цен
+S --> C : {hotels, hotel_criteria, attractions,\nestimated_cost, warnings}
+C --> T : Рейтинг отелей, стоимость, достопримечательности
+T -> C : Выбрать отель, отметить места,\n«Сохранить подборку»
+C -> S : POST /api/selections {run_id, city_id, hotel_id,\nattraction_ids, title?}
+S -> S : recommend_in_city(strict = false):\nпри недоступности ранжирования — без 503
+S -> S : проверить, что отель и места относятся к городу;\nстоимость по цене выбранного отеля;\nselection_explanation()
+S -> D : selections, selection_attractions
+S --> C : 201 Selection
+C --> T : Карточка подборки с обоснованием
+@enduml

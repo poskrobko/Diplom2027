@@ -1,0 +1,60 @@
+@startuml 3-5-razvertyvanie
+' Диаграмма развёртывания — дипломная редакция (#F5DD61 — добавлено в дипломе)
+!include ../../common/style.iuml
+skinparam nodesep 40
+skinparam ranksep 60
+left to right direction
+
+cloud "OpenStreetMap\n(поиск объектов, тайлы карты)" as osm #F5DD61
+
+node "Рабочая станция пользователя" as client {
+  component "Веб-браузер" as browser
+}
+
+node "Компьютер с ТурПодбор\nWindows 11, без Docker" as host {
+  node "Caddy 2.11\nпроцесс caddy.exe" as caddyN {
+    component "HTTPS :8443\nTLS internal, заголовки\nбезопасности" as caddy
+    artifact "frontend/dist\n(статическая сборка)" as dist
+  }
+  node "Сервер\nuvicorn, Python 3.13" as backN {
+    component "FastAPI app.main\n127.0.0.1:8000" as back
+  }
+  node "Интеллектуальный сервис\nuvicorn, Python 3.13" as aiN {
+    component "FastAPI app.main\n127.0.0.1:8100" as ai
+  }
+  node "PostgreSQL 17.11\nкластер проекта (pg_ctl)" as pgN {
+    database "tourpodbor\ntourpodbor_test\n127.0.0.1:5544" as pg
+    artifact "runtime/pgdata" as pgdata
+  }
+  node "Ollama 0.40\nollama serve" as olN {
+    component "127.0.0.1:11434\nqwen3:4b, bge-m3" as ol
+  }
+  folder "Файлы проекта" as files {
+    artifact ".env (секреты)" as env
+    artifact "backups/*.dump.enc" as bk
+    artifact "runtime/logs, demo-accounts.txt" as logs
+  }
+}
+
+browser --> caddy : HTTPS / TLS 1.2+\n:8443
+caddy --> dist : file_server
+caddy --> back : HTTP /api/*
+back --> ai : HTTP + X-Service-Token\n:8100
+back --> pg : TCP, scram-sha-256\nроль tour_app
+ai --> ol : HTTP /api/chat,\n/api/embed
+back ..> bk : pg_dump → AES-256-GCM
+pg -- pgdata
+back ..> osm #B08800 : HTTPS, поиск объекта
+browser ..> osm #B08800 : HTTPS, тайлы карты
+
+note as N1
+  Все серверные процессы слушают только 127.0.0.1;
+  исходящие запросы к OpenStreetMap — только для функций osm_lookup и catalog_map.
+  Адреса узлов задаются в .env (BACKEND_*, AI_SERVICE_*, PG_*, OLLAMA_URL),
+  поэтому каждый узел может быть вынесен на отдельный компьютер.
+  Запуск — start.cmd, остановка — stop.cmd (scripts/*.ps1).
+end note
+legend right
+  <back:#F5DD61>      </back>  Добавлено в дипломе
+endlegend
+@enduml

@@ -1,0 +1,57 @@
+@startuml 3-3-c4-komponenty-servera
+' C4, уровень 3: компоненты сервера — дипломная редакция (#F5DD61 — добавлено в дипломе, проект)
+!include <C4/C4_Component>
+!include ../../common/c4style.iuml
+LAYOUT_TOP_DOWN()
+
+Container_Ext(spa, "Клиентская часть", "через Caddy, /api/*")
+
+Boundary(api, "Сервер (FastAPI)", "контейнер") {
+  Component(routers, "Роутеры API", "app/api/*", "system, auth, reference, catalog, kb, profiles, recommendations, selections, admin")
+  Component(feat, "Флаги и реестр", "app/features", "EDITION=diploma, include_optional_routers()")
+  Component(sec, "Безопасность", "app/security", "Argon2id, JWT + refresh, AES-256-GCM, require_role")
+  Component(prof, "Профили", "services/profiles", "Проверка, сохранение, снимок профиля")
+  Component(rec, "Подбор уровня 1", "services/recommendation, matrix", "Фильтрация, критерии, матрица, запуск")
+  Component(city, "Подбор уровня 2", "services/city_recommendation", "Отели, достопримечательности, стоимость")
+  Component(sel, "Подборки", "services/selections, explanation", "Сохранение, шаблонное обоснование")
+  Component(kb, "База знаний", "services/catalog, embeddings", "CRUD, архив, векторы")
+  Component(aic, "Клиент ИИ-сервиса", "app/ai_client.py", "X-Service-Token, тайм-ауты, ai_call_log")
+  Component(fprof, "Профили и МАИ", "features/multi_profiles, ahp", "Несколько профилей, версии, попарные сравнения", $tags="new")
+  Component(froute, "Маршрут и оценки", "features/route, profile_learning, selection_compare", "Маршрут по дням, оценка подборок, сравнение", $tags="new")
+  Component(fkb, "Пополнение базы знаний", "features/kb_import, osm_lookup, kb_completeness", "Импорт CSV/JSON, поиск в OSM, полнота", $tags="new")
+  Component(orm, "Модели данных", "app/models, Alembic", "cw0001 + ветка diploma")
+}
+ContainerDb(db, "PostgreSQL 17", "tourpodbor")
+Container_Ext(ai, "Интеллектуальный сервис", "/v1")
+System_Ext(osm, "OpenStreetMap", "", $tags="new")
+
+Rel(spa, routers, "REST, JSON")
+Rel_L(routers, feat, "")
+Rel(feat, fprof, "флаги", $tags="new")
+Rel(feat, froute, "флаги", $tags="new")
+Rel(feat, fkb, "флаги", $tags="new")
+Rel(routers, sec, "")
+Rel(routers, prof, "")
+Rel(routers, rec, "")
+Rel(routers, city, "")
+Rel(routers, sel, "")
+Rel(routers, kb, "")
+Rel(rec, aic, "rank, match")
+Rel(city, aic, "rank, match")
+Rel(prof, aic, "profile/parse")
+Rel(kb, aic, "embed")
+Rel(fprof, aic, "ahp", $tags="new")
+Rel(froute, aic, "route, sensitivity, explain", $tags="new")
+Rel(fkb, osm, "поиск объекта", $tags="new")
+Rel(aic, ai, "HTTP")
+Rel(prof, orm, "")
+Rel(rec, orm, "")
+Rel(sel, orm, "")
+Rel(kb, orm, "")
+Rel(fprof, orm, "", $tags="new")
+Rel(froute, orm, "", $tags="new")
+Rel(fkb, orm, "", $tags="new")
+Rel(orm, db, "asyncpg")
+
+$DiplomaLegend()
+@enduml

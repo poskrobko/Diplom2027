@@ -1,0 +1,121 @@
+@startuml 3-7-er-spravochnik
+' ER-диаграмма, лист 2: справочник (база знаний)
+!include ../../common/er.iuml
+
+entity countries {
+  * id : bigint <<PK>>
+  --
+  * name : text <<UQ>>
+  * iso_code : char(2) <<UQ>>
+  * visa_regime : text {none, on_arrival, evisa, required}
+  * currency_code : char(3)
+  * description : text
+  * is_archived : boolean
+  * created_at, updated_at : timestamptz
+}
+entity cities {
+  * id : bigint <<PK>>
+  --
+  * country_id : bigint <<FK>>
+  * name : text, UQ (country_id, name)
+  * latitude, longitude : numeric(9,6)
+  * description : text
+  * avg_daily_cost_usd : numeric(8,2) > 0
+  * flight_price_usd : numeric(8,2) ≥ 0
+  * flight_hours : numeric(4,1) > 0
+  * is_archived : boolean
+  * created_at, updated_at : timestamptz
+}
+entity city_climate {
+  * city_id : bigint <<PK, FK>>
+  * month : smallint <<PK>> 1–12
+  --
+  * avg_temp_c : numeric(4,1)
+  * precipitation_mm : numeric(5,1) ≥ 0
+  sea_temp_c : numeric(4,1)
+}
+entity criteria {
+  * id : bigint <<PK>>
+  --
+  * code : text <<UQ>>
+  * name, description : text
+  * level : text {city, hotel}
+  * direction : text {max, min}
+  * value_source : text {expert, computed, catalog, ai}
+  * sort_order : smallint
+  * is_active : boolean
+}
+entity city_scores {
+  * city_id : bigint <<PK, FK>>
+  * criterion_id : bigint <<PK, FK>>
+  --
+  * value : numeric(3,1) 0–10
+  * updated_at : timestamptz
+  updated_by : bigint <<FK users>>
+}
+entity hotels {
+  * id : bigint <<PK>>
+  --
+  * city_id : bigint <<FK>>
+  * name : text, UQ (city_id, name)
+  * stars : smallint 1–5
+  * rating : numeric(3,1) 0–10
+  * price_per_night_usd : numeric(8,2) > 0
+  * distance_center_km : numeric(5,2) ≥ 0
+  latitude, longitude : numeric(9,6)
+  * description : text
+  * is_demo, is_archived : boolean
+  * created_at, updated_at : timestamptz
+}
+entity amenities {
+  * id : bigint <<PK>>
+  --
+  * code : text <<UQ>>
+  * name : text
+}
+entity hotel_amenities {
+  * hotel_id : bigint <<PK, FK>>
+  * amenity_id : bigint <<PK, FK>>
+}
+entity attraction_categories {
+  * id : bigint <<PK>>
+  --
+  * code : text <<UQ>>
+  * name : text
+}
+entity attractions {
+  * id : bigint <<PK>>
+  --
+  * city_id : bigint <<FK>>
+  * category_id : bigint <<FK>>
+  * name : text, UQ (city_id, name)
+  * description : text
+  latitude, longitude : numeric(9,6)
+  * visit_duration_min : smallint > 0
+  * price_usd : numeric(7,2) ≥ 0
+  * popularity : smallint 1–10
+  opening_hours : text
+  * is_archived : boolean
+  * created_at, updated_at : timestamptz
+}
+entity attraction_embeddings {
+  * attraction_id : bigint <<PK, FK>>
+  --
+  * model : text
+  * dim : smallint
+  * vector : real[]
+  * source_hash : text (SHA-256)
+  * updated_at : timestamptz
+}
+
+countries ||--o{ cities
+cities ||--o{ city_climate
+cities ||--o{ city_scores
+city_scores }o--|| criteria
+cities ||--o{ hotels
+hotels ||--o{ hotel_amenities
+hotel_amenities }o--|| amenities
+cities ||--o{ attractions
+attractions }o--|| attraction_categories
+attractions ||--o| attraction_embeddings
+@enduml

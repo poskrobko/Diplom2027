@@ -1,0 +1,46 @@
+@startuml 3-4-c4-komponenty-ii
+' C4, уровень 3: компоненты интеллектуального сервиса — дипломная редакция (#F5DD61 — добавлено в дипломе, проект)
+!include <C4/C4_Component>
+!include ../../common/c4style.iuml
+LAYOUT_TOP_DOWN()
+
+Container_Ext(api, "Сервер", "единственный клиент")
+
+Boundary(ai, "Интеллектуальный сервис (FastAPI)", "контейнер") {
+  Component(routers, "Роутеры /v1", "app/routers", "rank, methods, embed, match, profile/parse + explain, route")
+  Component(sec, "Проверка токена", "app/security.py", "X-Service-Token")
+  Component(reg, "Реестр методов МПР", "app/methods/registry.py", "Загрузка модулей по флагам")
+  Component(topsis, "TOPSIS", "methods/topsis.py", "Базовый метод")
+  Component(saw, "SAW, VIKOR, Борда", "methods/saw.py, vikor.py", "Дополнительные методы и сводный рейтинг", $tags="new")
+  Component(ahp, "МАИ", "methods/ahp.py", "Веса по собственному вектору, CR", $tags="new")
+  Component(sens, "Анализ чувствительности", "methods/sensitivity.py", "Устойчивость рейтинга к весам", $tags="new")
+  Component(route, "Маршрут по дням", "services/route", "Часы работы, расстояния, оптимизация порядка", $tags="new")
+  Component(expl, "Обоснование LLM", "services/explain", "Текст обоснования по фактам подборки, проверка", $tags="new")
+  Component(parse, "Разбор текста", "services/parse_profile", "Промпт, JSON-схема, гибридный режим")
+  Component(match, "Сопоставление интересов", "services/matching", "Косинусная близость")
+  Component(res, "Устойчивость и резерв", "app/resilience, app/fallback", "Выключатель, кэш, правила")
+  Component(llm, "Адаптеры моделей", "app/llm, app/embeddings", "Ollama, OpenAI-совместимый API")
+}
+System_Ext(ollama, "Ollama", "qwen3:4b, bge-m3")
+
+Rel(api, routers, "HTTP, JSON")
+Rel_L(routers, sec, "")
+Rel(routers, reg, "rank, ahp, sensitivity")
+Rel(reg, topsis, "")
+Rel(reg, saw, "", $tags="new")
+Rel(reg, ahp, "", $tags="new")
+Rel(reg, sens, "", $tags="new")
+Rel(routers, route, "route", $tags="new")
+Rel(routers, expl, "explain", $tags="new")
+Rel(routers, parse, "profile/parse")
+Rel(routers, match, "match, embed")
+Rel(parse, res, "")
+Rel(match, res, "")
+Rel(expl, res, "", $tags="new")
+Rel(parse, llm, "")
+Rel(match, llm, "")
+Rel(expl, llm, "", $tags="new")
+Rel(llm, ollama, "/api/chat, /api/embed")
+
+$DiplomaLegend()
+@enduml

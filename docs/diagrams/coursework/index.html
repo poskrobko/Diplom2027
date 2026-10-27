@@ -24,6 +24,7 @@
   figure { margin: 0 0 22px; background: var(--paper); border: 1px solid var(--line); padding: 14px; }
   figure a.img { display: block; overflow: hidden; }
   figure img { display: block; max-width: 100%; height: auto; margin: 0 auto; }
+  figure img.shot { max-height: 900px; width: auto; object-fit: contain; border: 1px solid var(--line); }
   figcaption { text-align: center; margin-top: 10px; font-size: 1rem; }
   .src { display: block; text-align: center; font-size: .85rem; color: var(--muted); margin-top: 2px; }
   .src a { color: var(--muted); }
@@ -41,7 +42,7 @@
   
   <p class="meta"><a href="../index.html">← ко всем наборам диаграмм</a></p>
 </div></header>
-<nav aria-label="Разделы"><ul><li><a href="#s21">2.1 Описание бизнес-контекста и текущих процессов</a></li><li><a href="#s22">2.2 Концепция интеллектуального решения и целевые процессы</a></li><li><a href="#s23">2.3 Бизнес-требования и пользовательские сценарии</a></li></ul></nav>
+<nav aria-label="Разделы"><ul><li><a href="#s21">2.1 Описание бизнес-контекста и текущих процессов</a></li><li><a href="#s22">2.2 Концепция интеллектуального решения и целевые процессы</a></li><li><a href="#s23">2.3 Бизнес-требования и пользовательские сценарии</a></li><li><a href="#s31">3.1 Архитектура</a></li><li><a href="#s33">3.3 Информационная база</a></li><li><a href="#s34">3.4 Интеллектуальный компонент</a></li><li><a href="#s35">3.5 Интерфейс пользователя</a></li><li><a href="#s37">3.7 Алгоритмы бизнес-логики</a></li><li><a href="#s38">3.8 Информационная безопасность</a></li><li><a href="#s41">4.1 Стратегия тестирования</a></li><li><a href="#shots">Скриншоты рабочих окон (плакат 6.6)</a></li></ul></nav>
 <main class="wrap">
   <section id="s21">
     <h2>2.1 Описание бизнес-контекста и текущих процессов</h2>
@@ -80,6 +81,205 @@
       <a class="img" href="img/2-6-varianty-ispolzovaniya.png" target="_blank" rel="noopener" title="Открыть в полном размере"><img src="img/2-6-varianty-ispolzovaniya.png" alt="Диаграмма вариантов использования"></a>
       <figcaption>Рисунок 2.6 – Диаграмма вариантов использования</figcaption>
       <span class="src">исходник: <a href="src/2-6-varianty-ispolzovaniya.puml">src/2-6-varianty-ispolzovaniya.puml</a></span>
+    </figure>
+  </section>
+  <section id="s31">
+    <h2>3.1 Архитектура</h2>
+    <figure id="fig-3-1">
+      <a class="img" href="img/3-1-c4-kontekst.png" target="_blank" rel="noopener" title="Открыть в полном размере"><img src="img/3-1-c4-kontekst.png" alt="Диаграмма контекста программного средства (C4, уровень 1)"></a>
+      <figcaption>Рисунок 3.1 – Диаграмма контекста программного средства (C4, уровень 1)</figcaption>
+      <span class="src">исходник: <a href="src/3-1-c4-kontekst.puml">src/3-1-c4-kontekst.puml</a></span>
+    </figure>
+    <figure id="fig-3-2">
+      <a class="img" href="img/3-2-c4-kontejnery.png" target="_blank" rel="noopener" title="Открыть в полном размере"><img src="img/3-2-c4-kontejnery.png" alt="Диаграмма контейнеров программного средства (C4, уровень 2)"></a>
+      <figcaption>Рисунок 3.2 – Диаграмма контейнеров программного средства (C4, уровень 2)</figcaption>
+      <span class="src">исходник: <a href="src/3-2-c4-kontejnery.puml">src/3-2-c4-kontejnery.puml</a></span>
+    </figure>
+    <figure id="fig-3-3">
+      <a class="img" href="img/3-3-c4-komponenty-servera.png" target="_blank" rel="noopener" title="Открыть в полном размере"><img src="img/3-3-c4-komponenty-servera.png" alt="Диаграмма компонентов сервера (C4, уровень 3)"></a>
+      <figcaption>Рисунок 3.3 – Диаграмма компонентов сервера (C4, уровень 3)</figcaption>
+      <span class="src">исходник: <a href="src/3-3-c4-komponenty-servera.puml">src/3-3-c4-komponenty-servera.puml</a></span>
+    </figure>
+    <figure id="fig-3-4">
+      <a class="img" href="img/3-4-c4-komponenty-ii.png" target="_blank" rel="noopener" title="Открыть в полном размере"><img src="img/3-4-c4-komponenty-ii.png" alt="Диаграмма компонентов интеллектуального сервиса (C4, уровень 3)"></a>
+      <figcaption>Рисунок 3.4 – Диаграмма компонентов интеллектуального сервиса (C4, уровень 3)</figcaption>
+      <span class="src">исходник: <a href="src/3-4-c4-komponenty-ii.puml">src/3-4-c4-komponenty-ii.puml</a></span>
+    </figure>
+    <figure id="fig-3-5">
+      <a class="img" href="img/3-5-razvertyvanie.png" target="_blank" rel="noopener" title="Открыть в полном размере"><img src="img/3-5-razvertyvanie.png" alt="Диаграмма развёртывания программного средства"></a>
+      <figcaption>Рисунок 3.5 – Диаграмма развёртывания программного средства</figcaption>
+      <span class="src">исходник: <a href="src/3-5-razvertyvanie.puml">src/3-5-razvertyvanie.puml</a></span>
+    </figure>
+  </section>
+  <section id="s33">
+    <h2>3.3 Информационная база</h2>
+    <figure id="fig-3-6">
+      <a class="img" href="img/3-6-er-polzovateli-profili.png" target="_blank" rel="noopener" title="Открыть в полном размере"><img src="img/3-6-er-polzovateli-profili.png" alt="ER-диаграмма базы данных, лист 1: пользователи и профили предпочтений"></a>
+      <figcaption>Рисунок 3.6 – ER-диаграмма базы данных, лист 1: пользователи и профили предпочтений</figcaption>
+      <span class="src">исходник: <a href="src/3-6-er-polzovateli-profili.puml">src/3-6-er-polzovateli-profili.puml</a></span>
+    </figure>
+    <figure id="fig-3-7">
+      <a class="img" href="img/3-7-er-spravochnik.png" target="_blank" rel="noopener" title="Открыть в полном размере"><img src="img/3-7-er-spravochnik.png" alt="ER-диаграмма базы данных, лист 2: справочник"></a>
+      <figcaption>Рисунок 3.7 – ER-диаграмма базы данных, лист 2: справочник</figcaption>
+      <span class="src">исходник: <a href="src/3-7-er-spravochnik.puml">src/3-7-er-spravochnik.puml</a></span>
+    </figure>
+    <figure id="fig-3-8">
+      <a class="img" href="img/3-8-er-podbor.png" target="_blank" rel="noopener" title="Открыть в полном размере"><img src="img/3-8-er-podbor.png" alt="ER-диаграмма базы данных, лист 3: запуски подбора, подборки и служебные таблицы"></a>
+      <figcaption>Рисунок 3.8 – ER-диаграмма базы данных, лист 3: запуски подбора, подборки и служебные таблицы</figcaption>
+      <span class="src">исходник: <a href="src/3-8-er-podbor.puml">src/3-8-er-podbor.puml</a></span>
+    </figure>
+  </section>
+  <section id="s34">
+    <h2>3.4 Интеллектуальный компонент</h2>
+    <figure id="fig-3-9">
+      <a class="img" href="img/3-9-dejatelnost-topsis.png" target="_blank" rel="noopener" title="Открыть в полном размере"><img src="img/3-9-dejatelnost-topsis.png" alt="Диаграмма деятельности алгоритма TOPSIS"></a>
+      <figcaption>Рисунок 3.9 – Диаграмма деятельности алгоритма TOPSIS</figcaption>
+      <span class="src">исходник: <a href="src/3-9-dejatelnost-topsis.puml">src/3-9-dejatelnost-topsis.puml</a></span>
+    </figure>
+    <figure id="fig-3-10">
+      <a class="img" href="img/3-10-posledovatelnost-razbor-teksta.png" target="_blank" rel="noopener" title="Открыть в полном размере"><img src="img/3-10-posledovatelnost-razbor-teksta.png" alt="Диаграмма последовательности разбора описания поездки"></a>
+      <figcaption>Рисунок 3.10 – Диаграмма последовательности разбора описания поездки</figcaption>
+      <span class="src">исходник: <a href="src/3-10-posledovatelnost-razbor-teksta.puml">src/3-10-posledovatelnost-razbor-teksta.puml</a></span>
+    </figure>
+  </section>
+  <section id="s35">
+    <h2>3.5 Интерфейс пользователя</h2>
+    <figure id="fig-3-11">
+      <a class="img" href="img/3-11-navigacija.png" target="_blank" rel="noopener" title="Открыть в полном размере"><img src="img/3-11-navigacija.png" alt="Схема навигации клиентской части"></a>
+      <figcaption>Рисунок 3.11 – Схема навигации клиентской части</figcaption>
+      <span class="src">исходник: <a href="src/3-11-navigacija.puml">src/3-11-navigacija.puml</a></span>
+    </figure>
+  </section>
+  <section id="s37">
+    <h2>3.7 Алгоритмы бизнес-логики</h2>
+    <figure id="fig-3-17">
+      <a class="img" href="img/3-17-dejatelnost-filtracija.png" target="_blank" rel="noopener" title="Открыть в полном размере"><img src="img/3-17-dejatelnost-filtracija.png" alt="Диаграмма деятельности фильтрации городов и расчёта значений критериев"></a>
+      <figcaption>Рисунок 3.17 – Диаграмма деятельности фильтрации городов и расчёта значений критериев</figcaption>
+      <span class="src">исходник: <a href="src/3-17-dejatelnost-filtracija.puml">src/3-17-dejatelnost-filtracija.puml</a></span>
+    </figure>
+    <figure id="fig-3-18">
+      <a class="img" href="img/3-18-posledovatelnost-podbor.png" target="_blank" rel="noopener" title="Открыть в полном размере"><img src="img/3-18-posledovatelnost-podbor.png" alt="Диаграмма последовательности подбора направлений"></a>
+      <figcaption>Рисунок 3.18 – Диаграмма последовательности подбора направлений</figcaption>
+      <span class="src">исходник: <a href="src/3-18-posledovatelnost-podbor.puml">src/3-18-posledovatelnost-podbor.puml</a></span>
+    </figure>
+    <figure id="fig-3-19">
+      <a class="img" href="img/3-19-posledovatelnost-gorod-podborka.png" target="_blank" rel="noopener" title="Открыть в полном размере"><img src="img/3-19-posledovatelnost-gorod-podborka.png" alt="Диаграмма последовательности подбора в городе и сохранения подборки"></a>
+      <figcaption>Рисунок 3.19 – Диаграмма последовательности подбора в городе и сохранения подборки</figcaption>
+      <span class="src">исходник: <a href="src/3-19-posledovatelnost-gorod-podborka.puml">src/3-19-posledovatelnost-gorod-podborka.puml</a></span>
+    </figure>
+  </section>
+  <section id="s38">
+    <h2>3.8 Информационная безопасность</h2>
+    <figure id="fig-3-20">
+      <a class="img" href="img/3-20-posledovatelnost-autentifikacija.png" target="_blank" rel="noopener" title="Открыть в полном размере"><img src="img/3-20-posledovatelnost-autentifikacija.png" alt="Диаграмма последовательности аутентификации и ротации токена обновления"></a>
+      <figcaption>Рисунок 3.20 – Диаграмма последовательности аутентификации и ротации токена обновления</figcaption>
+      <span class="src">исходник: <a href="src/3-20-posledovatelnost-autentifikacija.puml">src/3-20-posledovatelnost-autentifikacija.puml</a></span>
+    </figure>
+    <figure id="fig-3-21">
+      <a class="img" href="img/3-21-dejatelnost-rezervnoe-kopirovanie.png" target="_blank" rel="noopener" title="Открыть в полном размере"><img src="img/3-21-dejatelnost-rezervnoe-kopirovanie.png" alt="Диаграмма деятельности резервного копирования и безопасной остановки СУБД"></a>
+      <figcaption>Рисунок 3.21 – Диаграмма деятельности резервного копирования и безопасной остановки СУБД</figcaption>
+      <span class="src">исходник: <a href="src/3-21-dejatelnost-rezervnoe-kopirovanie.puml">src/3-21-dejatelnost-rezervnoe-kopirovanie.puml</a></span>
+    </figure>
+  </section>
+  <section id="s41">
+    <h2>4.1 Стратегия тестирования</h2>
+    <figure id="fig-4-1">
+      <a class="img" href="img/4-1-piramida-testirovanija.png" target="_blank" rel="noopener" title="Открыть в полном размере"><img src="img/4-1-piramida-testirovanija.png" alt="Пирамида тестирования программного средства"></a>
+      <figcaption>Рисунок 4.1 – Пирамида тестирования программного средства</figcaption>
+      <span class="src">исходник: <a href="src/4-1-piramida-testirovanija.svg">src/4-1-piramida-testirovanija.svg</a></span>
+    </figure>
+  </section>
+  <section id="shots">
+    <h2>Скриншоты рабочих окон (плакат 6.6)</h2>
+    <figure id="fig-3-12">
+      <a class="img" href="../../screenshots/01-glavnaya.png" target="_blank" rel="noopener" title="Открыть в полном размере"><img src="../../screenshots/01-glavnaya.png" alt="Главная страница" loading="lazy" class="shot"></a>
+      <figcaption>Рисунок 3.12 – Главная страница</figcaption>
+      <span class="src">снимок экрана: docs/screenshots/01-glavnaya.png</span>
+    </figure>
+    <figure id="fig-3-13">
+      <a class="img" href="../../screenshots/05-master-tekst.png" target="_blank" rel="noopener" title="Открыть в полном размере"><img src="../../screenshots/05-master-tekst.png" alt="Мастер предпочтений: разбор описания поездки" loading="lazy" class="shot"></a>
+      <figcaption>Рисунок 3.13 – Мастер предпочтений: разбор описания поездки</figcaption>
+      <span class="src">снимок экрана: docs/screenshots/05-master-tekst.png</span>
+    </figure>
+    <figure id="fig-3-14">
+      <a class="img" href="../../screenshots/08-rezultaty.png" target="_blank" rel="noopener" title="Открыть в полном размере"><img src="../../screenshots/08-rezultaty.png" alt="Страница результатов подбора" loading="lazy" class="shot"></a>
+      <figcaption>Рисунок 3.14 – Страница результатов подбора</figcaption>
+      <span class="src">снимок экрана: docs/screenshots/08-rezultaty.png</span>
+    </figure>
+    <figure id="fig-3-15">
+      <a class="img" href="../../screenshots/09-podbor-v-gorode.png" target="_blank" rel="noopener" title="Открыть в полном размере"><img src="../../screenshots/09-podbor-v-gorode.png" alt="Страница подбора в городе" loading="lazy" class="shot"></a>
+      <figcaption>Рисунок 3.15 – Страница подбора в городе</figcaption>
+      <span class="src">снимок экрана: docs/screenshots/09-podbor-v-gorode.png</span>
+    </figure>
+    <figure id="fig-3-16">
+      <a class="img" href="../../screenshots/18-mobilnaya-glavnaya.png" target="_blank" rel="noopener" title="Открыть в полном размере"><img src="../../screenshots/18-mobilnaya-glavnaya.png" alt="Главная страница на экране смартфона" loading="lazy" class="shot"></a>
+      <figcaption>Рисунок 3.16 – Главная страница на экране смартфона</figcaption>
+      <span class="src">снимок экрана: docs/screenshots/18-mobilnaya-glavnaya.png</span>
+    </figure>
+    <figure id="fig-5-1">
+      <a class="img" href="../../screenshots/03-katalog.png" target="_blank" rel="noopener" title="Открыть в полном размере"><img src="../../screenshots/03-katalog.png" alt="Каталог стран" loading="lazy" class="shot"></a>
+      <figcaption>Рисунок 5.1 – Каталог стран</figcaption>
+      <span class="src">снимок экрана: docs/screenshots/03-katalog.png</span>
+    </figure>
+    <figure id="fig-5-2">
+      <a class="img" href="../../screenshots/04-gorod.png" target="_blank" rel="noopener" title="Открыть в полном размере"><img src="../../screenshots/04-gorod.png" alt="Карточка города" loading="lazy" class="shot"></a>
+      <figcaption>Рисунок 5.2 – Карточка города</figcaption>
+      <span class="src">снимок экрана: docs/screenshots/04-gorod.png</span>
+    </figure>
+    <figure id="fig-5-3">
+      <a class="img" href="../../screenshots/02-vhod.png" target="_blank" rel="noopener" title="Открыть в полном размере"><img src="../../screenshots/02-vhod.png" alt="Страница входа" loading="lazy" class="shot"></a>
+      <figcaption>Рисунок 5.3 – Страница входа</figcaption>
+      <span class="src">снимок экрана: docs/screenshots/02-vhod.png</span>
+    </figure>
+    <figure id="fig-5-4">
+      <a class="img" href="../../screenshots/06-master-ogranicheniya.png" target="_blank" rel="noopener" title="Открыть в полном размере"><img src="../../screenshots/06-master-ogranicheniya.png" alt="Мастер предпочтений: ограничения поездки" loading="lazy" class="shot"></a>
+      <figcaption>Рисунок 5.4 – Мастер предпочтений: ограничения поездки</figcaption>
+      <span class="src">снимок экрана: docs/screenshots/06-master-ogranicheniya.png</span>
+    </figure>
+    <figure id="fig-5-5">
+      <a class="img" href="../../screenshots/07-master-vazhnost.png" target="_blank" rel="noopener" title="Открыть в полном размере"><img src="../../screenshots/07-master-vazhnost.png" alt="Мастер предпочтений: важность критериев" loading="lazy" class="shot"></a>
+      <figcaption>Рисунок 5.5 – Мастер предпочтений: важность критериев</figcaption>
+      <span class="src">снимок экрана: docs/screenshots/07-master-vazhnost.png</span>
+    </figure>
+    <figure id="fig-5-6">
+      <a class="img" href="../../screenshots/10-moi-podborki.png" target="_blank" rel="noopener" title="Открыть в полном размере"><img src="../../screenshots/10-moi-podborki.png" alt="Мои подборки" loading="lazy" class="shot"></a>
+      <figcaption>Рисунок 5.6 – Мои подборки</figcaption>
+      <span class="src">снимок экрана: docs/screenshots/10-moi-podborki.png</span>
+    </figure>
+    <figure id="fig-5-7">
+      <a class="img" href="../../screenshots/11-kartochka-podborki.png" target="_blank" rel="noopener" title="Открыть в полном размере"><img src="../../screenshots/11-kartochka-podborki.png" alt="Карточка подборки" loading="lazy" class="shot"></a>
+      <figcaption>Рисунок 5.7 – Карточка подборки</figcaption>
+      <span class="src">снимок экрана: docs/screenshots/11-kartochka-podborki.png</span>
+    </figure>
+    <figure id="fig-5-8">
+      <a class="img" href="../../screenshots/12-istoriya.png" target="_blank" rel="noopener" title="Открыть в полном размере"><img src="../../screenshots/12-istoriya.png" alt="История подборов" loading="lazy" class="shot"></a>
+      <figcaption>Рисунок 5.8 – История подборов</figcaption>
+      <span class="src">снимок экрана: docs/screenshots/12-istoriya.png</span>
+    </figure>
+    <figure id="fig-5-9">
+      <a class="img" href="../../screenshots/13-baza-znanij.png" target="_blank" rel="noopener" title="Открыть в полном размере"><img src="../../screenshots/13-baza-znanij.png" alt="База знаний" loading="lazy" class="shot"></a>
+      <figcaption>Рисунок 5.9 – База знаний</figcaption>
+      <span class="src">снимок экрана: docs/screenshots/13-baza-znanij.png</span>
+    </figure>
+    <figure id="fig-5-10">
+      <a class="img" href="../../screenshots/14-baza-znanij-goroda.png" target="_blank" rel="noopener" title="Открыть в полном размере"><img src="../../screenshots/14-baza-znanij-goroda.png" alt="База знаний: список городов" loading="lazy" class="shot"></a>
+      <figcaption>Рисунок 5.10 – База знаний: список городов</figcaption>
+      <span class="src">снимок экрана: docs/screenshots/14-baza-znanij-goroda.png</span>
+    </figure>
+    <figure id="fig-5-11">
+      <a class="img" href="../../screenshots/15-admin-polzovateli.png" target="_blank" rel="noopener" title="Открыть в полном размере"><img src="../../screenshots/15-admin-polzovateli.png" alt="Администрирование: пользователи" loading="lazy" class="shot"></a>
+      <figcaption>Рисунок 5.11 – Администрирование: пользователи</figcaption>
+      <span class="src">снимок экрана: docs/screenshots/15-admin-polzovateli.png</span>
+    </figure>
+    <figure id="fig-5-12">
+      <a class="img" href="../../screenshots/16-admin-zhurnal-ii.png" target="_blank" rel="noopener" title="Открыть в полном размере"><img src="../../screenshots/16-admin-zhurnal-ii.png" alt="Администрирование: журнал обращений к интеллектуальному сервису" loading="lazy" class="shot"></a>
+      <figcaption>Рисунок 5.12 – Администрирование: журнал обращений к интеллектуальному сервису</figcaption>
+      <span class="src">снимок экрана: docs/screenshots/16-admin-zhurnal-ii.png</span>
+    </figure>
+    <figure id="fig-5-13">
+      <a class="img" href="../../screenshots/17-admin-sistema.png" target="_blank" rel="noopener" title="Открыть в полном размере"><img src="../../screenshots/17-admin-sistema.png" alt="Администрирование: состояние системы" loading="lazy" class="shot"></a>
+      <figcaption>Рисунок 5.13 – Администрирование: состояние системы</figcaption>
+      <span class="src">снимок экрана: docs/screenshots/17-admin-sistema.png</span>
     </figure>
   </section>
 </main>

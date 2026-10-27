@@ -1,0 +1,106 @@
+@startuml 3-9-er-diplomnaja-vetka
+' ER-диаграмма, лист 4: дипломная ветка миграций (ПРОЕКТ; состав таблиц — 02-db-schema.md §6, поля предварительные)
+!include ../../common/er.iuml
+skinparam class {
+  BackgroundColor<<new>> #F5DD61
+}
+
+entity profile_versions <<new>> {
+  * id : bigint <<PK>>
+  --
+  * profile_id : bigint <<FK>>
+  * version : smallint, UQ (profile_id, version)
+  * snapshot : jsonb
+  * reason : text {manual, learning}
+  * created_at : timestamptz
+}
+entity pairwise_comparisons <<new>> {
+  * profile_id : bigint <<PK, FK>>
+  * criterion_a_id : bigint <<PK, FK>>
+  * criterion_b_id : bigint <<PK, FK>>
+  --
+  * value : numeric(5,3) 1/9 … 9 (шкала Саати)
+  * updated_at : timestamptz
+}
+entity selection_ratings <<new>> {
+  * id : bigint <<PK>>
+  --
+  * selection_id : bigint <<FK>>
+  * overall : smallint 1–5
+  city_rating, hotel_rating : smallint 1–5
+  comment_enc : bytea (AES-256-GCM)
+  * created_at : timestamptz
+}
+entity kb_import_jobs <<new>> {
+  * id : bigint <<PK>>
+  --
+  * user_id : bigint <<FK>>
+  * file_name : text
+  * object_type : text {countries, cities, hotels, attractions}
+  * status : text {validated, applied, failed}
+  * rows_total, rows_created, rows_updated : integer
+  * created_at : timestamptz
+}
+entity kb_import_errors <<new>> {
+  * job_id : bigint <<PK, FK>>
+  * row_no : integer <<PK>>
+  * field : text <<PK>>
+  --
+  * message : text
+}
+entity route_days <<new>> {
+  * id : bigint <<PK>>
+  --
+  * selection_id : bigint <<FK>>
+  * day_no : smallint, UQ (selection_id, day_no)
+  total_minutes : integer
+  distance_km : numeric(6,2)
+}
+entity route_items <<new>> {
+  * route_day_id : bigint <<PK, FK>>
+  * position : smallint <<PK>>
+  --
+  * attraction_id : bigint <<FK>>
+  start_time : time
+  travel_min : smallint
+}
+entity preference_profiles {
+  * id : bigint <<PK>>
+  --
+  (лист 1)
+}
+entity criteria {
+  * id : bigint <<PK>>
+  --
+  (лист 2)
+}
+entity selections {
+  * id : bigint <<PK>>
+  --
+  (лист 3)
+}
+entity users {
+  * id : bigint <<PK>>
+  --
+  (лист 1)
+}
+entity attractions {
+  * id : bigint <<PK>>
+  --
+  (лист 2)
+}
+
+preference_profiles ||--o{ profile_versions
+preference_profiles ||--o{ pairwise_comparisons
+pairwise_comparisons }o--|| criteria
+selections ||--o{ selection_ratings
+selections ||--o{ route_days
+route_days ||--o{ route_items
+route_items }o--|| attractions
+users ||--o{ kb_import_jobs
+kb_import_jobs ||--o{ kb_import_errors
+
+legend right
+  <back:#F5DD61>      </back>  Таблицы дипломной ветки миграций (проект)
+endlegend
+@enduml

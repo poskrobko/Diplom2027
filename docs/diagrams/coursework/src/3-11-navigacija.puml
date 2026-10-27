@@ -1,0 +1,59 @@
+@startuml 3-11-navigacija
+' Схема навигации клиентской части (frontend/src/router.tsx, layout/Layout.tsx)
+!include ../../common/style.iuml
+skinparam nodesep 45
+skinparam ranksep 60
+skinparam rectangle {
+  RoundCorner 10
+}
+
+package "Доступно всем" as P1 {
+  rectangle "Главная\n/" as home
+  rectangle "Каталог: страны\n/catalog" as cat
+  rectangle "Страна\n/catalog/countries/:id" as country
+  rectangle "Город\n/catalog/cities/:id" as city
+  rectangle "Страница не найдена\nлюбой другой адрес" as nf
+}
+package "Гость" as P2 {
+  rectangle "Вход\n/login" as login
+  rectangle "Регистрация\n/register" as reg
+}
+package "Турист и выше" as P3 {
+  rectangle "Мастер предпочтений  /preferences\n1 Своими словами · 2 Ограничения · 3 Важность\n4 Интересы · 5 Отель" as pref
+  rectangle "Результаты подбора\n/results/:runId" as res
+  rectangle "История подборов\n/results" as hist
+  rectangle "Подбор в городе\n/results/:runId/cities/:cityId" as pick
+  rectangle "Карточка подборки\n/selections/:id" as sel
+  rectangle "Мои подборки\n/selections" as sels
+}
+package "Эксперт и выше" as P4 {
+  rectangle "База знаний  /kb\nСтраны · Города · Отели ·\nДостопримечательности · векторы" as kb
+}
+package "Администратор" as P5 {
+  rectangle "Администрирование  /admin?tab=\nusers · criteria · ai-log · backups · system" as adm
+}
+
+home -right-> cat : «Каталог»
+cat -right-> country
+country -right-> city
+home -down-> login : «Вход»
+login -right-> reg : «Регистрация»
+home -down-> pref : «Подобрать поездку»
+city -down-> pref : «Подобрать поездку»
+login -down-> pref : после входа
+pref -down-> res : «Сохранить и подобрать»
+res -up-> pref : «Изменить предпочтения»
+hist -right-> res
+res -right-> pick : «Подобрать отель и места»
+pick -down-> sel : «Сохранить подборку»
+sels -right-> sel
+P3 -[hidden]down-> P4
+P4 -[hidden]right-> P5
+
+legend bottom left
+  Шапка на всех страницах: «Каталог», «Подобрать поездку», «Мои подборки» (турист),
+  «База знаний» (эксперт), «Администрирование» (администратор), меню пользователя
+  («История подборов», «Мои подборки», «Выйти»). Гость при переходе на закрытую страницу направляется на вход,
+  при недостаточной роли выводится сообщение «Недостаточно прав».
+endlegend
+@enduml

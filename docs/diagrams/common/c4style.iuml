@@ -20,3 +20,11 @@ UpdateBoundaryStyle($bgColor="#FFFFFF", $fontColor="#000000", $borderColor="#000
 UpdateRelStyle($textColor="#000000", $lineColor="#000000")
 AddElementTag("new", $bgColor="#F5DD61", $fontColor="#000000", $borderColor="#000000")
 AddRelTag("new", $textColor="#000000", $lineColor="#B08800", $lineStyle=DashedLine())
+!procedure $DiplomaLegend()
+skinparam legendBackgroundColor #FFFFFF
+skinparam legendBorderColor #000000
+skinparam legendFontColor #000000
+legend right
+  <back:#F5DD61>      </back>  <color:#000000>Добавлено в дипломе (штриховые связи — новые)</color>
+endlegend
+!endprocedure
