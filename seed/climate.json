@@ -1,0 +1,2774 @@
+[
+  {
+    "city_key": "moscow",
+    "month": 1,
+    "avg_temp_c": -6.5,
+    "precipitation_mm": 52.0,
+    "sea_temp_c": null
+  },
+  {
+    "city_key": "moscow",
+    "month": 2,
+    "avg_temp_c": -6.0,
+    "precipitation_mm": 41.0,
+    "sea_temp_c": null
+  },
+  {
+    "city_key": "moscow",
+    "month": 3,
+    "avg_temp_c": -1.0,
+    "precipitation_mm": 35.0,
+    "sea_temp_c": null
+  },
+  {
+    "city_key": "moscow",
+    "month": 4,
+    "avg_temp_c": 6.5,
+    "precipitation_mm": 37.0,
+    "sea_temp_c": null
+  },
+  {
+    "city_key": "moscow",
+    "month": 5,
+    "avg_temp_c": 13.0,
+    "precipitation_mm": 49.0,
+    "sea_temp_c": null
+  },
+  {
+    "city_key": "moscow",
+    "month": 6,
+    "avg_temp_c": 17.0,
+    "precipitation_mm": 80.0,
+    "sea_temp_c": null
+  },
+  {
+    "city_key": "moscow",
+    "month": 7,
+    "avg_temp_c": 19.5,
+    "precipitation_mm": 85.0,
+    "sea_temp_c": null
+  },
+  {
+    "city_key": "moscow",
+    "month": 8,
+    "avg_temp_c": 17.5,
+    "precipitation_mm": 82.0,
+    "sea_temp_c": null
+  },
+  {
+    "city_key": "moscow",
+    "month": 9,
+    "avg_temp_c": 11.5,
+    "precipitation_mm": 68.0,
+    "sea_temp_c": null
+  },
+  {
+    "city_key": "moscow",
+    "month": 10,
+    "avg_temp_c": 5.5,
+    "precipitation_mm": 71.0,
+    "sea_temp_c": null
+  },
+  {
+    "city_key": "moscow",
+    "month": 11,
+    "avg_temp_c": -0.5,
+    "precipitation_mm": 55.0,
+    "sea_temp_c": null
+  },
+  {
+    "city_key": "moscow",
+    "month": 12,
+    "avg_temp_c": -4.5,
+    "precipitation_mm": 52.0,
+    "sea_temp_c": null
+  },
+  {
+    "city_key": "saint_petersburg",
+    "month": 1,
+    "avg_temp_c": -5.5,
+    "precipitation_mm": 46.0,
+    "sea_temp_c": 0.5
+  },
+  {
+    "city_key": "saint_petersburg",
+    "month": 2,
+    "avg_temp_c": -5.8,
+    "precipitation_mm": 36.0,
+    "sea_temp_c": 0.0
+  },
+  {
+    "city_key": "saint_petersburg",
+    "month": 3,
+    "avg_temp_c": -1.3,
+    "precipitation_mm": 36.0,
+    "sea_temp_c": 0.0
+  },
+  {
+    "city_key": "saint_petersburg",
+    "month": 4,
+    "avg_temp_c": 5.1,
+    "precipitation_mm": 37.0,
+    "sea_temp_c": 2.0
+  },
+  {
+    "city_key": "saint_petersburg",
+    "month": 5,
+    "avg_temp_c": 11.3,
+    "precipitation_mm": 47.0,
+    "sea_temp_c": 8.0
+  },
+  {
+    "city_key": "saint_petersburg",
+    "month": 6,
+    "avg_temp_c": 15.7,
+    "precipitation_mm": 69.0,
+    "sea_temp_c": 15.0
+  },
+  {
+    "city_key": "saint_petersburg",
+    "month": 7,
+    "avg_temp_c": 18.8,
+    "precipitation_mm": 84.0,
+    "sea_temp_c": 19.0
+  },
+  {
+    "city_key": "saint_petersburg",
+    "month": 8,
+    "avg_temp_c": 16.9,
+    "precipitation_mm": 87.0,
+    "sea_temp_c": 18.0
+  },
+  {
+    "city_key": "saint_petersburg",
+    "month": 9,
+    "avg_temp_c": 11.6,
+    "precipitation_mm": 57.0,
+    "sea_temp_c": 13.0
+  },
+  {
+    "city_key": "saint_petersburg",
+    "month": 10,
+    "avg_temp_c": 5.6,
+    "precipitation_mm": 64.0,
+    "sea_temp_c": 8.0
+  },
+  {
+    "city_key": "saint_petersburg",
+    "month": 11,
+    "avg_temp_c": 0.2,
+    "precipitation_mm": 56.0,
+    "sea_temp_c": 4.0
+  },
+  {
+    "city_key": "saint_petersburg",
+    "month": 12,
+    "avg_temp_c": -3.3,
+    "precipitation_mm": 51.0,
+    "sea_temp_c": 1.5
+  },
+  {
+    "city_key": "sochi",
+    "month": 1,
+    "avg_temp_c": 6.2,
+    "precipitation_mm": 183.0,
+    "sea_temp_c": 9.5
+  },
+  {
+    "city_key": "sochi",
+    "month": 2,
+    "avg_temp_c": 6.6,
+    "precipitation_mm": 137.0,
+    "sea_temp_c": 8.8
+  },
+  {
+    "city_key": "sochi",
+    "month": 3,
+    "avg_temp_c": 8.8,
+    "precipitation_mm": 129.0,
+    "sea_temp_c": 9.2
+  },
+  {
+    "city_key": "sochi",
+    "month": 4,
+    "avg_temp_c": 12.6,
+    "precipitation_mm": 108.0,
+    "sea_temp_c": 11.0
+  },
+  {
+    "city_key": "sochi",
+    "month": 5,
+    "avg_temp_c": 16.8,
+    "precipitation_mm": 91.0,
+    "sea_temp_c": 16.0
+  },
+  {
+    "city_key": "sochi",
+    "month": 6,
+    "avg_temp_c": 21.0,
+    "precipitation_mm": 91.0,
+    "sea_temp_c": 21.5
+  },
+  {
+    "city_key": "sochi",
+    "month": 7,
+    "avg_temp_c": 23.8,
+    "precipitation_mm": 107.0,
+    "sea_temp_c": 24.8
+  },
+  {
+    "city_key": "sochi",
+    "month": 8,
+    "avg_temp_c": 24.2,
+    "precipitation_mm": 113.0,
+    "sea_temp_c": 25.5
+  },
+  {
+    "city_key": "sochi",
+    "month": 9,
+    "avg_temp_c": 20.3,
+    "precipitation_mm": 130.0,
+    "sea_temp_c": 22.5
+  },
+  {
+    "city_key": "sochi",
+    "month": 10,
+    "avg_temp_c": 15.6,
+    "precipitation_mm": 159.0,
+    "sea_temp_c": 18.5
+  },
+  {
+    "city_key": "sochi",
+    "month": 11,
+    "avg_temp_c": 11.1,
+    "precipitation_mm": 173.0,
+    "sea_temp_c": 14.5
+  },
+  {
+    "city_key": "sochi",
+    "month": 12,
+    "avg_temp_c": 7.9,
+    "precipitation_mm": 194.0,
+    "sea_temp_c": 11.5
+  },
+  {
+    "city_key": "kazan",
+    "month": 1,
+    "avg_temp_c": -10.4,
+    "precipitation_mm": 41.0,
+    "sea_temp_c": null
+  },
+  {
+    "city_key": "kazan",
+    "month": 2,
+    "avg_temp_c": -9.6,
+    "precipitation_mm": 33.0,
+    "sea_temp_c": null
+  },
+  {
+    "city_key": "kazan",
+    "month": 3,
+    "avg_temp_c": -3.4,
+    "precipitation_mm": 30.0,
+    "sea_temp_c": null
+  },
+  {
+    "city_key": "kazan",
+    "month": 4,
+    "avg_temp_c": 6.0,
+    "precipitation_mm": 32.0,
+    "sea_temp_c": null
+  },
+  {
+    "city_key": "kazan",
+    "month": 5,
+    "avg_temp_c": 13.3,
+    "precipitation_mm": 42.0,
+    "sea_temp_c": null
+  },
+  {
+    "city_key": "kazan",
+    "month": 6,
+    "avg_temp_c": 18.0,
+    "precipitation_mm": 59.0,
+    "sea_temp_c": null
+  },
+  {
+    "city_key": "kazan",
+    "month": 7,
+    "avg_temp_c": 20.2,
+    "precipitation_mm": 64.0,
+    "sea_temp_c": null
+  },
+  {
+    "city_key": "kazan",
+    "month": 8,
+    "avg_temp_c": 17.8,
+    "precipitation_mm": 58.0,
+    "sea_temp_c": null
+  },
+  {
+    "city_key": "kazan",
+    "month": 9,
+    "avg_temp_c": 11.7,
+    "precipitation_mm": 51.0,
+    "sea_temp_c": null
+  },
+  {
+    "city_key": "kazan",
+    "month": 10,
+    "avg_temp_c": 4.8,
+    "precipitation_mm": 53.0,
+    "sea_temp_c": null
+  },
+  {
+    "city_key": "kazan",
+    "month": 11,
+    "avg_temp_c": -2.6,
+    "precipitation_mm": 46.0,
+    "sea_temp_c": null
+  },
+  {
+    "city_key": "kazan",
+    "month": 12,
+    "avg_temp_c": -8.1,
+    "precipitation_mm": 45.0,
+    "sea_temp_c": null
+  },
+  {
+    "city_key": "tbilisi",
+    "month": 1,
+    "avg_temp_c": 1.5,
+    "precipitation_mm": 19.0,
+    "sea_temp_c": null
+  },
+  {
+    "city_key": "tbilisi",
+    "month": 2,
+    "avg_temp_c": 2.9,
+    "precipitation_mm": 26.0,
+    "sea_temp_c": null
+  },
+  {
+    "city_key": "tbilisi",
+    "month": 3,
+    "avg_temp_c": 7.0,
+    "precipitation_mm": 33.0,
+    "sea_temp_c": null
+  },
+  {
+    "city_key": "tbilisi",
+    "month": 4,
+    "avg_temp_c": 12.3,
+    "precipitation_mm": 54.0,
+    "sea_temp_c": null
+  },
+  {
+    "city_key": "tbilisi",
+    "month": 5,
+    "avg_temp_c": 17.5,
+    "precipitation_mm": 78.0,
+    "sea_temp_c": null
+  },
+  {
+    "city_key": "tbilisi",
+    "month": 6,
+    "avg_temp_c": 21.6,
+    "precipitation_mm": 75.0,
+    "sea_temp_c": null
+  },
+  {
+    "city_key": "tbilisi",
+    "month": 7,
+    "avg_temp_c": 24.9,
+    "precipitation_mm": 45.0,
+    "sea_temp_c": null
+  },
+  {
+    "city_key": "tbilisi",
+    "month": 8,
+    "avg_temp_c": 24.5,
+    "precipitation_mm": 49.0,
+    "sea_temp_c": null
+  },
+  {
+    "city_key": "tbilisi",
+    "month": 9,
+    "avg_temp_c": 19.7,
+    "precipitation_mm": 40.0,
+    "sea_temp_c": null
+  },
+  {
+    "city_key": "tbilisi",
+    "month": 10,
+    "avg_temp_c": 13.6,
+    "precipitation_mm": 38.0,
+    "sea_temp_c": null
+  },
+  {
+    "city_key": "tbilisi",
+    "month": 11,
+    "avg_temp_c": 7.3,
+    "precipitation_mm": 32.0,
+    "sea_temp_c": null
+  },
+  {
+    "city_key": "tbilisi",
+    "month": 12,
+    "avg_temp_c": 2.8,
+    "precipitation_mm": 24.0,
+    "sea_temp_c": null
+  },
+  {
+    "city_key": "batumi",
+    "month": 1,
+    "avg_temp_c": 7.0,
+    "precipitation_mm": 253.0,
+    "sea_temp_c": 11.0
+  },
+  {
+    "city_key": "batumi",
+    "month": 2,
+    "avg_temp_c": 7.4,
+    "precipitation_mm": 195.0,
+    "sea_temp_c": 10.0
+  },
+  {
+    "city_key": "batumi",
+    "month": 3,
+    "avg_temp_c": 9.6,
+    "precipitation_mm": 152.0,
+    "sea_temp_c": 10.0
+  },
+  {
+    "city_key": "batumi",
+    "month": 4,
+    "avg_temp_c": 12.8,
+    "precipitation_mm": 115.0,
+    "sea_temp_c": 12.0
+  },
+  {
+    "city_key": "batumi",
+    "month": 5,
+    "avg_temp_c": 17.0,
+    "precipitation_mm": 82.0,
+    "sea_temp_c": 16.0
+  },
+  {
+    "city_key": "batumi",
+    "month": 6,
+    "avg_temp_c": 21.1,
+    "precipitation_mm": 177.0,
+    "sea_temp_c": 22.0
+  },
+  {
+    "city_key": "batumi",
+    "month": 7,
+    "avg_temp_c": 23.6,
+    "precipitation_mm": 191.0,
+    "sea_temp_c": 25.0
+  },
+  {
+    "city_key": "batumi",
+    "month": 8,
+    "avg_temp_c": 23.8,
+    "precipitation_mm": 281.0,
+    "sea_temp_c": 26.0
+  },
+  {
+    "city_key": "batumi",
+    "month": 9,
+    "avg_temp_c": 20.7,
+    "precipitation_mm": 307.0,
+    "sea_temp_c": 24.0
+  },
+  {
+    "city_key": "batumi",
+    "month": 10,
+    "avg_temp_c": 16.7,
+    "precipitation_mm": 288.0,
+    "sea_temp_c": 20.0
+  },
+  {
+    "city_key": "batumi",
+    "month": 11,
+    "avg_temp_c": 12.4,
+    "precipitation_mm": 288.0,
+    "sea_temp_c": 16.0
+  },
+  {
+    "city_key": "batumi",
+    "month": 12,
+    "avg_temp_c": 8.9,
+    "precipitation_mm": 302.0,
+    "sea_temp_c": 13.0
+  },
+  {
+    "city_key": "kutaisi",
+    "month": 1,
+    "avg_temp_c": 5.4,
+    "precipitation_mm": 134.0,
+    "sea_temp_c": null
+  },
+  {
+    "city_key": "kutaisi",
+    "month": 2,
+    "avg_temp_c": 6.4,
+    "precipitation_mm": 124.0,
+    "sea_temp_c": null
+  },
+  {
+    "city_key": "kutaisi",
+    "month": 3,
+    "avg_temp_c": 9.5,
+    "precipitation_mm": 120.0,
+    "sea_temp_c": null
+  },
+  {
+    "city_key": "kutaisi",
+    "month": 4,
+    "avg_temp_c": 14.3,
+    "precipitation_mm": 100.0,
+    "sea_temp_c": null
+  },
+  {
+    "city_key": "kutaisi",
+    "month": 5,
+    "avg_temp_c": 18.8,
+    "precipitation_mm": 82.0,
+    "sea_temp_c": null
+  },
+  {
+    "city_key": "kutaisi",
+    "month": 6,
+    "avg_temp_c": 22.3,
+    "precipitation_mm": 77.0,
+    "sea_temp_c": null
+  },
+  {
+    "city_key": "kutaisi",
+    "month": 7,
+    "avg_temp_c": 24.5,
+    "precipitation_mm": 81.0,
+    "sea_temp_c": null
+  },
+  {
+    "city_key": "kutaisi",
+    "month": 8,
+    "avg_temp_c": 24.8,
+    "precipitation_mm": 90.0,
+    "sea_temp_c": null
+  },
+  {
+    "city_key": "kutaisi",
+    "month": 9,
+    "avg_temp_c": 21.0,
+    "precipitation_mm": 113.0,
+    "sea_temp_c": null
+  },
+  {
+    "city_key": "kutaisi",
+    "month": 10,
+    "avg_temp_c": 16.4,
+    "precipitation_mm": 126.0,
+    "sea_temp_c": null
+  },
+  {
+    "city_key": "kutaisi",
+    "month": 11,
+    "avg_temp_c": 11.1,
+    "precipitation_mm": 154.0,
+    "sea_temp_c": null
+  },
+  {
+    "city_key": "kutaisi",
+    "month": 12,
+    "avg_temp_c": 7.0,
+    "precipitation_mm": 145.0,
+    "sea_temp_c": null
+  },
+  {
+    "city_key": "stepantsminda",
+    "month": 1,
+    "avg_temp_c": -5.0,
+    "precipitation_mm": 33.0,
+    "sea_temp_c": null
+  },
+  {
+    "city_key": "stepantsminda",
+    "month": 2,
+    "avg_temp_c": -4.4,
+    "precipitation_mm": 40.0,
+    "sea_temp_c": null
+  },
+  {
+    "city_key": "stepantsminda",
+    "month": 3,
+    "avg_temp_c": -1.0,
+    "precipitation_mm": 63.0,
+    "sea_temp_c": null
+  },
+  {
+    "city_key": "stepantsminda",
+    "month": 4,
+    "avg_temp_c": 4.5,
+    "precipitation_mm": 94.0,
+    "sea_temp_c": null
+  },
+  {
+    "city_key": "stepantsminda",
+    "month": 5,
+    "avg_temp_c": 9.0,
+    "precipitation_mm": 129.0,
+    "sea_temp_c": null
+  },
+  {
+    "city_key": "stepantsminda",
+    "month": 6,
+    "avg_temp_c": 12.5,
+    "precipitation_mm": 121.0,
+    "sea_temp_c": null
+  },
+  {
+    "city_key": "stepantsminda",
+    "month": 7,
+    "avg_temp_c": 15.5,
+    "precipitation_mm": 91.0,
+    "sea_temp_c": null
+  },
+  {
+    "city_key": "stepantsminda",
+    "month": 8,
+    "avg_temp_c": 15.5,
+    "precipitation_mm": 83.0,
+    "sea_temp_c": null
+  },
+  {
+    "city_key": "stepantsminda",
+    "month": 9,
+    "avg_temp_c": 11.0,
+    "precipitation_mm": 72.0,
+    "sea_temp_c": null
+  },
+  {
+    "city_key": "stepantsminda",
+    "month": 10,
+    "avg_temp_c": 6.0,
+    "precipitation_mm": 63.0,
+    "sea_temp_c": null
+  },
+  {
+    "city_key": "stepantsminda",
+    "month": 11,
+    "avg_temp_c": 0.5,
+    "precipitation_mm": 49.0,
+    "sea_temp_c": null
+  },
+  {
+    "city_key": "stepantsminda",
+    "month": 12,
+    "avg_temp_c": -3.5,
+    "precipitation_mm": 35.0,
+    "sea_temp_c": null
+  },
+  {
+    "city_key": "yerevan",
+    "month": 1,
+    "avg_temp_c": -3.5,
+    "precipitation_mm": 21.0,
+    "sea_temp_c": null
+  },
+  {
+    "city_key": "yerevan",
+    "month": 2,
+    "avg_temp_c": -1.0,
+    "precipitation_mm": 23.0,
+    "sea_temp_c": null
+  },
+  {
+    "city_key": "yerevan",
+    "month": 3,
+    "avg_temp_c": 5.5,
+    "precipitation_mm": 33.0,
+    "sea_temp_c": null
+  },
+  {
+    "city_key": "yerevan",
+    "month": 4,
+    "avg_temp_c": 12.5,
+    "precipitation_mm": 43.0,
+    "sea_temp_c": null
+  },
+  {
+    "city_key": "yerevan",
+    "month": 5,
+    "avg_temp_c": 17.5,
+    "precipitation_mm": 49.0,
+    "sea_temp_c": null
+  },
+  {
+    "city_key": "yerevan",
+    "month": 6,
+    "avg_temp_c": 22.5,
+    "precipitation_mm": 24.0,
+    "sea_temp_c": null
+  },
+  {
+    "city_key": "yerevan",
+    "month": 7,
+    "avg_temp_c": 26.5,
+    "precipitation_mm": 14.0,
+    "sea_temp_c": null
+  },
+  {
+    "city_key": "yerevan",
+    "month": 8,
+    "avg_temp_c": 26.0,
+    "precipitation_mm": 9.0,
+    "sea_temp_c": null
+  },
+  {
+    "city_key": "yerevan",
+    "month": 9,
+    "avg_temp_c": 21.0,
+    "precipitation_mm": 12.0,
+    "sea_temp_c": null
+  },
+  {
+    "city_key": "yerevan",
+    "month": 10,
+    "avg_temp_c": 13.5,
+    "precipitation_mm": 25.0,
+    "sea_temp_c": null
+  },
+  {
+    "city_key": "yerevan",
+    "month": 11,
+    "avg_temp_c": 6.0,
+    "precipitation_mm": 27.0,
+    "sea_temp_c": null
+  },
+  {
+    "city_key": "yerevan",
+    "month": 12,
+    "avg_temp_c": -0.5,
+    "precipitation_mm": 24.0,
+    "sea_temp_c": null
+  },
+  {
+    "city_key": "dilijan",
+    "month": 1,
+    "avg_temp_c": -4.0,
+    "precipitation_mm": 21.0,
+    "sea_temp_c": null
+  },
+  {
+    "city_key": "dilijan",
+    "month": 2,
+    "avg_temp_c": -2.5,
+    "precipitation_mm": 26.0,
+    "sea_temp_c": null
+  },
+  {
+    "city_key": "dilijan",
+    "month": 3,
+    "avg_temp_c": 1.5,
+    "precipitation_mm": 40.0,
+    "sea_temp_c": null
+  },
+  {
+    "city_key": "dilijan",
+    "month": 4,
+    "avg_temp_c": 7.5,
+    "precipitation_mm": 63.0,
+    "sea_temp_c": null
+  },
+  {
+    "city_key": "dilijan",
+    "month": 5,
+    "avg_temp_c": 12.0,
+    "precipitation_mm": 88.0,
+    "sea_temp_c": null
+  },
+  {
+    "city_key": "dilijan",
+    "month": 6,
+    "avg_temp_c": 15.5,
+    "precipitation_mm": 85.0,
+    "sea_temp_c": null
+  },
+  {
+    "city_key": "dilijan",
+    "month": 7,
+    "avg_temp_c": 18.5,
+    "precipitation_mm": 58.0,
+    "sea_temp_c": null
+  },
+  {
+    "city_key": "dilijan",
+    "month": 8,
+    "avg_temp_c": 18.5,
+    "precipitation_mm": 49.0,
+    "sea_temp_c": null
+  },
+  {
+    "city_key": "dilijan",
+    "month": 9,
+    "avg_temp_c": 14.0,
+    "precipitation_mm": 40.0,
+    "sea_temp_c": null
+  },
+  {
+    "city_key": "dilijan",
+    "month": 10,
+    "avg_temp_c": 8.5,
+    "precipitation_mm": 36.0,
+    "sea_temp_c": null
+  },
+  {
+    "city_key": "dilijan",
+    "month": 11,
+    "avg_temp_c": 3.0,
+    "precipitation_mm": 27.0,
+    "sea_temp_c": null
+  },
+  {
+    "city_key": "dilijan",
+    "month": 12,
+    "avg_temp_c": -2.0,
+    "precipitation_mm": 20.0,
+    "sea_temp_c": null
+  },
+  {
+    "city_key": "istanbul",
+    "month": 1,
+    "avg_temp_c": 6.3,
+    "precipitation_mm": 100.0,
+    "sea_temp_c": 9.5
+  },
+  {
+    "city_key": "istanbul",
+    "month": 2,
+    "avg_temp_c": 6.4,
+    "precipitation_mm": 75.0,
+    "sea_temp_c": 8.5
+  },
+  {
+    "city_key": "istanbul",
+    "month": 3,
+    "avg_temp_c": 8.0,
+    "precipitation_mm": 70.0,
+    "sea_temp_c": 8.8
+  },
+  {
+    "city_key": "istanbul",
+    "month": 4,
+    "avg_temp_c": 12.0,
+    "precipitation_mm": 46.0,
+    "sea_temp_c": 10.8
+  },
+  {
+    "city_key": "istanbul",
+    "month": 5,
+    "avg_temp_c": 16.8,
+    "precipitation_mm": 34.0,
+    "sea_temp_c": 15.5
+  },
+  {
+    "city_key": "istanbul",
+    "month": 6,
+    "avg_temp_c": 21.4,
+    "precipitation_mm": 29.0,
+    "sea_temp_c": 21.0
+  },
+  {
+    "city_key": "istanbul",
+    "month": 7,
+    "avg_temp_c": 23.8,
+    "precipitation_mm": 24.0,
+    "sea_temp_c": 23.5
+  },
+  {
+    "city_key": "istanbul",
+    "month": 8,
+    "avg_temp_c": 24.0,
+    "precipitation_mm": 35.0,
+    "sea_temp_c": 24.5
+  },
+  {
+    "city_key": "istanbul",
+    "month": 9,
+    "avg_temp_c": 20.3,
+    "precipitation_mm": 58.0,
+    "sea_temp_c": 22.5
+  },
+  {
+    "city_key": "istanbul",
+    "month": 10,
+    "avg_temp_c": 16.0,
+    "precipitation_mm": 90.0,
+    "sea_temp_c": 19.0
+  },
+  {
+    "city_key": "istanbul",
+    "month": 11,
+    "avg_temp_c": 11.5,
+    "precipitation_mm": 103.0,
+    "sea_temp_c": 15.5
+  },
+  {
+    "city_key": "istanbul",
+    "month": 12,
+    "avg_temp_c": 8.2,
+    "precipitation_mm": 121.0,
+    "sea_temp_c": 12.0
+  },
+  {
+    "city_key": "antalya",
+    "month": 1,
+    "avg_temp_c": 10.0,
+    "precipitation_mm": 227.0,
+    "sea_temp_c": 17.5
+  },
+  {
+    "city_key": "antalya",
+    "month": 2,
+    "avg_temp_c": 10.9,
+    "precipitation_mm": 145.0,
+    "sea_temp_c": 17.0
+  },
+  {
+    "city_key": "antalya",
+    "month": 3,
+    "avg_temp_c": 13.1,
+    "precipitation_mm": 100.0,
+    "sea_temp_c": 17.0
+  },
+  {
+    "city_key": "antalya",
+    "month": 4,
+    "avg_temp_c": 16.6,
+    "precipitation_mm": 49.0,
+    "sea_temp_c": 18.5
+  },
+  {
+    "city_key": "antalya",
+    "month": 5,
+    "avg_temp_c": 21.0,
+    "precipitation_mm": 28.0,
+    "sea_temp_c": 21.5
+  },
+  {
+    "city_key": "antalya",
+    "month": 6,
+    "avg_temp_c": 25.6,
+    "precipitation_mm": 7.0,
+    "sea_temp_c": 25.0
+  },
+  {
+    "city_key": "antalya",
+    "month": 7,
+    "avg_temp_c": 28.7,
+    "precipitation_mm": 3.0,
+    "sea_temp_c": 27.5
+  },
+  {
+    "city_key": "antalya",
+    "month": 8,
+    "avg_temp_c": 28.6,
+    "precipitation_mm": 2.0,
+    "sea_temp_c": 28.5
+  },
+  {
+    "city_key": "antalya",
+    "month": 9,
+    "avg_temp_c": 25.2,
+    "precipitation_mm": 11.0,
+    "sea_temp_c": 27.0
+  },
+  {
+    "city_key": "antalya",
+    "month": 10,
+    "avg_temp_c": 20.4,
+    "precipitation_mm": 74.0,
+    "sea_temp_c": 24.5
+  },
+  {
+    "city_key": "antalya",
+    "month": 11,
+    "avg_temp_c": 15.2,
+    "precipitation_mm": 154.0,
+    "sea_temp_c": 21.0
+  },
+  {
+    "city_key": "antalya",
+    "month": 12,
+    "avg_temp_c": 11.6,
+    "precipitation_mm": 253.0,
+    "sea_temp_c": 19.0
+  },
+  {
+    "city_key": "alanya",
+    "month": 1,
+    "avg_temp_c": 11.8,
+    "precipitation_mm": 177.0,
+    "sea_temp_c": 18.0
+  },
+  {
+    "city_key": "alanya",
+    "month": 2,
+    "avg_temp_c": 12.3,
+    "precipitation_mm": 112.0,
+    "sea_temp_c": 17.0
+  },
+  {
+    "city_key": "alanya",
+    "month": 3,
+    "avg_temp_c": 14.2,
+    "precipitation_mm": 80.0,
+    "sea_temp_c": 17.5
+  },
+  {
+    "city_key": "alanya",
+    "month": 4,
+    "avg_temp_c": 17.4,
+    "precipitation_mm": 40.0,
+    "sea_temp_c": 18.5
+  },
+  {
+    "city_key": "alanya",
+    "month": 5,
+    "avg_temp_c": 21.2,
+    "precipitation_mm": 23.0,
+    "sea_temp_c": 21.5
+  },
+  {
+    "city_key": "alanya",
+    "month": 6,
+    "avg_temp_c": 25.3,
+    "precipitation_mm": 6.0,
+    "sea_temp_c": 25.0
+  },
+  {
+    "city_key": "alanya",
+    "month": 7,
+    "avg_temp_c": 28.1,
+    "precipitation_mm": 2.0,
+    "sea_temp_c": 28.0
+  },
+  {
+    "city_key": "alanya",
+    "month": 8,
+    "avg_temp_c": 28.3,
+    "precipitation_mm": 2.0,
+    "sea_temp_c": 29.0
+  },
+  {
+    "city_key": "alanya",
+    "month": 9,
+    "avg_temp_c": 25.6,
+    "precipitation_mm": 9.0,
+    "sea_temp_c": 27.5
+  },
+  {
+    "city_key": "alanya",
+    "month": 10,
+    "avg_temp_c": 21.6,
+    "precipitation_mm": 70.0,
+    "sea_temp_c": 25.0
+  },
+  {
+    "city_key": "alanya",
+    "month": 11,
+    "avg_temp_c": 16.9,
+    "precipitation_mm": 127.0,
+    "sea_temp_c": 21.5
+  },
+  {
+    "city_key": "alanya",
+    "month": 12,
+    "avg_temp_c": 13.3,
+    "precipitation_mm": 190.0,
+    "sea_temp_c": 19.5
+  },
+  {
+    "city_key": "bodrum",
+    "month": 1,
+    "avg_temp_c": 11.5,
+    "precipitation_mm": 122.0,
+    "sea_temp_c": 16.5
+  },
+  {
+    "city_key": "bodrum",
+    "month": 2,
+    "avg_temp_c": 11.7,
+    "precipitation_mm": 95.0,
+    "sea_temp_c": 16.0
+  },
+  {
+    "city_key": "bodrum",
+    "month": 3,
+    "avg_temp_c": 13.6,
+    "precipitation_mm": 66.0,
+    "sea_temp_c": 16.0
+  },
+  {
+    "city_key": "bodrum",
+    "month": 4,
+    "avg_temp_c": 16.8,
+    "precipitation_mm": 32.0,
+    "sea_temp_c": 17.0
+  },
+  {
+    "city_key": "bodrum",
+    "month": 5,
+    "avg_temp_c": 21.0,
+    "precipitation_mm": 17.0,
+    "sea_temp_c": 19.5
+  },
+  {
+    "city_key": "bodrum",
+    "month": 6,
+    "avg_temp_c": 25.6,
+    "precipitation_mm": 3.0,
+    "sea_temp_c": 22.5
+  },
+  {
+    "city_key": "bodrum",
+    "month": 7,
+    "avg_temp_c": 28.0,
+    "precipitation_mm": 1.0,
+    "sea_temp_c": 24.5
+  },
+  {
+    "city_key": "bodrum",
+    "month": 8,
+    "avg_temp_c": 27.8,
+    "precipitation_mm": 1.0,
+    "sea_temp_c": 25.0
+  },
+  {
+    "city_key": "bodrum",
+    "month": 9,
+    "avg_temp_c": 24.6,
+    "precipitation_mm": 8.0,
+    "sea_temp_c": 24.0
+  },
+  {
+    "city_key": "bodrum",
+    "month": 10,
+    "avg_temp_c": 20.1,
+    "precipitation_mm": 40.0,
+    "sea_temp_c": 22.0
+  },
+  {
+    "city_key": "bodrum",
+    "month": 11,
+    "avg_temp_c": 15.8,
+    "precipitation_mm": 98.0,
+    "sea_temp_c": 19.5
+  },
+  {
+    "city_key": "bodrum",
+    "month": 12,
+    "avg_temp_c": 12.9,
+    "precipitation_mm": 135.0,
+    "sea_temp_c": 17.5
+  },
+  {
+    "city_key": "goreme",
+    "month": 1,
+    "avg_temp_c": -0.5,
+    "precipitation_mm": 45.0,
+    "sea_temp_c": null
+  },
+  {
+    "city_key": "goreme",
+    "month": 2,
+    "avg_temp_c": 1.0,
+    "precipitation_mm": 40.0,
+    "sea_temp_c": null
+  },
+  {
+    "city_key": "goreme",
+    "month": 3,
+    "avg_temp_c": 5.0,
+    "precipitation_mm": 40.0,
+    "sea_temp_c": null
+  },
+  {
+    "city_key": "goreme",
+    "month": 4,
+    "avg_temp_c": 10.5,
+    "precipitation_mm": 45.0,
+    "sea_temp_c": null
+  },
+  {
+    "city_key": "goreme",
+    "month": 5,
+    "avg_temp_c": 15.0,
+    "precipitation_mm": 45.0,
+    "sea_temp_c": null
+  },
+  {
+    "city_key": "goreme",
+    "month": 6,
+    "avg_temp_c": 19.5,
+    "precipitation_mm": 30.0,
+    "sea_temp_c": null
+  },
+  {
+    "city_key": "goreme",
+    "month": 7,
+    "avg_temp_c": 23.0,
+    "precipitation_mm": 8.0,
+    "sea_temp_c": null
+  },
+  {
+    "city_key": "goreme",
+    "month": 8,
+    "avg_temp_c": 22.5,
+    "precipitation_mm": 6.0,
+    "sea_temp_c": null
+  },
+  {
+    "city_key": "goreme",
+    "month": 9,
+    "avg_temp_c": 18.0,
+    "precipitation_mm": 13.0,
+    "sea_temp_c": null
+  },
+  {
+    "city_key": "goreme",
+    "month": 10,
+    "avg_temp_c": 12.0,
+    "precipitation_mm": 30.0,
+    "sea_temp_c": null
+  },
+  {
+    "city_key": "goreme",
+    "month": 11,
+    "avg_temp_c": 6.0,
+    "precipitation_mm": 35.0,
+    "sea_temp_c": null
+  },
+  {
+    "city_key": "goreme",
+    "month": 12,
+    "avg_temp_c": 1.5,
+    "precipitation_mm": 48.0,
+    "sea_temp_c": null
+  },
+  {
+    "city_key": "hurghada",
+    "month": 1,
+    "avg_temp_c": 16.5,
+    "precipitation_mm": 0.3,
+    "sea_temp_c": 22.0
+  },
+  {
+    "city_key": "hurghada",
+    "month": 2,
+    "avg_temp_c": 17.0,
+    "precipitation_mm": 0.1,
+    "sea_temp_c": 21.5
+  },
+  {
+    "city_key": "hurghada",
+    "month": 3,
+    "avg_temp_c": 19.5,
+    "precipitation_mm": 0.5,
+    "sea_temp_c": 22.0
+  },
+  {
+    "city_key": "hurghada",
+    "month": 4,
+    "avg_temp_c": 23.5,
+    "precipitation_mm": 0.6,
+    "sea_temp_c": 23.5
+  },
+  {
+    "city_key": "hurghada",
+    "month": 5,
+    "avg_temp_c": 27.0,
+    "precipitation_mm": 0.3,
+    "sea_temp_c": 25.5
+  },
+  {
+    "city_key": "hurghada",
+    "month": 6,
+    "avg_temp_c": 29.5,
+    "precipitation_mm": 0.0,
+    "sea_temp_c": 27.5
+  },
+  {
+    "city_key": "hurghada",
+    "month": 7,
+    "avg_temp_c": 30.5,
+    "precipitation_mm": 0.0,
+    "sea_temp_c": 28.5
+  },
+  {
+    "city_key": "hurghada",
+    "month": 8,
+    "avg_temp_c": 30.5,
+    "precipitation_mm": 0.0,
+    "sea_temp_c": 29.0
+  },
+  {
+    "city_key": "hurghada",
+    "month": 9,
+    "avg_temp_c": 29.0,
+    "precipitation_mm": 0.0,
+    "sea_temp_c": 28.5
+  },
+  {
+    "city_key": "hurghada",
+    "month": 10,
+    "avg_temp_c": 26.0,
+    "precipitation_mm": 1.2,
+    "sea_temp_c": 27.0
+  },
+  {
+    "city_key": "hurghada",
+    "month": 11,
+    "avg_temp_c": 21.5,
+    "precipitation_mm": 1.5,
+    "sea_temp_c": 25.0
+  },
+  {
+    "city_key": "hurghada",
+    "month": 12,
+    "avg_temp_c": 18.0,
+    "precipitation_mm": 1.0,
+    "sea_temp_c": 23.5
+  },
+  {
+    "city_key": "sharm_el_sheikh",
+    "month": 1,
+    "avg_temp_c": 17.5,
+    "precipitation_mm": 1.0,
+    "sea_temp_c": 22.5
+  },
+  {
+    "city_key": "sharm_el_sheikh",
+    "month": 2,
+    "avg_temp_c": 18.5,
+    "precipitation_mm": 1.0,
+    "sea_temp_c": 22.0
+  },
+  {
+    "city_key": "sharm_el_sheikh",
+    "month": 3,
+    "avg_temp_c": 21.0,
+    "precipitation_mm": 1.0,
+    "sea_temp_c": 22.0
+  },
+  {
+    "city_key": "sharm_el_sheikh",
+    "month": 4,
+    "avg_temp_c": 25.0,
+    "precipitation_mm": 1.0,
+    "sea_temp_c": 23.5
+  },
+  {
+    "city_key": "sharm_el_sheikh",
+    "month": 5,
+    "avg_temp_c": 28.5,
+    "precipitation_mm": 0.0,
+    "sea_temp_c": 25.0
+  },
+  {
+    "city_key": "sharm_el_sheikh",
+    "month": 6,
+    "avg_temp_c": 31.0,
+    "precipitation_mm": 0.0,
+    "sea_temp_c": 26.5
+  },
+  {
+    "city_key": "sharm_el_sheikh",
+    "month": 7,
+    "avg_temp_c": 32.0,
+    "precipitation_mm": 0.0,
+    "sea_temp_c": 27.5
+  },
+  {
+    "city_key": "sharm_el_sheikh",
+    "month": 8,
+    "avg_temp_c": 32.0,
+    "precipitation_mm": 0.0,
+    "sea_temp_c": 28.0
+  },
+  {
+    "city_key": "sharm_el_sheikh",
+    "month": 9,
+    "avg_temp_c": 30.0,
+    "precipitation_mm": 0.0,
+    "sea_temp_c": 28.0
+  },
+  {
+    "city_key": "sharm_el_sheikh",
+    "month": 10,
+    "avg_temp_c": 27.0,
+    "precipitation_mm": 1.0,
+    "sea_temp_c": 27.0
+  },
+  {
+    "city_key": "sharm_el_sheikh",
+    "month": 11,
+    "avg_temp_c": 22.5,
+    "precipitation_mm": 1.0,
+    "sea_temp_c": 25.5
+  },
+  {
+    "city_key": "sharm_el_sheikh",
+    "month": 12,
+    "avg_temp_c": 19.0,
+    "precipitation_mm": 1.0,
+    "sea_temp_c": 24.0
+  },
+  {
+    "city_key": "cairo",
+    "month": 1,
+    "avg_temp_c": 14.0,
+    "precipitation_mm": 5.0,
+    "sea_temp_c": null
+  },
+  {
+    "city_key": "cairo",
+    "month": 2,
+    "avg_temp_c": 15.3,
+    "precipitation_mm": 4.0,
+    "sea_temp_c": null
+  },
+  {
+    "city_key": "cairo",
+    "month": 3,
+    "avg_temp_c": 18.0,
+    "precipitation_mm": 3.0,
+    "sea_temp_c": null
+  },
+  {
+    "city_key": "cairo",
+    "month": 4,
+    "avg_temp_c": 21.7,
+    "precipitation_mm": 1.0,
+    "sea_temp_c": null
+  },
+  {
+    "city_key": "cairo",
+    "month": 5,
+    "avg_temp_c": 25.3,
+    "precipitation_mm": 0.5,
+    "sea_temp_c": null
+  },
+  {
+    "city_key": "cairo",
+    "month": 6,
+    "avg_temp_c": 27.7,
+    "precipitation_mm": 0.0,
+    "sea_temp_c": null
+  },
+  {
+    "city_key": "cairo",
+    "month": 7,
+    "avg_temp_c": 28.5,
+    "precipitation_mm": 0.0,
+    "sea_temp_c": null
+  },
+  {
+    "city_key": "cairo",
+    "month": 8,
+    "avg_temp_c": 28.4,
+    "precipitation_mm": 0.0,
+    "sea_temp_c": null
+  },
+  {
+    "city_key": "cairo",
+    "month": 9,
+    "avg_temp_c": 26.9,
+    "precipitation_mm": 0.0,
+    "sea_temp_c": null
+  },
+  {
+    "city_key": "cairo",
+    "month": 10,
+    "avg_temp_c": 24.0,
+    "precipitation_mm": 0.7,
+    "sea_temp_c": null
+  },
+  {
+    "city_key": "cairo",
+    "month": 11,
+    "avg_temp_c": 19.4,
+    "precipitation_mm": 4.0,
+    "sea_temp_c": null
+  },
+  {
+    "city_key": "cairo",
+    "month": 12,
+    "avg_temp_c": 15.6,
+    "precipitation_mm": 6.0,
+    "sea_temp_c": null
+  },
+  {
+    "city_key": "dubai",
+    "month": 1,
+    "avg_temp_c": 19.0,
+    "precipitation_mm": 19.0,
+    "sea_temp_c": 22.5
+  },
+  {
+    "city_key": "dubai",
+    "month": 2,
+    "avg_temp_c": 20.5,
+    "precipitation_mm": 25.0,
+    "sea_temp_c": 22.0
+  },
+  {
+    "city_key": "dubai",
+    "month": 3,
+    "avg_temp_c": 23.0,
+    "precipitation_mm": 22.0,
+    "sea_temp_c": 23.0
+  },
+  {
+    "city_key": "dubai",
+    "month": 4,
+    "avg_temp_c": 27.5,
+    "precipitation_mm": 7.0,
+    "sea_temp_c": 25.0
+  },
+  {
+    "city_key": "dubai",
+    "month": 5,
+    "avg_temp_c": 31.5,
+    "precipitation_mm": 0.4,
+    "sea_temp_c": 28.0
+  },
+  {
+    "city_key": "dubai",
+    "month": 6,
+    "avg_temp_c": 33.5,
+    "precipitation_mm": 0.0,
+    "sea_temp_c": 30.5
+  },
+  {
+    "city_key": "dubai",
+    "month": 7,
+    "avg_temp_c": 35.5,
+    "precipitation_mm": 0.8,
+    "sea_temp_c": 32.0
+  },
+  {
+    "city_key": "dubai",
+    "month": 8,
+    "avg_temp_c": 35.5,
+    "precipitation_mm": 0.0,
+    "sea_temp_c": 32.5
+  },
+  {
+    "city_key": "dubai",
+    "month": 9,
+    "avg_temp_c": 33.0,
+    "precipitation_mm": 0.0,
+    "sea_temp_c": 31.5
+  },
+  {
+    "city_key": "dubai",
+    "month": 10,
+    "avg_temp_c": 29.5,
+    "precipitation_mm": 1.0,
+    "sea_temp_c": 29.5
+  },
+  {
+    "city_key": "dubai",
+    "month": 11,
+    "avg_temp_c": 25.0,
+    "precipitation_mm": 3.0,
+    "sea_temp_c": 26.5
+  },
+  {
+    "city_key": "dubai",
+    "month": 12,
+    "avg_temp_c": 21.0,
+    "precipitation_mm": 16.0,
+    "sea_temp_c": 24.0
+  },
+  {
+    "city_key": "abu_dhabi",
+    "month": 1,
+    "avg_temp_c": 18.8,
+    "precipitation_mm": 11.0,
+    "sea_temp_c": 22.0
+  },
+  {
+    "city_key": "abu_dhabi",
+    "month": 2,
+    "avg_temp_c": 20.3,
+    "precipitation_mm": 22.0,
+    "sea_temp_c": 21.5
+  },
+  {
+    "city_key": "abu_dhabi",
+    "month": 3,
+    "avg_temp_c": 23.3,
+    "precipitation_mm": 18.0,
+    "sea_temp_c": 23.0
+  },
+  {
+    "city_key": "abu_dhabi",
+    "month": 4,
+    "avg_temp_c": 27.5,
+    "precipitation_mm": 6.0,
+    "sea_temp_c": 25.5
+  },
+  {
+    "city_key": "abu_dhabi",
+    "month": 5,
+    "avg_temp_c": 31.6,
+    "precipitation_mm": 1.0,
+    "sea_temp_c": 28.5
+  },
+  {
+    "city_key": "abu_dhabi",
+    "month": 6,
+    "avg_temp_c": 33.7,
+    "precipitation_mm": 0.0,
+    "sea_temp_c": 31.0
+  },
+  {
+    "city_key": "abu_dhabi",
+    "month": 7,
+    "avg_temp_c": 35.4,
+    "precipitation_mm": 0.0,
+    "sea_temp_c": 32.5
+  },
+  {
+    "city_key": "abu_dhabi",
+    "month": 8,
+    "avg_temp_c": 35.4,
+    "precipitation_mm": 0.0,
+    "sea_temp_c": 33.0
+  },
+  {
+    "city_key": "abu_dhabi",
+    "month": 9,
+    "avg_temp_c": 33.0,
+    "precipitation_mm": 0.0,
+    "sea_temp_c": 32.0
+  },
+  {
+    "city_key": "abu_dhabi",
+    "month": 10,
+    "avg_temp_c": 29.5,
+    "precipitation_mm": 0.5,
+    "sea_temp_c": 30.0
+  },
+  {
+    "city_key": "abu_dhabi",
+    "month": 11,
+    "avg_temp_c": 24.9,
+    "precipitation_mm": 3.0,
+    "sea_temp_c": 27.0
+  },
+  {
+    "city_key": "abu_dhabi",
+    "month": 12,
+    "avg_temp_c": 20.7,
+    "precipitation_mm": 10.0,
+    "sea_temp_c": 24.0
+  },
+  {
+    "city_key": "ras_al_khaimah",
+    "month": 1,
+    "avg_temp_c": 18.5,
+    "precipitation_mm": 22.0,
+    "sea_temp_c": 22.0
+  },
+  {
+    "city_key": "ras_al_khaimah",
+    "month": 2,
+    "avg_temp_c": 20.0,
+    "precipitation_mm": 30.0,
+    "sea_temp_c": 21.5
+  },
+  {
+    "city_key": "ras_al_khaimah",
+    "month": 3,
+    "avg_temp_c": 23.0,
+    "precipitation_mm": 25.0,
+    "sea_temp_c": 23.0
+  },
+  {
+    "city_key": "ras_al_khaimah",
+    "month": 4,
+    "avg_temp_c": 27.5,
+    "precipitation_mm": 8.0,
+    "sea_temp_c": 25.0
+  },
+  {
+    "city_key": "ras_al_khaimah",
+    "month": 5,
+    "avg_temp_c": 31.5,
+    "precipitation_mm": 1.0,
+    "sea_temp_c": 28.0
+  },
+  {
+    "city_key": "ras_al_khaimah",
+    "month": 6,
+    "avg_temp_c": 33.5,
+    "precipitation_mm": 0.0,
+    "sea_temp_c": 30.5
+  },
+  {
+    "city_key": "ras_al_khaimah",
+    "month": 7,
+    "avg_temp_c": 35.0,
+    "precipitation_mm": 1.0,
+    "sea_temp_c": 32.0
+  },
+  {
+    "city_key": "ras_al_khaimah",
+    "month": 8,
+    "avg_temp_c": 35.0,
+    "precipitation_mm": 0.0,
+    "sea_temp_c": 32.5
+  },
+  {
+    "city_key": "ras_al_khaimah",
+    "month": 9,
+    "avg_temp_c": 32.5,
+    "precipitation_mm": 0.0,
+    "sea_temp_c": 31.5
+  },
+  {
+    "city_key": "ras_al_khaimah",
+    "month": 10,
+    "avg_temp_c": 29.0,
+    "precipitation_mm": 1.0,
+    "sea_temp_c": 29.5
+  },
+  {
+    "city_key": "ras_al_khaimah",
+    "month": 11,
+    "avg_temp_c": 24.5,
+    "precipitation_mm": 3.0,
+    "sea_temp_c": 26.5
+  },
+  {
+    "city_key": "ras_al_khaimah",
+    "month": 12,
+    "avg_temp_c": 20.5,
+    "precipitation_mm": 15.0,
+    "sea_temp_c": 23.5
+  },
+  {
+    "city_key": "budva",
+    "month": 1,
+    "avg_temp_c": 8.5,
+    "precipitation_mm": 180.0,
+    "sea_temp_c": 14.0
+  },
+  {
+    "city_key": "budva",
+    "month": 2,
+    "avg_temp_c": 9.0,
+    "precipitation_mm": 160.0,
+    "sea_temp_c": 13.5
+  },
+  {
+    "city_key": "budva",
+    "month": 3,
+    "avg_temp_c": 11.0,
+    "precipitation_mm": 145.0,
+    "sea_temp_c": 14.0
+  },
+  {
+    "city_key": "budva",
+    "month": 4,
+    "avg_temp_c": 14.0,
+    "precipitation_mm": 110.0,
+    "sea_temp_c": 15.5
+  },
+  {
+    "city_key": "budva",
+    "month": 5,
+    "avg_temp_c": 18.5,
+    "precipitation_mm": 85.0,
+    "sea_temp_c": 18.5
+  },
+  {
+    "city_key": "budva",
+    "month": 6,
+    "avg_temp_c": 22.5,
+    "precipitation_mm": 55.0,
+    "sea_temp_c": 22.5
+  },
+  {
+    "city_key": "budva",
+    "month": 7,
+    "avg_temp_c": 25.5,
+    "precipitation_mm": 30.0,
+    "sea_temp_c": 24.5
+  },
+  {
+    "city_key": "budva",
+    "month": 8,
+    "avg_temp_c": 25.5,
+    "precipitation_mm": 60.0,
+    "sea_temp_c": 25.0
+  },
+  {
+    "city_key": "budva",
+    "month": 9,
+    "avg_temp_c": 21.5,
+    "precipitation_mm": 140.0,
+    "sea_temp_c": 23.0
+  },
+  {
+    "city_key": "budva",
+    "month": 10,
+    "avg_temp_c": 17.5,
+    "precipitation_mm": 180.0,
+    "sea_temp_c": 20.5
+  },
+  {
+    "city_key": "budva",
+    "month": 11,
+    "avg_temp_c": 13.0,
+    "precipitation_mm": 230.0,
+    "sea_temp_c": 17.5
+  },
+  {
+    "city_key": "budva",
+    "month": 12,
+    "avg_temp_c": 10.0,
+    "precipitation_mm": 220.0,
+    "sea_temp_c": 15.5
+  },
+  {
+    "city_key": "kotor",
+    "month": 1,
+    "avg_temp_c": 8.0,
+    "precipitation_mm": 210.0,
+    "sea_temp_c": 13.5
+  },
+  {
+    "city_key": "kotor",
+    "month": 2,
+    "avg_temp_c": 8.5,
+    "precipitation_mm": 190.0,
+    "sea_temp_c": 13.0
+  },
+  {
+    "city_key": "kotor",
+    "month": 3,
+    "avg_temp_c": 10.5,
+    "precipitation_mm": 170.0,
+    "sea_temp_c": 13.5
+  },
+  {
+    "city_key": "kotor",
+    "month": 4,
+    "avg_temp_c": 13.5,
+    "precipitation_mm": 140.0,
+    "sea_temp_c": 15.0
+  },
+  {
+    "city_key": "kotor",
+    "month": 5,
+    "avg_temp_c": 18.0,
+    "precipitation_mm": 100.0,
+    "sea_temp_c": 18.0
+  },
+  {
+    "city_key": "kotor",
+    "month": 6,
+    "avg_temp_c": 22.0,
+    "precipitation_mm": 65.0,
+    "sea_temp_c": 22.0
+  },
+  {
+    "city_key": "kotor",
+    "month": 7,
+    "avg_temp_c": 25.0,
+    "precipitation_mm": 35.0,
+    "sea_temp_c": 24.0
+  },
+  {
+    "city_key": "kotor",
+    "month": 8,
+    "avg_temp_c": 25.0,
+    "precipitation_mm": 70.0,
+    "sea_temp_c": 24.5
+  },
+  {
+    "city_key": "kotor",
+    "month": 9,
+    "avg_temp_c": 21.0,
+    "precipitation_mm": 150.0,
+    "sea_temp_c": 22.5
+  },
+  {
+    "city_key": "kotor",
+    "month": 10,
+    "avg_temp_c": 17.0,
+    "precipitation_mm": 210.0,
+    "sea_temp_c": 20.0
+  },
+  {
+    "city_key": "kotor",
+    "month": 11,
+    "avg_temp_c": 12.5,
+    "precipitation_mm": 280.0,
+    "sea_temp_c": 17.0
+  },
+  {
+    "city_key": "kotor",
+    "month": 12,
+    "avg_temp_c": 9.5,
+    "precipitation_mm": 260.0,
+    "sea_temp_c": 15.0
+  },
+  {
+    "city_key": "ulcinj",
+    "month": 1,
+    "avg_temp_c": 8.5,
+    "precipitation_mm": 150.0,
+    "sea_temp_c": 14.5
+  },
+  {
+    "city_key": "ulcinj",
+    "month": 2,
+    "avg_temp_c": 9.3,
+    "precipitation_mm": 140.0,
+    "sea_temp_c": 14.0
+  },
+  {
+    "city_key": "ulcinj",
+    "month": 3,
+    "avg_temp_c": 11.5,
+    "precipitation_mm": 120.0,
+    "sea_temp_c": 14.5
+  },
+  {
+    "city_key": "ulcinj",
+    "month": 4,
+    "avg_temp_c": 14.5,
+    "precipitation_mm": 95.0,
+    "sea_temp_c": 16.0
+  },
+  {
+    "city_key": "ulcinj",
+    "month": 5,
+    "avg_temp_c": 19.0,
+    "precipitation_mm": 75.0,
+    "sea_temp_c": 19.0
+  },
+  {
+    "city_key": "ulcinj",
+    "month": 6,
+    "avg_temp_c": 23.0,
+    "precipitation_mm": 40.0,
+    "sea_temp_c": 23.0
+  },
+  {
+    "city_key": "ulcinj",
+    "month": 7,
+    "avg_temp_c": 25.8,
+    "precipitation_mm": 25.0,
+    "sea_temp_c": 25.5
+  },
+  {
+    "city_key": "ulcinj",
+    "month": 8,
+    "avg_temp_c": 25.7,
+    "precipitation_mm": 45.0,
+    "sea_temp_c": 26.0
+  },
+  {
+    "city_key": "ulcinj",
+    "month": 9,
+    "avg_temp_c": 22.0,
+    "precipitation_mm": 110.0,
+    "sea_temp_c": 24.0
+  },
+  {
+    "city_key": "ulcinj",
+    "month": 10,
+    "avg_temp_c": 17.8,
+    "precipitation_mm": 160.0,
+    "sea_temp_c": 21.0
+  },
+  {
+    "city_key": "ulcinj",
+    "month": 11,
+    "avg_temp_c": 13.3,
+    "precipitation_mm": 200.0,
+    "sea_temp_c": 18.0
+  },
+  {
+    "city_key": "ulcinj",
+    "month": 12,
+    "avg_temp_c": 10.0,
+    "precipitation_mm": 180.0,
+    "sea_temp_c": 16.0
+  },
+  {
+    "city_key": "rome",
+    "month": 1,
+    "avg_temp_c": 7.5,
+    "precipitation_mm": 67.0,
+    "sea_temp_c": 14.0
+  },
+  {
+    "city_key": "rome",
+    "month": 2,
+    "avg_temp_c": 8.5,
+    "precipitation_mm": 73.0,
+    "sea_temp_c": 13.5
+  },
+  {
+    "city_key": "rome",
+    "month": 3,
+    "avg_temp_c": 11.0,
+    "precipitation_mm": 58.0,
+    "sea_temp_c": 13.5
+  },
+  {
+    "city_key": "rome",
+    "month": 4,
+    "avg_temp_c": 14.0,
+    "precipitation_mm": 81.0,
+    "sea_temp_c": 15.0
+  },
+  {
+    "city_key": "rome",
+    "month": 5,
+    "avg_temp_c": 18.0,
+    "precipitation_mm": 53.0,
+    "sea_temp_c": 18.5
+  },
+  {
+    "city_key": "rome",
+    "month": 6,
+    "avg_temp_c": 22.0,
+    "precipitation_mm": 34.0,
+    "sea_temp_c": 22.5
+  },
+  {
+    "city_key": "rome",
+    "month": 7,
+    "avg_temp_c": 25.0,
+    "precipitation_mm": 19.0,
+    "sea_temp_c": 25.0
+  },
+  {
+    "city_key": "rome",
+    "month": 8,
+    "avg_temp_c": 25.0,
+    "precipitation_mm": 37.0,
+    "sea_temp_c": 26.0
+  },
+  {
+    "city_key": "rome",
+    "month": 9,
+    "avg_temp_c": 21.5,
+    "precipitation_mm": 73.0,
+    "sea_temp_c": 24.0
+  },
+  {
+    "city_key": "rome",
+    "month": 10,
+    "avg_temp_c": 17.0,
+    "precipitation_mm": 113.0,
+    "sea_temp_c": 21.0
+  },
+  {
+    "city_key": "rome",
+    "month": 11,
+    "avg_temp_c": 12.0,
+    "precipitation_mm": 111.0,
+    "sea_temp_c": 18.0
+  },
+  {
+    "city_key": "rome",
+    "month": 12,
+    "avg_temp_c": 8.5,
+    "precipitation_mm": 81.0,
+    "sea_temp_c": 15.5
+  },
+  {
+    "city_key": "florence",
+    "month": 1,
+    "avg_temp_c": 6.3,
+    "precipitation_mm": 64.0,
+    "sea_temp_c": null
+  },
+  {
+    "city_key": "florence",
+    "month": 2,
+    "avg_temp_c": 7.8,
+    "precipitation_mm": 61.0,
+    "sea_temp_c": null
+  },
+  {
+    "city_key": "florence",
+    "month": 3,
+    "avg_temp_c": 10.8,
+    "precipitation_mm": 68.0,
+    "sea_temp_c": null
+  },
+  {
+    "city_key": "florence",
+    "month": 4,
+    "avg_temp_c": 13.9,
+    "precipitation_mm": 78.0,
+    "sea_temp_c": null
+  },
+  {
+    "city_key": "florence",
+    "month": 5,
+    "avg_temp_c": 18.4,
+    "precipitation_mm": 74.0,
+    "sea_temp_c": null
+  },
+  {
+    "city_key": "florence",
+    "month": 6,
+    "avg_temp_c": 22.4,
+    "precipitation_mm": 55.0,
+    "sea_temp_c": null
+  },
+  {
+    "city_key": "florence",
+    "month": 7,
+    "avg_temp_c": 25.4,
+    "precipitation_mm": 35.0,
+    "sea_temp_c": null
+  },
+  {
+    "city_key": "florence",
+    "month": 8,
+    "avg_temp_c": 25.2,
+    "precipitation_mm": 56.0,
+    "sea_temp_c": null
+  },
+  {
+    "city_key": "florence",
+    "month": 9,
+    "avg_temp_c": 21.0,
+    "precipitation_mm": 84.0,
+    "sea_temp_c": null
+  },
+  {
+    "city_key": "florence",
+    "month": 10,
+    "avg_temp_c": 16.3,
+    "precipitation_mm": 103.0,
+    "sea_temp_c": null
+  },
+  {
+    "city_key": "florence",
+    "month": 11,
+    "avg_temp_c": 10.8,
+    "precipitation_mm": 111.0,
+    "sea_temp_c": null
+  },
+  {
+    "city_key": "florence",
+    "month": 12,
+    "avg_temp_c": 7.0,
+    "precipitation_mm": 85.0,
+    "sea_temp_c": null
+  },
+  {
+    "city_key": "venice",
+    "month": 1,
+    "avg_temp_c": 3.5,
+    "precipitation_mm": 47.0,
+    "sea_temp_c": 8.5
+  },
+  {
+    "city_key": "venice",
+    "month": 2,
+    "avg_temp_c": 5.0,
+    "precipitation_mm": 54.0,
+    "sea_temp_c": 8.0
+  },
+  {
+    "city_key": "venice",
+    "month": 3,
+    "avg_temp_c": 8.5,
+    "precipitation_mm": 61.0,
+    "sea_temp_c": 9.5
+  },
+  {
+    "city_key": "venice",
+    "month": 4,
+    "avg_temp_c": 12.5,
+    "precipitation_mm": 73.0,
+    "sea_temp_c": 13.0
+  },
+  {
+    "city_key": "venice",
+    "month": 5,
+    "avg_temp_c": 17.5,
+    "precipitation_mm": 76.0,
+    "sea_temp_c": 18.0
+  },
+  {
+    "city_key": "venice",
+    "month": 6,
+    "avg_temp_c": 21.5,
+    "precipitation_mm": 81.0,
+    "sea_temp_c": 23.0
+  },
+  {
+    "city_key": "venice",
+    "month": 7,
+    "avg_temp_c": 24.0,
+    "precipitation_mm": 63.0,
+    "sea_temp_c": 25.5
+  },
+  {
+    "city_key": "venice",
+    "month": 8,
+    "avg_temp_c": 23.5,
+    "precipitation_mm": 79.0,
+    "sea_temp_c": 25.5
+  },
+  {
+    "city_key": "venice",
+    "month": 9,
+    "avg_temp_c": 19.5,
+    "precipitation_mm": 69.0,
+    "sea_temp_c": 22.5
+  },
+  {
+    "city_key": "venice",
+    "month": 10,
+    "avg_temp_c": 14.5,
+    "precipitation_mm": 73.0,
+    "sea_temp_c": 18.5
+  },
+  {
+    "city_key": "venice",
+    "month": 11,
+    "avg_temp_c": 9.0,
+    "precipitation_mm": 73.0,
+    "sea_temp_c": 14.0
+  },
+  {
+    "city_key": "venice",
+    "month": 12,
+    "avg_temp_c": 4.5,
+    "precipitation_mm": 58.0,
+    "sea_temp_c": 10.5
+  },
+  {
+    "city_key": "naples",
+    "month": 1,
+    "avg_temp_c": 9.0,
+    "precipitation_mm": 100.0,
+    "sea_temp_c": 14.5
+  },
+  {
+    "city_key": "naples",
+    "month": 2,
+    "avg_temp_c": 9.5,
+    "precipitation_mm": 90.0,
+    "sea_temp_c": 14.0
+  },
+  {
+    "city_key": "naples",
+    "month": 3,
+    "avg_temp_c": 12.0,
+    "precipitation_mm": 77.0,
+    "sea_temp_c": 14.0
+  },
+  {
+    "city_key": "naples",
+    "month": 4,
+    "avg_temp_c": 14.5,
+    "precipitation_mm": 77.0,
+    "sea_temp_c": 15.0
+  },
+  {
+    "city_key": "naples",
+    "month": 5,
+    "avg_temp_c": 18.5,
+    "precipitation_mm": 49.0,
+    "sea_temp_c": 18.5
+  },
+  {
+    "city_key": "naples",
+    "month": 6,
+    "avg_temp_c": 22.5,
+    "precipitation_mm": 30.0,
+    "sea_temp_c": 23.0
+  },
+  {
+    "city_key": "naples",
+    "month": 7,
+    "avg_temp_c": 25.5,
+    "precipitation_mm": 20.0,
+    "sea_temp_c": 25.5
+  },
+  {
+    "city_key": "naples",
+    "month": 8,
+    "avg_temp_c": 25.5,
+    "precipitation_mm": 35.0,
+    "sea_temp_c": 26.5
+  },
+  {
+    "city_key": "naples",
+    "month": 9,
+    "avg_temp_c": 22.0,
+    "precipitation_mm": 80.0,
+    "sea_temp_c": 24.5
+  },
+  {
+    "city_key": "naples",
+    "month": 10,
+    "avg_temp_c": 18.0,
+    "precipitation_mm": 125.0,
+    "sea_temp_c": 22.0
+  },
+  {
+    "city_key": "naples",
+    "month": 11,
+    "avg_temp_c": 13.5,
+    "precipitation_mm": 155.0,
+    "sea_temp_c": 18.5
+  },
+  {
+    "city_key": "naples",
+    "month": 12,
+    "avg_temp_c": 10.0,
+    "precipitation_mm": 115.0,
+    "sea_temp_c": 16.0
+  },
+  {
+    "city_key": "barcelona",
+    "month": 1,
+    "avg_temp_c": 10.0,
+    "precipitation_mm": 40.0,
+    "sea_temp_c": 13.5
+  },
+  {
+    "city_key": "barcelona",
+    "month": 2,
+    "avg_temp_c": 10.8,
+    "precipitation_mm": 32.0,
+    "sea_temp_c": 13.0
+  },
+  {
+    "city_key": "barcelona",
+    "month": 3,
+    "avg_temp_c": 12.7,
+    "precipitation_mm": 37.0,
+    "sea_temp_c": 13.5
+  },
+  {
+    "city_key": "barcelona",
+    "month": 4,
+    "avg_temp_c": 14.8,
+    "precipitation_mm": 46.0,
+    "sea_temp_c": 14.5
+  },
+  {
+    "city_key": "barcelona",
+    "month": 5,
+    "avg_temp_c": 18.1,
+    "precipitation_mm": 47.0,
+    "sea_temp_c": 17.0
+  },
+  {
+    "city_key": "barcelona",
+    "month": 6,
+    "avg_temp_c": 22.0,
+    "precipitation_mm": 32.0,
+    "sea_temp_c": 21.5
+  },
+  {
+    "city_key": "barcelona",
+    "month": 7,
+    "avg_temp_c": 24.9,
+    "precipitation_mm": 21.0,
+    "sea_temp_c": 24.5
+  },
+  {
+    "city_key": "barcelona",
+    "month": 8,
+    "avg_temp_c": 25.4,
+    "precipitation_mm": 61.0,
+    "sea_temp_c": 25.5
+  },
+  {
+    "city_key": "barcelona",
+    "month": 9,
+    "avg_temp_c": 22.4,
+    "precipitation_mm": 81.0,
+    "sea_temp_c": 23.5
+  },
+  {
+    "city_key": "barcelona",
+    "month": 10,
+    "avg_temp_c": 18.6,
+    "precipitation_mm": 97.0,
+    "sea_temp_c": 20.5
+  },
+  {
+    "city_key": "barcelona",
+    "month": 11,
+    "avg_temp_c": 13.9,
+    "precipitation_mm": 51.0,
+    "sea_temp_c": 17.0
+  },
+  {
+    "city_key": "barcelona",
+    "month": 12,
+    "avg_temp_c": 11.1,
+    "precipitation_mm": 46.0,
+    "sea_temp_c": 14.5
+  },
+  {
+    "city_key": "madrid",
+    "month": 1,
+    "avg_temp_c": 6.3,
+    "precipitation_mm": 33.0,
+    "sea_temp_c": null
+  },
+  {
+    "city_key": "madrid",
+    "month": 2,
+    "avg_temp_c": 7.9,
+    "precipitation_mm": 35.0,
+    "sea_temp_c": null
+  },
+  {
+    "city_key": "madrid",
+    "month": 3,
+    "avg_temp_c": 11.2,
+    "precipitation_mm": 26.0,
+    "sea_temp_c": null
+  },
+  {
+    "city_key": "madrid",
+    "month": 4,
+    "avg_temp_c": 12.9,
+    "precipitation_mm": 47.0,
+    "sea_temp_c": null
+  },
+  {
+    "city_key": "madrid",
+    "month": 5,
+    "avg_temp_c": 16.7,
+    "precipitation_mm": 52.0,
+    "sea_temp_c": null
+  },
+  {
+    "city_key": "madrid",
+    "month": 6,
+    "avg_temp_c": 22.4,
+    "precipitation_mm": 25.0,
+    "sea_temp_c": null
+  },
+  {
+    "city_key": "madrid",
+    "month": 7,
+    "avg_temp_c": 25.6,
+    "precipitation_mm": 15.0,
+    "sea_temp_c": null
+  },
+  {
+    "city_key": "madrid",
+    "month": 8,
+    "avg_temp_c": 25.1,
+    "precipitation_mm": 10.0,
+    "sea_temp_c": null
+  },
+  {
+    "city_key": "madrid",
+    "month": 9,
+    "avg_temp_c": 20.9,
+    "precipitation_mm": 28.0,
+    "sea_temp_c": null
+  },
+  {
+    "city_key": "madrid",
+    "month": 10,
+    "avg_temp_c": 15.1,
+    "precipitation_mm": 49.0,
+    "sea_temp_c": null
+  },
+  {
+    "city_key": "madrid",
+    "month": 11,
+    "avg_temp_c": 9.9,
+    "precipitation_mm": 56.0,
+    "sea_temp_c": null
+  },
+  {
+    "city_key": "madrid",
+    "month": 12,
+    "avg_temp_c": 6.9,
+    "precipitation_mm": 56.0,
+    "sea_temp_c": null
+  },
+  {
+    "city_key": "malaga",
+    "month": 1,
+    "avg_temp_c": 12.6,
+    "precipitation_mm": 69.0,
+    "sea_temp_c": 15.5
+  },
+  {
+    "city_key": "malaga",
+    "month": 2,
+    "avg_temp_c": 13.3,
+    "precipitation_mm": 60.0,
+    "sea_temp_c": 15.0
+  },
+  {
+    "city_key": "malaga",
+    "month": 3,
+    "avg_temp_c": 15.1,
+    "precipitation_mm": 52.0,
+    "sea_temp_c": 15.0
+  },
+  {
+    "city_key": "malaga",
+    "month": 4,
+    "avg_temp_c": 16.8,
+    "precipitation_mm": 41.0,
+    "sea_temp_c": 16.0
+  },
+  {
+    "city_key": "malaga",
+    "month": 5,
+    "avg_temp_c": 19.9,
+    "precipitation_mm": 20.0,
+    "sea_temp_c": 17.5
+  },
+  {
+    "city_key": "malaga",
+    "month": 6,
+    "avg_temp_c": 23.6,
+    "precipitation_mm": 6.0,
+    "sea_temp_c": 20.5
+  },
+  {
+    "city_key": "malaga",
+    "month": 7,
+    "avg_temp_c": 26.0,
+    "precipitation_mm": 1.0,
+    "sea_temp_c": 22.5
+  },
+  {
+    "city_key": "malaga",
+    "month": 8,
+    "avg_temp_c": 26.5,
+    "precipitation_mm": 6.0,
+    "sea_temp_c": 23.5
+  },
+  {
+    "city_key": "malaga",
+    "month": 9,
+    "avg_temp_c": 23.8,
+    "precipitation_mm": 23.0,
+    "sea_temp_c": 22.0
+  },
+  {
+    "city_key": "malaga",
+    "month": 10,
+    "avg_temp_c": 20.0,
+    "precipitation_mm": 53.0,
+    "sea_temp_c": 20.0
+  },
+  {
+    "city_key": "malaga",
+    "month": 11,
+    "avg_temp_c": 16.1,
+    "precipitation_mm": 99.0,
+    "sea_temp_c": 18.0
+  },
+  {
+    "city_key": "malaga",
+    "month": 12,
+    "avg_temp_c": 13.6,
+    "precipitation_mm": 93.0,
+    "sea_temp_c": 16.5
+  },
+  {
+    "city_key": "palma",
+    "month": 1,
+    "avg_temp_c": 10.5,
+    "precipitation_mm": 41.0,
+    "sea_temp_c": 14.5
+  },
+  {
+    "city_key": "palma",
+    "month": 2,
+    "avg_temp_c": 10.8,
+    "precipitation_mm": 37.0,
+    "sea_temp_c": 14.0
+  },
+  {
+    "city_key": "palma",
+    "month": 3,
+    "avg_temp_c": 12.6,
+    "precipitation_mm": 31.0,
+    "sea_temp_c": 14.0
+  },
+  {
+    "city_key": "palma",
+    "month": 4,
+    "avg_temp_c": 14.9,
+    "precipitation_mm": 41.0,
+    "sea_temp_c": 15.0
+  },
+  {
+    "city_key": "palma",
+    "month": 5,
+    "avg_temp_c": 18.5,
+    "precipitation_mm": 32.0,
+    "sea_temp_c": 18.0
+  },
+  {
+    "city_key": "palma",
+    "month": 6,
+    "avg_temp_c": 22.5,
+    "precipitation_mm": 13.0,
+    "sea_temp_c": 22.5
+  },
+  {
+    "city_key": "palma",
+    "month": 7,
+    "avg_temp_c": 25.6,
+    "precipitation_mm": 6.0,
+    "sea_temp_c": 25.5
+  },
+  {
+    "city_key": "palma",
+    "month": 8,
+    "avg_temp_c": 26.0,
+    "precipitation_mm": 22.0,
+    "sea_temp_c": 26.5
+  },
+  {
+    "city_key": "palma",
+    "month": 9,
+    "avg_temp_c": 23.1,
+    "precipitation_mm": 57.0,
+    "sea_temp_c": 25.0
+  },
+  {
+    "city_key": "palma",
+    "month": 10,
+    "avg_temp_c": 19.6,
+    "precipitation_mm": 70.0,
+    "sea_temp_c": 22.0
+  },
+  {
+    "city_key": "palma",
+    "month": 11,
+    "avg_temp_c": 15.0,
+    "precipitation_mm": 60.0,
+    "sea_temp_c": 19.0
+  },
+  {
+    "city_key": "palma",
+    "month": 12,
+    "avg_temp_c": 12.0,
+    "precipitation_mm": 51.0,
+    "sea_temp_c": 16.0
+  },
+  {
+    "city_key": "tenerife",
+    "month": 1,
+    "avg_temp_c": 18.2,
+    "precipitation_mm": 32.0,
+    "sea_temp_c": 19.5
+  },
+  {
+    "city_key": "tenerife",
+    "month": 2,
+    "avg_temp_c": 18.3,
+    "precipitation_mm": 35.0,
+    "sea_temp_c": 19.0
+  },
+  {
+    "city_key": "tenerife",
+    "month": 3,
+    "avg_temp_c": 19.0,
+    "precipitation_mm": 38.0,
+    "sea_temp_c": 19.0
+  },
+  {
+    "city_key": "tenerife",
+    "month": 4,
+    "avg_temp_c": 19.6,
+    "precipitation_mm": 12.0,
+    "sea_temp_c": 19.5
+  },
+  {
+    "city_key": "tenerife",
+    "month": 5,
+    "avg_temp_c": 20.8,
+    "precipitation_mm": 6.0,
+    "sea_temp_c": 20.0
+  },
+  {
+    "city_key": "tenerife",
+    "month": 6,
+    "avg_temp_c": 22.6,
+    "precipitation_mm": 1.0,
+    "sea_temp_c": 21.0
+  },
+  {
+    "city_key": "tenerife",
+    "month": 7,
+    "avg_temp_c": 24.5,
+    "precipitation_mm": 0.0,
+    "sea_temp_c": 22.0
+  },
+  {
+    "city_key": "tenerife",
+    "month": 8,
+    "avg_temp_c": 25.1,
+    "precipitation_mm": 2.0,
+    "sea_temp_c": 23.0
+  },
+  {
+    "city_key": "tenerife",
+    "month": 9,
+    "avg_temp_c": 24.4,
+    "precipitation_mm": 7.0,
+    "sea_temp_c": 23.5
+  },
+  {
+    "city_key": "tenerife",
+    "month": 10,
+    "avg_temp_c": 22.9,
+    "precipitation_mm": 18.0,
+    "sea_temp_c": 23.0
+  },
+  {
+    "city_key": "tenerife",
+    "month": 11,
+    "avg_temp_c": 21.1,
+    "precipitation_mm": 34.0,
+    "sea_temp_c": 21.5
+  },
+  {
+    "city_key": "tenerife",
+    "month": 12,
+    "avg_temp_c": 19.4,
+    "precipitation_mm": 43.0,
+    "sea_temp_c": 20.5
+  }
+]

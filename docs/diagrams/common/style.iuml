@@ -1,0 +1,47 @@
+' Общий монохромный стиль диаграмм «ТурПодбор» (PlantUML)
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+skinparam dpi 200
+skinparam shadowing false
+skinparam monochrome false
+skinparam backgroundColor #FFFFFF
+skinparam roundCorner 8
+skinparam ArrowColor #000000
+skinparam ArrowThickness 1.1
+skinparam packageStyle rectangle
+skinparam actor {
+  BorderColor #000000
+  BackgroundColor #FFFFFF
+}
+skinparam usecase {
+  BorderColor #000000
+  BackgroundColor #FFFFFF
+}
+skinparam rectangle {
+  BorderColor #000000
+  BackgroundColor #FFFFFF
+}
+skinparam package {
+  BorderColor #000000
+  BackgroundColor #FFFFFF
+  FontStyle bold
+}
+skinparam component {
+  BorderColor #000000
+  BackgroundColor #FFFFFF
+}
+skinparam node {
+  BorderColor #000000
+  BackgroundColor #FFFFFF
+}
+skinparam database {
+  BorderColor #000000
+  BackgroundColor #FFFFFF
+}
+skinparam legend {
+  BorderColor #000000
+  BackgroundColor #FFFFFF
+}
+skinparam stereotype {
+  CBackgroundColor #FFFFFF
+}

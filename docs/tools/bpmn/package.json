@@ -1,0 +1,15 @@
+{
+  "name": "tourpodbor-bpmn-render",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Генерация и рендер BPMN-диаграмм ТурПодбор в PNG (bpmn-js + puppeteer)",
+  "type": "commonjs",
+  "scripts": {
+    "build": "node build.js",
+    "render": "node render.js"
+  },
+  "dependencies": {
+    "bpmn-js": "18.31.1",
+    "puppeteer": "25.16.0"
+  }
+}

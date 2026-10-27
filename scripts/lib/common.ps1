@@ -2,6 +2,10 @@
 # Подключение: . "$PSScriptRoot\lib\common.ps1"
 
 $ErrorActionPreference = 'Stop'
+# Вывод Python-команд в UTF-8, чтобы русский текст не искажался в консоли и журналах.
+try { [Console]::OutputEncoding = [System.Text.Encoding]::UTF8 } catch { }
+$env:PYTHONIOENCODING = 'utf-8'
+$env:PYTHONUTF8 = '1'
 $script:Root = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
 $script:Runtime = Join-Path $Root 'runtime'
 $script:Logs = Join-Path $Runtime 'logs'

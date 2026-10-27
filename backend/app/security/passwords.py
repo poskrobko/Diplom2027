@@ -1,0 +1,31 @@
+"""Хеширование паролей Argon2id (параметры по умолчанию argon2-cffi)."""
+
+import re
+
+from argon2 import PasswordHasher
+from argon2.exceptions import InvalidHashError, VerificationError
+
+_hasher = PasswordHasher()
+
+PASSWORD_RULE = "Пароль должен содержать не менее 8 символов, хотя бы одну букву и одну цифру"
+
+
+def hash_password(password: str) -> str:
+    return _hasher.hash(password)
+
+
+def verify_password(password_hash: str, password: str) -> bool:
+    try:
+        return _hasher.verify(password_hash, password)
+    except (VerificationError, InvalidHashError):
+        return False
+
+
+def needs_rehash(password_hash: str) -> bool:
+    return _hasher.check_needs_rehash(password_hash)
+
+
+def is_strong_password(password: str) -> bool:
+    return (
+        len(password) >= 8 and re.search(r"[^\W\d_]", password) is not None and re.search(r"\d", password) is not None
+    )

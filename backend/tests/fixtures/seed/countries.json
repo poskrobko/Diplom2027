@@ -1,0 +1,30 @@
+[
+ {
+  "iso_code": "TR",
+  "name": "Турция",
+  "visa_regime": "none",
+  "currency_code": "TRY",
+  "description": "Тестовая страна у моря."
+ },
+ {
+  "iso_code": "ES",
+  "name": "Испания",
+  "visa_regime": "required",
+  "currency_code": "EUR",
+  "description": "Тестовая страна с визой."
+ },
+ {
+  "iso_code": "CZ",
+  "name": "Чехия",
+  "visa_regime": "required",
+  "currency_code": "CZK",
+  "description": "Тестовая страна без моря."
+ },
+ {
+  "iso_code": "GE",
+  "name": "Грузия",
+  "visa_regime": "none",
+  "currency_code": "GEL",
+  "description": "Тестовая страна на Чёрном море."
+ }
+]

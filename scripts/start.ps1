@@ -1,0 +1,58 @@
+﻿# Запуск всех узлов «ТурПодбор». При первом запуске автоматически выполняет setup.ps1.
+# Использование: .\scripts\start.ps1 [-NoBrowser]
+param([switch]$NoBrowser)
+. "$PSScriptRoot\lib\common.ps1"
+. "$PSScriptRoot\lib\prereq.ps1"
+. "$PSScriptRoot\lib\db.ps1"
+. "$PSScriptRoot\lib\services.ps1"
+
+try {
+    $needSetup = -not (Test-Path (Join-Path $Runtime 'setup.done')) -or -not (Test-Path $EnvFile)
+    if ($needSetup) {
+        Write-Host 'Первый запуск — выполняю установку...' -ForegroundColor White
+        & "$PSScriptRoot\setup.ps1"
+        if ($LASTEXITCODE -ne 0) { throw 'Установка не завершена, запуск невозможен.' }
+    }
+
+    Write-Host ''
+    Write-Host 'ТурПодбор — запуск' -ForegroundColor White
+    Write-Host '------------------'
+    $vars = Import-DotEnv -ToProcess
+    Refresh-Path
+
+    Start-PgCluster
+    Start-OllamaIfNeeded
+    Start-PythonService 'ai-service' 'ai-service' ([int]$vars['AI_SERVICE_PORT']) "http://127.0.0.1:$($vars['AI_SERVICE_PORT'])/v1/health"
+    Start-PythonService 'backend' 'backend' ([int]$vars['BACKEND_PORT']) "http://127.0.0.1:$($vars['BACKEND_PORT'])/api/health"
+
+    # Векторы достопримечательностей: досчитать отсутствующие/устаревшие (быстро, если всё актуально).
+    Write-Step 'Проверка векторов базы знаний'
+    Push-Location (Join-Path $Root 'backend')
+    try {
+        & (Get-VenvPython 'backend') -m app.cli embeddings-rebuild --only-stale
+        if ($LASTEXITCODE -ne 0) { Write-Warn2 'Векторы не пересчитаны — подбор будет работать в упрощённом режиме сопоставления интересов' }
+    } finally { Pop-Location }
+
+    Start-Caddy
+
+    $trustWanted = Join-Path $Runtime 'caddy-trust.wanted'
+    $trusted = Join-Path $Runtime 'caddy-trust.done'
+    if ((Test-Path $trustWanted) -and -not (Test-Path $trusted)) {
+        Write-Step 'Установка сертификата Caddy в хранилище пользователя (подтвердите в окне Windows)'
+        $env:XDG_DATA_HOME = (Join-Path $Runtime 'caddy-data')
+        & (Find-Caddy) trust --address 127.0.0.1:2019
+        if ($LASTEXITCODE -eq 0) { Set-Content -Path $trusted -Value '1' -Encoding ASCII; Write-Ok 'Сертификат установлен' }
+    }
+
+    $url = "https://localhost:$($vars['CADDY_PORT'])"
+    Write-Host ''
+    Write-Ok "Система запущена: $url"
+    Write-Host "    Демо-аккаунты: runtime\demo-accounts.txt" -ForegroundColor Gray
+    Write-Host "    Журналы:       runtime\logs\" -ForegroundColor Gray
+    Write-Host "    Остановка:     stop.cmd (или .\scripts\stop.ps1)" -ForegroundColor Gray
+    if (-not $NoBrowser) { Start-Process $url }
+} catch {
+    Write-Fail $_.Exception.Message
+    Write-Host '    Частично запущенные узлы можно остановить: .\scripts\stop.ps1' -ForegroundColor Gray
+    exit 1
+}

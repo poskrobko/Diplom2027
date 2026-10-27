@@ -1,0 +1,3425 @@
+[
+  {
+    "city_key": "moscow",
+    "name": "Отель «Кремлёвская миля»",
+    "stars": 5,
+    "rating": 9.2,
+    "price_per_night_usd": 265.0,
+    "distance_center_km": 0.3,
+    "latitude": 55.752816,
+    "longitude": 37.618866,
+    "description": "Отель класса люкс с ресторанами, СПА и персональным обслуживанием. До центра — 0,3 км, рядом — Красная площадь.",
+    "amenities": [
+      "wifi",
+      "breakfast",
+      "pool",
+      "parking",
+      "spa",
+      "gym",
+      "airport_shuttle"
+    ]
+  },
+  {
+    "city_key": "moscow",
+    "name": "Бутик-отель «Пречистенка 7»",
+    "stars": 4,
+    "rating": 8.2,
+    "price_per_night_usd": 135.0,
+    "distance_center_km": 1.2,
+    "latitude": 55.74669,
+    "longitude": 37.607385,
+    "description": "Камерный отель на два десятка номеров с внимательным персоналом и атмосферой частного дома. До центра — 1,2 км, рядом — ГМИИ имени А. С. Пушкина.",
+    "amenities": [
+      "wifi",
+      "breakfast",
+      "spa"
+    ]
+  },
+  {
+    "city_key": "moscow",
+    "name": "Гостиница «Замоскворецкий двор»",
+    "stars": 3,
+    "rating": 8.1,
+    "price_per_night_usd": 75.0,
+    "distance_center_km": 1.7,
+    "latitude": 55.740558,
+    "longitude": 37.62026,
+    "description": "Современный городской отель с просторными номерами и круглосуточной стойкой регистрации. До центра — 1,7 км, рядом — Государственная Третьяковская галерея.",
+    "amenities": [
+      "wifi",
+      "breakfast",
+      "parking"
+    ]
+  },
+  {
+    "city_key": "moscow",
+    "name": "Апарт-отель «Парковый»",
+    "stars": 3,
+    "rating": 8.2,
+    "price_per_night_usd": 75.0,
+    "distance_center_km": 3.3,
+    "latitude": 55.728347,
+    "longitude": 37.599058,
+    "description": "Апарт-отель со студиями и кухней в номере — удобно для семей и длительного проживания. До центра — 3,3 км, рядом — Парк Горького.",
+    "amenities": [
+      "wifi",
+      "family_rooms",
+      "kitchen"
+    ]
+  },
+  {
+    "city_key": "moscow",
+    "name": "Бизнес-отель «Северная звезда»",
+    "stars": 4,
+    "rating": 8.6,
+    "price_per_night_usd": 130.0,
+    "distance_center_km": 8.1,
+    "latitude": 55.827597,
+    "longitude": 37.635834,
+    "description": "Отель для деловых поездок: тихие номера с рабочей зоной и ресторан на первом этаже. До центра — 8,1 км, рядом — ВДНХ.",
+    "amenities": [
+      "wifi",
+      "breakfast",
+      "parking",
+      "gym",
+      "airport_shuttle"
+    ]
+  },
+  {
+    "city_key": "moscow",
+    "name": "Мини-отель «Арбатский переулок»",
+    "stars": 2,
+    "rating": 7.7,
+    "price_per_night_usd": 40.0,
+    "distance_center_km": 1.9,
+    "latitude": 55.747434,
+    "longitude": 37.591472,
+    "description": "Простой отель эконом-класса: чистые номера и всё необходимое для ночёвки без лишних услуг. До центра — 1,9 км, рядом — Улица Арбат.",
+    "amenities": [
+      "wifi"
+    ]
+  },
+  {
+    "city_key": "saint_petersburg",
+    "name": "Гранд-отель «Адмиралтейский»",
+    "stars": 5,
+    "rating": 8.7,
+    "price_per_night_usd": 240.0,
+    "distance_center_km": 0.1,
+    "latitude": 59.938732,
+    "longitude": 30.315595,
+    "description": "Пятизвёздочный отель с просторными номерами, бассейном и панорамными видами. До центра — 0,1 км, рядом — Государственный Эрмитаж.",
+    "amenities": [
+      "wifi",
+      "breakfast",
+      "pool",
+      "parking",
+      "spa",
+      "gym",
+      "airport_shuttle"
+    ]
+  },
+  {
+    "city_key": "saint_petersburg",
+    "name": "Бутик-отель «Канал Грибоедова»",
+    "stars": 4,
+    "rating": 8.6,
+    "price_per_night_usd": 150.0,
+    "distance_center_km": 0.9,
+    "latitude": 59.940304,
+    "longitude": 30.329932,
+    "description": "Камерный отель на два десятка номеров с внимательным персоналом и атмосферой частного дома. До центра — 0,9 км, рядом — Храм Спаса на Крови.",
+    "amenities": [
+      "wifi",
+      "breakfast",
+      "spa"
+    ]
+  },
+  {
+    "city_key": "saint_petersburg",
+    "name": "Отель «Литейный двор»",
+    "stars": 3,
+    "rating": 8.4,
+    "price_per_night_usd": 80.0,
+    "distance_center_km": 1.3,
+    "latitude": 59.935863,
+    "longitude": 30.33601,
+    "description": "Современный городской отель с просторными номерами и круглосуточной стойкой регистрации. До центра — 1,3 км, рядом — Невский проспект.",
+    "amenities": [
+      "wifi",
+      "breakfast",
+      "parking"
+    ]
+  },
+  {
+    "city_key": "saint_petersburg",
+    "name": "Апарт-отель «Коломна»",
+    "stars": 3,
+    "rating": 8.0,
+    "price_per_night_usd": 70.0,
+    "distance_center_km": 1.9,
+    "latitude": 59.926973,
+    "longitude": 30.288536,
+    "description": "Апарт-отель со студиями и кухней в номере — удобно для семей и длительного проживания. До центра — 1,9 км, рядом — Новая Голландия.",
+    "amenities": [
+      "wifi",
+      "parking",
+      "family_rooms",
+      "kitchen"
+    ]
+  },
+  {
+    "city_key": "saint_petersburg",
+    "name": "Мини-отель «Рубинштейна 15»",
+    "stars": 2,
+    "rating": 7.2,
+    "price_per_night_usd": 35.0,
+    "distance_center_km": 1.9,
+    "latitude": 59.932084,
+    "longitude": 30.345404,
+    "description": "Недорогая гостиница с компактными номерами — вариант для тех, кто большую часть дня проводит на прогулках и экскурсиях. До центра — 1,9 км, рядом — Улица Рубинштейна.",
+    "amenities": [
+      "wifi",
+      "breakfast"
+    ]
+  },
+  {
+    "city_key": "saint_petersburg",
+    "name": "Бизнес-отель «Нева»",
+    "stars": 4,
+    "rating": 8.9,
+    "price_per_night_usd": 125.0,
+    "distance_center_km": 0.3,
+    "latitude": 59.941399,
+    "longitude": 30.311515,
+    "description": "Отель для деловых поездок: тихие номера с рабочей зоной и ресторан на первом этаже. Расположен в центральной части города, до центра — 0,3 км.",
+    "amenities": [
+      "wifi",
+      "breakfast",
+      "parking",
+      "gym",
+      "airport_shuttle"
+    ]
+  },
+  {
+    "city_key": "sochi",
+    "name": "Отель «Морской бриз»",
+    "stars": 4,
+    "rating": 8.0,
+    "price_per_night_usd": 140.0,
+    "distance_center_km": 1.0,
+    "latitude": 43.577757,
+    "longitude": 39.718016,
+    "description": "Курортный отель на первой линии со своим пляжем, бассейнами и вечерней анимацией. До центра — 1,0 км, рядом — Пляж «Маяк».",
+    "amenities": [
+      "wifi",
+      "breakfast",
+      "pool",
+      "parking",
+      "beach_access",
+      "spa",
+      "family_rooms"
+    ]
+  },
+  {
+    "city_key": "sochi",
+    "name": "Гранд-отель «Олимпийская гавань»",
+    "stars": 5,
+    "rating": 9.0,
+    "price_per_night_usd": 290.0,
+    "distance_center_km": 27.6,
+    "latitude": 43.404909,
+    "longitude": 39.957551,
+    "description": "Отель класса люкс с ресторанами, СПА и персональным обслуживанием. До центра — 27,6 км, рядом — Олимпийский парк.",
+    "amenities": [
+      "wifi",
+      "breakfast",
+      "pool",
+      "parking",
+      "beach_access",
+      "spa",
+      "gym",
+      "airport_shuttle"
+    ]
+  },
+  {
+    "city_key": "sochi",
+    "name": "Семейный отель «Кипарис»",
+    "stars": 4,
+    "rating": 8.5,
+    "price_per_night_usd": 140.0,
+    "distance_center_km": 0.7,
+    "latitude": 43.590661,
+    "longitude": 39.718053,
+    "description": "Отель ориентирован на отдых с детьми: анимация, детское меню и игровая площадка. До центра — 0,7 км, рядом — Парк «Ривьера».",
+    "amenities": [
+      "wifi",
+      "breakfast",
+      "pool",
+      "parking",
+      "beach_access",
+      "family_rooms",
+      "airport_shuttle"
+    ]
+  },
+  {
+    "city_key": "sochi",
+    "name": "Гостевой дом «Магнолия»",
+    "stars": 2,
+    "rating": 7.2,
+    "price_per_night_usd": 40.0,
+    "distance_center_km": 2.0,
+    "latitude": 43.574332,
+    "longitude": 39.742697,
+    "description": "Гостевой дом, который держит местная семья: домашние завтраки и советы хозяев. До центра — 2,0 км, рядом — Парк «Дендрарий».",
+    "amenities": [
+      "wifi",
+      "breakfast",
+      "parking"
+    ]
+  },
+  {
+    "city_key": "sochi",
+    "name": "Горный отель «Пихтовый склон»",
+    "stars": 4,
+    "rating": 8.2,
+    "price_per_night_usd": 125.0,
+    "distance_center_km": 47.1,
+    "latitude": 43.670513,
+    "longitude": 40.296097,
+    "description": "Небольшой отель в горах: тёплые номера, сауна и помощь в организации походов. До центра — 47,1 км, рядом — Роза Хутор.",
+    "amenities": [
+      "wifi",
+      "breakfast",
+      "parking",
+      "spa",
+      "family_rooms"
+    ]
+  },
+  {
+    "city_key": "sochi",
+    "name": "Апарт-отель «Курортный проспект»",
+    "stars": 3,
+    "rating": 8.4,
+    "price_per_night_usd": 80.0,
+    "distance_center_km": 0.3,
+    "latitude": 43.583247,
+    "longitude": 39.721516,
+    "description": "Апарт-отель со студиями и кухней в номере — удобно для семей и длительного проживания. До центра — 0,3 км, рядом — Сочинский художественный музей.",
+    "amenities": [
+      "wifi",
+      "parking",
+      "family_rooms",
+      "kitchen"
+    ]
+  },
+  {
+    "city_key": "kazan",
+    "name": "Отель «Кремлёвская набережная»",
+    "stars": 5,
+    "rating": 8.7,
+    "price_per_night_usd": 190.0,
+    "distance_center_km": 0.4,
+    "latitude": 55.799592,
+    "longitude": 49.108225,
+    "description": "Пятизвёздочный отель с просторными номерами, бассейном и панорамными видами. До центра — 0,4 км, рядом — Казанский кремль.",
+    "amenities": [
+      "wifi",
+      "breakfast",
+      "pool",
+      "parking",
+      "spa",
+      "gym",
+      "airport_shuttle"
+    ]
+  },
+  {
+    "city_key": "kazan",
+    "name": "Бутик-отель «Слобода»",
+    "stars": 4,
+    "rating": 8.0,
+    "price_per_night_usd": 105.0,
+    "distance_center_km": 1.7,
+    "latitude": 55.781306,
+    "longitude": 49.114846,
+    "description": "Небольшой бутик-отель в отреставрированном здании с номерами в авторском дизайне. До центра — 1,7 км, рядом — Старо-Татарская слобода.",
+    "amenities": [
+      "wifi",
+      "breakfast",
+      "spa"
+    ]
+  },
+  {
+    "city_key": "kazan",
+    "name": "Гостиница «Баумана Сити»",
+    "stars": 3,
+    "rating": 8.1,
+    "price_per_night_usd": 60.0,
+    "distance_center_km": 1.1,
+    "latitude": 55.789849,
+    "longitude": 49.121726,
+    "description": "Отель среднего класса с удобными номерами и завтраком «шведский стол». До центра — 1,1 км, рядом — Улица Баумана.",
+    "amenities": [
+      "wifi",
+      "breakfast",
+      "parking"
+    ]
+  },
+  {
+    "city_key": "kazan",
+    "name": "Бизнес-отель «Казанка»",
+    "stars": 4,
+    "rating": 8.7,
+    "price_per_night_usd": 85.0,
+    "distance_center_km": 1.5,
+    "latitude": 55.809592,
+    "longitude": 49.105942,
+    "description": "Отель для деловых поездок: тихие номера с рабочей зоной и ресторан на первом этаже. До центра — 1,5 км, рядом — Центр семьи «Казан».",
+    "amenities": [
+      "wifi",
+      "breakfast",
+      "parking",
+      "gym",
+      "airport_shuttle"
+    ]
+  },
+  {
+    "city_key": "kazan",
+    "name": "Мини-отель «Кабан»",
+    "stars": 2,
+    "rating": 7.7,
+    "price_per_night_usd": 30.0,
+    "distance_center_km": 2.4,
+    "latitude": 55.777064,
+    "longitude": 49.12509,
+    "description": "Простой отель эконом-класса: чистые номера и всё необходимое для ночёвки без лишних услуг. До центра — 2,4 км, рядом — Озеро Кабан и набережная.",
+    "amenities": [
+      "wifi",
+      "breakfast"
+    ]
+  },
+  {
+    "city_key": "kazan",
+    "name": "Апарт-отель «Ново-Савиновский»",
+    "stars": 3,
+    "rating": 7.8,
+    "price_per_night_usd": 60.0,
+    "distance_center_km": 2.5,
+    "latitude": 55.814182,
+    "longitude": 49.133974,
+    "description": "Апарт-отель со студиями и кухней в номере — удобно для семей и длительного проживания. До центра — 2,5 км, рядом — Аквапарк «Ривьера».",
+    "amenities": [
+      "wifi",
+      "parking",
+      "family_rooms",
+      "kitchen"
+    ]
+  },
+  {
+    "city_key": "tbilisi",
+    "name": "Old Tbilisi Terrace",
+    "stars": 4,
+    "rating": 8.8,
+    "price_per_night_usd": 105.0,
+    "distance_center_km": 1.0,
+    "latitude": 41.687724,
+    "longitude": 44.811003,
+    "description": "Небольшой бутик-отель в отреставрированном здании с номерами в авторском дизайне. До центра — 1,0 км, рядом — Старый город и серные бани Абанотубани.",
+    "amenities": [
+      "wifi",
+      "breakfast"
+    ]
+  },
+  {
+    "city_key": "tbilisi",
+    "name": "Rustaveli Grand",
+    "stars": 5,
+    "rating": 9.4,
+    "price_per_night_usd": 180.0,
+    "distance_center_km": 0.5,
+    "latitude": 41.696584,
+    "longitude": 44.796335,
+    "description": "Пятизвёздочный отель с просторными номерами, бассейном и панорамными видами. До центра — 0,5 км, рядом — Проспект Руставели.",
+    "amenities": [
+      "wifi",
+      "breakfast",
+      "pool",
+      "parking",
+      "spa",
+      "gym",
+      "airport_shuttle"
+    ]
+  },
+  {
+    "city_key": "tbilisi",
+    "name": "Sololaki Guest House",
+    "stars": 2,
+    "rating": 7.7,
+    "price_per_night_usd": 25.0,
+    "distance_center_km": 0.7,
+    "latitude": 41.687704,
+    "longitude": 44.805351,
+    "description": "Небольшой семейный гостевой дом с несколькими номерами и уютным двором. До центра — 0,7 км, рядом — Монумент «Мать Грузии».",
+    "amenities": [
+      "wifi",
+      "breakfast"
+    ]
+  },
+  {
+    "city_key": "tbilisi",
+    "name": "Kura Riverside Hotel",
+    "stars": 3,
+    "rating": 8.5,
+    "price_per_night_usd": 55.0,
+    "distance_center_km": 0.5,
+    "latitude": 41.694543,
+    "longitude": 44.806883,
+    "description": "Современный городской отель с просторными номерами и круглосуточной стойкой регистрации. До центра — 0,5 км, рядом — Мост Мира.",
+    "amenities": [
+      "wifi",
+      "breakfast"
+    ]
+  },
+  {
+    "city_key": "tbilisi",
+    "name": "Mtatsminda Apartments",
+    "stars": 3,
+    "rating": 8.0,
+    "price_per_night_usd": 55.0,
+    "distance_center_km": 1.5,
+    "latitude": 41.696559,
+    "longitude": 44.783989,
+    "description": "Апартаменты с одной-двумя спальнями и оборудованной кухней, подходят для компании или семьи. До центра — 1,5 км, рядом — Парк Мтацминда и фуникулёр.",
+    "amenities": [
+      "wifi",
+      "parking",
+      "family_rooms",
+      "kitchen"
+    ]
+  },
+  {
+    "city_key": "tbilisi",
+    "name": "Avlabari Business Hotel",
+    "stars": 4,
+    "rating": 8.1,
+    "price_per_night_usd": 80.0,
+    "distance_center_km": 1.5,
+    "latitude": 41.695605,
+    "longitude": 44.818833,
+    "description": "Деловой отель с конференц-залами, тренажёрным залом и быстрым Wi‑Fi. До центра — 1,5 км, рядом — Собор Святой Троицы (Цминда Самеба).",
+    "amenities": [
+      "wifi",
+      "breakfast",
+      "parking",
+      "gym"
+    ]
+  },
+  {
+    "city_key": "batumi",
+    "name": "Black Sea Pearl Resort",
+    "stars": 5,
+    "rating": 9.0,
+    "price_per_night_usd": 160.0,
+    "distance_center_km": 0.9,
+    "latitude": 41.648772,
+    "longitude": 41.630081,
+    "description": "Отель класса люкс с ресторанами, СПА и персональным обслуживанием. До центра — 0,9 км, рядом — Центральный пляж Батуми.",
+    "amenities": [
+      "wifi",
+      "breakfast",
+      "pool",
+      "parking",
+      "beach_access",
+      "spa",
+      "gym",
+      "airport_shuttle"
+    ]
+  },
+  {
+    "city_key": "batumi",
+    "name": "Boulevard Family Hotel",
+    "stars": 4,
+    "rating": 8.6,
+    "price_per_night_usd": 85.0,
+    "distance_center_km": 1.0,
+    "latitude": 41.649525,
+    "longitude": 41.629679,
+    "description": "Отель ориентирован на отдых с детьми: анимация, детское меню и игровая площадка. До центра — 1,0 км, рядом — Батумский бульвар.",
+    "amenities": [
+      "wifi",
+      "breakfast",
+      "pool",
+      "parking",
+      "beach_access",
+      "family_rooms",
+      "airport_shuttle"
+    ]
+  },
+  {
+    "city_key": "batumi",
+    "name": "Piazza Boutique Batumi",
+    "stars": 4,
+    "rating": 8.3,
+    "price_per_night_usd": 100.0,
+    "distance_center_km": 1.4,
+    "latitude": 41.653088,
+    "longitude": 41.639097,
+    "description": "Камерный отель на два десятка номеров с внимательным персоналом и атмосферой частного дома. До центра — 1,4 км, рядом — Площадь Пьяцца.",
+    "amenities": [
+      "wifi",
+      "breakfast"
+    ]
+  },
+  {
+    "city_key": "batumi",
+    "name": "Gonio Sea View",
+    "stars": 3,
+    "rating": 7.9,
+    "price_per_night_usd": 60.0,
+    "distance_center_km": 8.9,
+    "latitude": 41.574857,
+    "longitude": 41.57448,
+    "description": "Пляжный комплекс с несколькими бассейнами, ресторанами и детским клубом. До центра — 8,9 км, рядом — Крепость Гонио.",
+    "amenities": [
+      "wifi",
+      "breakfast",
+      "pool",
+      "parking",
+      "beach_access",
+      "family_rooms",
+      "airport_shuttle"
+    ]
+  },
+  {
+    "city_key": "batumi",
+    "name": "Old Batumi Guest House",
+    "stars": 2,
+    "rating": 7.2,
+    "price_per_night_usd": 25.0,
+    "distance_center_km": 1.5,
+    "latitude": 41.653275,
+    "longitude": 41.642621,
+    "description": "Гостевой дом, который держит местная семья: домашние завтраки и советы хозяев. До центра — 1,5 км, рядом — Площадь Европы.",
+    "amenities": [
+      "wifi",
+      "breakfast",
+      "parking",
+      "kitchen"
+    ]
+  },
+  {
+    "city_key": "batumi",
+    "name": "Batumi Tower Apartments",
+    "stars": 3,
+    "rating": 7.9,
+    "price_per_night_usd": 55.0,
+    "distance_center_km": 1.6,
+    "latitude": 41.654805,
+    "longitude": 41.639101,
+    "description": "Апартаменты с одной-двумя спальнями и оборудованной кухней, подходят для компании или семьи. До центра — 1,6 км, рядом — Алфавитная башня.",
+    "amenities": [
+      "wifi",
+      "family_rooms",
+      "kitchen"
+    ]
+  },
+  {
+    "city_key": "kutaisi",
+    "name": "Bagrati View Hotel",
+    "stars": 3,
+    "rating": 8.2,
+    "price_per_night_usd": 45.0,
+    "distance_center_km": 1.2,
+    "latitude": 42.276467,
+    "longitude": 42.703156,
+    "description": "Современный городской отель с просторными номерами и круглосуточной стойкой регистрации. До центра — 1,2 км, рядом — Храм Баграта.",
+    "amenities": [
+      "wifi",
+      "breakfast",
+      "parking"
+    ]
+  },
+  {
+    "city_key": "kutaisi",
+    "name": "Imereti Guest House",
+    "stars": 2,
+    "rating": 7.8,
+    "price_per_night_usd": 20.0,
+    "distance_center_km": 1.0,
+    "latitude": 42.269865,
+    "longitude": 42.706097,
+    "description": "Гостевой дом, который держит местная семья: домашние завтраки и советы хозяев. До центра — 1,0 км, рядом — Фонтан Колхиды.",
+    "amenities": [
+      "wifi",
+      "breakfast"
+    ]
+  },
+  {
+    "city_key": "kutaisi",
+    "name": "Kutaisi Boutique Residence",
+    "stars": 4,
+    "rating": 8.5,
+    "price_per_night_usd": 75.0,
+    "distance_center_km": 0.9,
+    "latitude": 42.268941,
+    "longitude": 42.705945,
+    "description": "Небольшой бутик-отель в отреставрированном здании с номерами в авторском дизайне. До центра — 0,9 км, рядом — Канатная дорога Кутаиси.",
+    "amenities": [
+      "wifi",
+      "breakfast"
+    ]
+  },
+  {
+    "city_key": "kutaisi",
+    "name": "Gelati Hills Lodge",
+    "stars": 3,
+    "rating": 8.5,
+    "price_per_night_usd": 40.0,
+    "distance_center_km": 5.5,
+    "latitude": 42.281029,
+    "longitude": 42.758673,
+    "description": "Небольшой отель в горах: тёплые номера, сауна и помощь в организации походов. До центра — 5,5 км, рядом — Монастырь Моцамета.",
+    "amenities": [
+      "wifi",
+      "breakfast",
+      "parking",
+      "family_rooms"
+    ]
+  },
+  {
+    "city_key": "kutaisi",
+    "name": "Rioni Grand Hotel",
+    "stars": 4,
+    "rating": 8.9,
+    "price_per_night_usd": 65.0,
+    "distance_center_km": 1.1,
+    "latitude": 42.272237,
+    "longitude": 42.707077,
+    "description": "Отель для деловых поездок: тихие номера с рабочей зоной и ресторан на первом этаже. До центра — 1,1 км, рядом — Кутаисский исторический музей.",
+    "amenities": [
+      "wifi",
+      "breakfast",
+      "parking",
+      "gym"
+    ]
+  },
+  {
+    "city_key": "kutaisi",
+    "name": "Colchis Rooms",
+    "stars": 2,
+    "rating": 7.1,
+    "price_per_night_usd": 20.0,
+    "distance_center_km": 0.6,
+    "latitude": 42.270259,
+    "longitude": 42.700726,
+    "description": "Недорогая гостиница с компактными номерами — вариант для тех, кто большую часть дня проводит на прогулках и экскурсиях. До центра — 0,6 км, рядом — Зелёный базар Кутаиси.",
+    "amenities": [
+      "wifi"
+    ]
+  },
+  {
+    "city_key": "stepantsminda",
+    "name": "Kazbegi Mountain Lodge",
+    "stars": 4,
+    "rating": 8.1,
+    "price_per_night_usd": 75.0,
+    "distance_center_km": 0.2,
+    "latitude": 42.659136,
+    "longitude": 44.64106,
+    "description": "Горный отель с видом на хребты, камином в лобби и рестораном местной кухни. Расположен в центральной части города, до центра — 0,2 км.",
+    "amenities": [
+      "wifi",
+      "breakfast",
+      "parking"
+    ]
+  },
+  {
+    "city_key": "stepantsminda",
+    "name": "Gergeti Guest House",
+    "stars": 2,
+    "rating": 7.6,
+    "price_per_night_usd": 20.0,
+    "distance_center_km": 0.1,
+    "latitude": 42.656888,
+    "longitude": 44.643079,
+    "description": "Небольшой семейный гостевой дом с несколькими номерами и уютным двором. Расположен в центральной части города, до центра — 0,1 км.",
+    "amenities": [
+      "wifi",
+      "breakfast",
+      "parking"
+    ]
+  },
+  {
+    "city_key": "stepantsminda",
+    "name": "Kazbek View Hotel",
+    "stars": 3,
+    "rating": 7.6,
+    "price_per_night_usd": 50.0,
+    "distance_center_km": 0.3,
+    "latitude": 42.656116,
+    "longitude": 44.639821,
+    "description": "Небольшой отель в горах: тёплые номера, сауна и помощь в организации походов. Расположен в центральной части города, до центра — 0,3 км.",
+    "amenities": [
+      "wifi",
+      "breakfast",
+      "parking"
+    ]
+  },
+  {
+    "city_key": "stepantsminda",
+    "name": "Dariali Eco Hotel",
+    "stars": 3,
+    "rating": 7.7,
+    "price_per_night_usd": 55.0,
+    "distance_center_km": 9.7,
+    "latitude": 42.743364,
+    "longitude": 44.623949,
+    "description": "Горный отель с видом на хребты, камином в лобби и рестораном местной кухни. До центра — 9,7 км, рядом — Дарьяльское ущелье.",
+    "amenities": [
+      "wifi",
+      "breakfast",
+      "parking",
+      "family_rooms"
+    ]
+  },
+  {
+    "city_key": "stepantsminda",
+    "name": "Gudauri Ski Resort Hotel",
+    "stars": 4,
+    "rating": 8.0,
+    "price_per_night_usd": 90.0,
+    "distance_center_km": 23.9,
+    "latitude": 42.479889,
+    "longitude": 44.479153,
+    "description": "Загородный отель для спокойного отдыха: бассейн, СПА и ресторан местной кухни. До центра — 23,9 км, рядом — Горнолыжный курорт Гудаури.",
+    "amenities": [
+      "wifi",
+      "breakfast",
+      "pool",
+      "parking",
+      "spa",
+      "family_rooms",
+      "airport_shuttle"
+    ]
+  },
+  {
+    "city_key": "stepantsminda",
+    "name": "Sno Valley Cottages",
+    "stars": 2,
+    "rating": 7.3,
+    "price_per_night_usd": 20.0,
+    "distance_center_km": 6.3,
+    "latitude": 42.601158,
+    "longitude": 44.634108,
+    "description": "Небольшой семейный гостевой дом с несколькими номерами и уютным двором. До центра — 6,3 км, рядом — Каменные головы в селе Сно.",
+    "amenities": [
+      "wifi",
+      "breakfast",
+      "parking",
+      "kitchen"
+    ]
+  },
+  {
+    "city_key": "yerevan",
+    "name": "Cascade Grand Yerevan",
+    "stars": 5,
+    "rating": 9.2,
+    "price_per_night_usd": 170.0,
+    "distance_center_km": 1.6,
+    "latitude": 40.189284,
+    "longitude": 44.513149,
+    "description": "Отель класса люкс с ресторанами, СПА и персональным обслуживанием. До центра — 1,6 км, рядом — Каскад.",
+    "amenities": [
+      "wifi",
+      "breakfast",
+      "pool",
+      "parking",
+      "spa",
+      "gym",
+      "airport_shuttle"
+    ]
+  },
+  {
+    "city_key": "yerevan",
+    "name": "Republic Square Hotel",
+    "stars": 4,
+    "rating": 8.0,
+    "price_per_night_usd": 80.0,
+    "distance_center_km": 1.2,
+    "latitude": 40.17737,
+    "longitude": 44.512452,
+    "description": "Отель для деловых поездок: тихие номера с рабочей зоной и ресторан на первом этаже. До центра — 1,2 км, рядом — Площадь Республики.",
+    "amenities": [
+      "wifi",
+      "breakfast",
+      "parking",
+      "gym"
+    ]
+  },
+  {
+    "city_key": "yerevan",
+    "name": "Kond Boutique House",
+    "stars": 3,
+    "rating": 7.9,
+    "price_per_night_usd": 60.0,
+    "distance_center_km": 1.0,
+    "latitude": 40.1835,
+    "longitude": 44.509445,
+    "description": "Камерный отель на два десятка номеров с внимательным персоналом и атмосферой частного дома. До центра — 1,0 км, рядом — Улица Сарьяна.",
+    "amenities": [
+      "wifi",
+      "breakfast"
+    ]
+  },
+  {
+    "city_key": "yerevan",
+    "name": "Ararat View Apartments",
+    "stars": 3,
+    "rating": 8.3,
+    "price_per_night_usd": 50.0,
+    "distance_center_km": 1.4,
+    "latitude": 40.174629,
+    "longitude": 44.51455,
+    "description": "Апарт-отель со студиями и кухней в номере — удобно для семей и длительного проживания. До центра — 1,4 км, рядом — Вернисаж.",
+    "amenities": [
+      "wifi",
+      "family_rooms",
+      "kitchen"
+    ]
+  },
+  {
+    "city_key": "yerevan",
+    "name": "Yerevan Garden Hostel",
+    "stars": 2,
+    "rating": 7.7,
+    "price_per_night_usd": 25.0,
+    "distance_center_km": 2.3,
+    "latitude": 40.19087,
+    "longitude": 44.521134,
+    "description": "Недорогая гостиница с компактными номерами — вариант для тех, кто большую часть дня проводит на прогулках и экскурсиях. До центра — 2,3 км, рядом — Матенадаран.",
+    "amenities": [
+      "wifi",
+      "breakfast"
+    ]
+  },
+  {
+    "city_key": "yerevan",
+    "name": "Hrazdan Spa Hotel",
+    "stars": 4,
+    "rating": 8.2,
+    "price_per_night_usd": 105.0,
+    "distance_center_km": 1.0,
+    "latitude": 40.185547,
+    "longitude": 44.490231,
+    "description": "Спокойный отель для восстановления сил: термальная зона, массаж и бассейн. До центра — 1,0 км, рядом — Мемориал Цицернакаберд.",
+    "amenities": [
+      "wifi",
+      "breakfast",
+      "pool",
+      "parking",
+      "spa",
+      "gym"
+    ]
+  },
+  {
+    "city_key": "dilijan",
+    "name": "Dilijan Forest Resort",
+    "stars": 4,
+    "rating": 8.3,
+    "price_per_night_usd": 80.0,
+    "distance_center_km": 0.4,
+    "latitude": 40.743906,
+    "longitude": 44.861479,
+    "description": "Загородный отель для спокойного отдыха: бассейн, СПА и ресторан местной кухни. Расположен в центральной части города, до центра — 0,4 км.",
+    "amenities": [
+      "wifi",
+      "breakfast",
+      "pool",
+      "parking",
+      "spa",
+      "family_rooms"
+    ]
+  },
+  {
+    "city_key": "dilijan",
+    "name": "Sharambeyan Guest House",
+    "stars": 2,
+    "rating": 7.4,
+    "price_per_night_usd": 25.0,
+    "distance_center_km": 0.1,
+    "latitude": 40.74125,
+    "longitude": 44.862581,
+    "description": "Гостевой дом, который держит местная семья: домашние завтраки и советы хозяев. До центра — 0,1 км, рядом — Старый Дилижан (улица Шарамбеяна).",
+    "amenities": [
+      "wifi",
+      "breakfast",
+      "parking"
+    ]
+  },
+  {
+    "city_key": "dilijan",
+    "name": "Parz Lake Lodge",
+    "stars": 3,
+    "rating": 7.9,
+    "price_per_night_usd": 50.0,
+    "distance_center_km": 8.4,
+    "latitude": 40.750414,
+    "longitude": 44.962362,
+    "description": "Горный отель с видом на хребты, камином в лобби и рестораном местной кухни. До центра — 8,4 км, рядом — Озеро Парз.",
+    "amenities": [
+      "wifi",
+      "breakfast",
+      "parking",
+      "family_rooms"
+    ]
+  },
+  {
+    "city_key": "dilijan",
+    "name": "Haghartsin Hills Hotel",
+    "stars": 3,
+    "rating": 7.9,
+    "price_per_night_usd": 50.0,
+    "distance_center_km": 7.1,
+    "latitude": 40.800811,
+    "longitude": 44.893536,
+    "description": "Горный отель с видом на хребты, камином в лобби и рестораном местной кухни. До центра — 7,1 км, рядом — Монастырь Агарцин.",
+    "amenities": [
+      "wifi",
+      "breakfast",
+      "parking",
+      "family_rooms"
+    ]
+  },
+  {
+    "city_key": "dilijan",
+    "name": "Dilijan Mineral Spa",
+    "stars": 4,
+    "rating": 8.1,
+    "price_per_night_usd": 75.0,
+    "distance_center_km": 0.1,
+    "latitude": 40.741623,
+    "longitude": 44.864293,
+    "description": "Спокойный отель для восстановления сил: термальная зона, массаж и бассейн. Расположен в центральной части города, до центра — 0,1 км.",
+    "amenities": [
+      "wifi",
+      "breakfast",
+      "pool",
+      "parking",
+      "spa",
+      "gym"
+    ]
+  },
+  {
+    "city_key": "dilijan",
+    "name": "Old Dilijan Cottages",
+    "stars": 3,
+    "rating": 7.7,
+    "price_per_night_usd": 40.0,
+    "distance_center_km": 0.3,
+    "latitude": 40.739314,
+    "longitude": 44.86026,
+    "description": "Апарт-отель со студиями и кухней в номере — удобно для семей и длительного проживания. До центра — 0,3 км, рядом — Амфитеатр Дилижана.",
+    "amenities": [
+      "wifi",
+      "parking",
+      "family_rooms",
+      "kitchen"
+    ]
+  },
+  {
+    "city_key": "istanbul",
+    "name": "Sultanahmet Palace Suites",
+    "stars": 5,
+    "rating": 9.4,
+    "price_per_night_usd": 230.0,
+    "distance_center_km": 0.3,
+    "latitude": 41.00741,
+    "longitude": 28.975214,
+    "description": "Пятизвёздочный отель с просторными номерами, бассейном и панорамными видами. До центра — 0,3 км, рядом — Голубая мечеть (Султанахмет).",
+    "amenities": [
+      "wifi",
+      "breakfast",
+      "pool",
+      "parking",
+      "spa",
+      "gym",
+      "airport_shuttle"
+    ]
+  },
+  {
+    "city_key": "istanbul",
+    "name": "Galata Loft Hotel",
+    "stars": 4,
+    "rating": 8.0,
+    "price_per_night_usd": 120.0,
+    "distance_center_km": 2.1,
+    "latitude": 41.026582,
+    "longitude": 28.974091,
+    "description": "Небольшой бутик-отель в отреставрированном здании с номерами в авторском дизайне. До центра — 2,1 км, рядом — Галатская башня.",
+    "amenities": [
+      "wifi",
+      "breakfast",
+      "spa"
+    ]
+  },
+  {
+    "city_key": "istanbul",
+    "name": "Grand Bazaar Inn",
+    "stars": 2,
+    "rating": 7.3,
+    "price_per_night_usd": 35.0,
+    "distance_center_km": 1.0,
+    "latitude": 41.009828,
+    "longitude": 28.966108,
+    "description": "Недорогая гостиница с компактными номерами — вариант для тех, кто большую часть дня проводит на прогулках и экскурсиях. До центра — 1,0 км, рядом — Гранд-базар.",
+    "amenities": [
+      "wifi",
+      "breakfast"
+    ]
+  },
+  {
+    "city_key": "istanbul",
+    "name": "Beyoglu City Hotel",
+    "stars": 3,
+    "rating": 8.3,
+    "price_per_night_usd": 85.0,
+    "distance_center_km": 3.1,
+    "latitude": 41.035972,
+    "longitude": 28.977413,
+    "description": "Современный городской отель с просторными номерами и круглосуточной стойкой регистрации. До центра — 3,1 км, рядом — Улица Истикляль.",
+    "amenities": [
+      "wifi",
+      "breakfast",
+      "parking"
+    ]
+  },
+  {
+    "city_key": "istanbul",
+    "name": "Bosphorus Business Hotel",
+    "stars": 4,
+    "rating": 8.4,
+    "price_per_night_usd": 115.0,
+    "distance_center_km": 4.0,
+    "latitude": 41.040622,
+    "longitude": 28.999234,
+    "description": "Деловой отель с конференц-залами, тренажёрным залом и быстрым Wi‑Fi. До центра — 4,0 км, рядом — Дворец Долмабахче.",
+    "amenities": [
+      "wifi",
+      "breakfast",
+      "parking",
+      "gym",
+      "airport_shuttle"
+    ]
+  },
+  {
+    "city_key": "istanbul",
+    "name": "Sirkeci Family Apartments",
+    "stars": 3,
+    "rating": 8.4,
+    "price_per_night_usd": 75.0,
+    "distance_center_km": 1.2,
+    "latitude": 41.016583,
+    "longitude": 28.969093,
+    "description": "Апарт-отель со студиями и кухней в номере — удобно для семей и длительного проживания. До центра — 1,2 км, рядом — Египетский базар.",
+    "amenities": [
+      "wifi",
+      "family_rooms",
+      "kitchen"
+    ]
+  },
+  {
+    "city_key": "antalya",
+    "name": "Lara Golden Coast Resort",
+    "stars": 5,
+    "rating": 8.6,
+    "price_per_night_usd": 235.0,
+    "distance_center_km": 9.9,
+    "latitude": 36.852988,
+    "longitude": 30.810432,
+    "description": "Курортный отель на первой линии со своим пляжем, бассейнами и вечерней анимацией. Работает по системе «всё включено». До центра — 9,9 км, рядом — Пляж Лара.",
+    "amenities": [
+      "wifi",
+      "breakfast",
+      "pool",
+      "parking",
+      "beach_access",
+      "spa",
+      "gym",
+      "family_rooms",
+      "airport_shuttle"
+    ]
+  },
+  {
+    "city_key": "antalya",
+    "name": "Konyaalti Family Club",
+    "stars": 4,
+    "rating": 8.0,
+    "price_per_night_usd": 160.0,
+    "distance_center_km": 7.5,
+    "latitude": 36.865496,
+    "longitude": 30.639307,
+    "description": "Отель ориентирован на отдых с детьми: анимация, детское меню и игровая площадка. Работает по системе «всё включено». До центра — 7,5 км, рядом — Пляж Коньяалты.",
+    "amenities": [
+      "wifi",
+      "breakfast",
+      "pool",
+      "parking",
+      "beach_access",
+      "family_rooms",
+      "airport_shuttle"
+    ]
+  },
+  {
+    "city_key": "antalya",
+    "name": "Kaleici Boutique Konak",
+    "stars": 3,
+    "rating": 7.7,
+    "price_per_night_usd": 80.0,
+    "distance_center_km": 1.8,
+    "latitude": 36.882711,
+    "longitude": 30.703412,
+    "description": "Камерный отель на два десятка номеров с внимательным персоналом и атмосферой частного дома. До центра — 1,8 км, рядом — Старый город Калеичи.",
+    "amenities": [
+      "wifi",
+      "breakfast"
+    ]
+  },
+  {
+    "city_key": "antalya",
+    "name": "Antalya City Business",
+    "stars": 4,
+    "rating": 9.0,
+    "price_per_night_usd": 125.0,
+    "distance_center_km": 3.1,
+    "latitude": 36.886424,
+    "longitude": 30.680998,
+    "description": "Деловой отель с конференц-залами, тренажёрным залом и быстрым Wi‑Fi. До центра — 3,1 км, рядом — Археологический музей Антальи.",
+    "amenities": [
+      "wifi",
+      "breakfast",
+      "parking",
+      "gym"
+    ]
+  },
+  {
+    "city_key": "antalya",
+    "name": "Old Harbour Pension",
+    "stars": 2,
+    "rating": 7.4,
+    "price_per_night_usd": 30.0,
+    "distance_center_km": 1.4,
+    "latitude": 36.884629,
+    "longitude": 30.710884,
+    "description": "Небольшой семейный гостевой дом с несколькими номерами и уютным двором. До центра — 1,4 км, рядом — Ворота Адриана.",
+    "amenities": [
+      "wifi",
+      "breakfast",
+      "parking",
+      "kitchen"
+    ]
+  },
+  {
+    "city_key": "antalya",
+    "name": "Lara Royal Palace",
+    "stars": 5,
+    "rating": 9.0,
+    "price_per_night_usd": 240.0,
+    "distance_center_km": 9.9,
+    "latitude": 36.85224,
+    "longitude": 30.809673,
+    "description": "Отель класса люкс с ресторанами, СПА и персональным обслуживанием. До центра — 9,9 км, рядом — Пляж Лара.",
+    "amenities": [
+      "wifi",
+      "breakfast",
+      "pool",
+      "parking",
+      "beach_access",
+      "spa",
+      "gym",
+      "airport_shuttle"
+    ]
+  },
+  {
+    "city_key": "alanya",
+    "name": "Cleopatra Sun Hotel",
+    "stars": 4,
+    "rating": 8.1,
+    "price_per_night_usd": 120.0,
+    "distance_center_km": 1.9,
+    "latitude": 36.549807,
+    "longitude": 31.974882,
+    "description": "Курортный отель на первой линии со своим пляжем, бассейнами и вечерней анимацией. Работает по системе «всё включено». До центра — 1,9 км, рядом — Пляж Клеопатры.",
+    "amenities": [
+      "wifi",
+      "breakfast",
+      "pool",
+      "parking",
+      "beach_access",
+      "spa",
+      "family_rooms",
+      "airport_shuttle"
+    ]
+  },
+  {
+    "city_key": "alanya",
+    "name": "Alanya Castle View",
+    "stars": 3,
+    "rating": 8.0,
+    "price_per_night_usd": 55.0,
+    "distance_center_km": 1.1,
+    "latitude": 36.535409,
+    "longitude": 31.98995,
+    "description": "Отель среднего класса с удобными номерами и завтраком «шведский стол». До центра — 1,1 км, рядом — Крепость Аланьи.",
+    "amenities": [
+      "wifi",
+      "breakfast",
+      "parking"
+    ]
+  },
+  {
+    "city_key": "alanya",
+    "name": "Red Tower Apart",
+    "stars": 3,
+    "rating": 7.9,
+    "price_per_night_usd": 55.0,
+    "distance_center_km": 0.6,
+    "latitude": 36.540373,
+    "longitude": 31.999797,
+    "description": "Апарт-отель со студиями и кухней в номере — удобно для семей и длительного проживания. До центра — 0,6 км, рядом — Красная башня (Кызыл-Куле).",
+    "amenities": [
+      "wifi",
+      "family_rooms",
+      "kitchen"
+    ]
+  },
+  {
+    "city_key": "alanya",
+    "name": "Kleopatra Beach Pension",
+    "stars": 2,
+    "rating": 7.7,
+    "price_per_night_usd": 30.0,
+    "distance_center_km": 1.9,
+    "latitude": 36.550684,
+    "longitude": 31.975772,
+    "description": "Недорогая гостиница с компактными номерами — вариант для тех, кто большую часть дня проводит на прогулках и экскурсиях. До центра — 1,9 км, рядом — Пляж Клеопатры.",
+    "amenities": [
+      "wifi",
+      "breakfast",
+      "beach_access"
+    ]
+  },
+  {
+    "city_key": "alanya",
+    "name": "Alanya Royal Family Club",
+    "stars": 5,
+    "rating": 9.1,
+    "price_per_night_usd": 215.0,
+    "distance_center_km": 1.9,
+    "latitude": 36.550298,
+    "longitude": 31.975526,
+    "description": "Семейный отель с детским клубом, детским бассейном и семейными номерами. Работает по системе «всё включено». До центра — 1,9 км, рядом — Пляж Клеопатры.",
+    "amenities": [
+      "wifi",
+      "breakfast",
+      "pool",
+      "parking",
+      "beach_access",
+      "family_rooms",
+      "airport_shuttle"
+    ]
+  },
+  {
+    "city_key": "alanya",
+    "name": "Harbour Lights Hotel",
+    "stars": 3,
+    "rating": 7.7,
+    "price_per_night_usd": 65.0,
+    "distance_center_km": 0.5,
+    "latitude": 36.54242,
+    "longitude": 32.000706,
+    "description": "Современный городской отель с просторными номерами и круглосуточной стойкой регистрации. До центра — 0,5 км, рядом — Барная улица у гавани.",
+    "amenities": [
+      "wifi",
+      "breakfast"
+    ]
+  },
+  {
+    "city_key": "bodrum",
+    "name": "Gumbet Bay Resort",
+    "stars": 4,
+    "rating": 8.1,
+    "price_per_night_usd": 205.0,
+    "distance_center_km": 2.3,
+    "latitude": 37.033363,
+    "longitude": 27.404922,
+    "description": "Курортный отель на первой линии со своим пляжем, бассейнами и вечерней анимацией. Работает по системе «всё включено». До центра — 2,3 км, рядом — Бухта Гюмбет.",
+    "amenities": [
+      "wifi",
+      "breakfast",
+      "pool",
+      "parking",
+      "beach_access",
+      "spa",
+      "family_rooms",
+      "airport_shuttle"
+    ]
+  },
+  {
+    "city_key": "bodrum",
+    "name": "Bitez Garden Family Hotel",
+    "stars": 4,
+    "rating": 8.2,
+    "price_per_night_usd": 175.0,
+    "distance_center_km": 4.5,
+    "latitude": 37.031738,
+    "longitude": 27.3798,
+    "description": "Отель ориентирован на отдых с детьми: анимация, детское меню и игровая площадка. Работает по системе «всё включено». До центра — 4,5 км, рядом — Пляж Битез.",
+    "amenities": [
+      "wifi",
+      "breakfast",
+      "pool",
+      "parking",
+      "beach_access",
+      "family_rooms",
+      "airport_shuttle"
+    ]
+  },
+  {
+    "city_key": "bodrum",
+    "name": "Halicarnassus Boutique",
+    "stars": 3,
+    "rating": 8.3,
+    "price_per_night_usd": 100.0,
+    "distance_center_km": 0.4,
+    "latitude": 37.03613,
+    "longitude": 27.42624,
+    "description": "Камерный отель на два десятка номеров с внимательным персоналом и атмосферой частного дома. До центра — 0,4 км, рядом — Мавзолей в Галикарнасе.",
+    "amenities": [
+      "wifi",
+      "breakfast"
+    ]
+  },
+  {
+    "city_key": "bodrum",
+    "name": "Milta Marina Luxury Suites",
+    "stars": 5,
+    "rating": 9.0,
+    "price_per_night_usd": 270.0,
+    "distance_center_km": 0.9,
+    "latitude": 37.033336,
+    "longitude": 27.420827,
+    "description": "Пятизвёздочный отель с просторными номерами, бассейном и панорамными видами. До центра — 0,9 км, рядом — Марина Бодрума.",
+    "amenities": [
+      "wifi",
+      "breakfast",
+      "pool",
+      "parking",
+      "spa",
+      "gym",
+      "airport_shuttle"
+    ]
+  },
+  {
+    "city_key": "bodrum",
+    "name": "Windmill Hill Pension",
+    "stars": 2,
+    "rating": 7.2,
+    "price_per_night_usd": 40.0,
+    "distance_center_km": 1.6,
+    "latitude": 37.028352,
+    "longitude": 27.413578,
+    "description": "Небольшой семейный гостевой дом с несколькими номерами и уютным двором. До центра — 1,6 км, рядом — Ветряные мельницы Бодрума.",
+    "amenities": [
+      "wifi",
+      "breakfast",
+      "parking"
+    ]
+  },
+  {
+    "city_key": "bodrum",
+    "name": "Aegean Blue Apart",
+    "stars": 3,
+    "rating": 8.0,
+    "price_per_night_usd": 90.0,
+    "distance_center_km": 0.4,
+    "latitude": 37.0362,
+    "longitude": 27.434562,
+    "description": "Апартаменты с одной-двумя спальнями и оборудованной кухней, подходят для компании или семьи. До центра — 0,4 км, рядом — Барная улица Бодрума.",
+    "amenities": [
+      "wifi",
+      "family_rooms",
+      "kitchen"
+    ]
+  },
+  {
+    "city_key": "goreme",
+    "name": "Fairy Chimney Cave Suites",
+    "stars": 5,
+    "rating": 9.3,
+    "price_per_night_usd": 275.0,
+    "distance_center_km": 0.2,
+    "latitude": 38.641799,
+    "longitude": 34.830241,
+    "description": "Пещерный отель с номерами, вырубленными в туфовой скале, и террасой для наблюдения за шарами на рассвете. Расположен в центральной части города, до центра — 0,2 км.",
+    "amenities": [
+      "wifi",
+      "breakfast",
+      "pool",
+      "parking",
+      "spa",
+      "airport_shuttle"
+    ]
+  },
+  {
+    "city_key": "goreme",
+    "name": "Goreme Stone House",
+    "stars": 3,
+    "rating": 8.4,
+    "price_per_night_usd": 90.0,
+    "distance_center_km": 0.2,
+    "latitude": 38.641498,
+    "longitude": 34.830755,
+    "description": "Отель в старом каменном доме с пещерными номерами и видом на долины. Расположен в центральной части города, до центра — 0,2 км.",
+    "amenities": [
+      "wifi",
+      "breakfast",
+      "airport_shuttle"
+    ]
+  },
+  {
+    "city_key": "goreme",
+    "name": "Uchisar Cliff Hotel",
+    "stars": 4,
+    "rating": 8.9,
+    "price_per_night_usd": 135.0,
+    "distance_center_km": 2.4,
+    "latitude": 38.631632,
+    "longitude": 34.80581,
+    "description": "Пещерный отель с номерами, вырубленными в туфовой скале, и террасой для наблюдения за шарами на рассвете. До центра — 2,4 км, рядом — Крепость Учхисар.",
+    "amenities": [
+      "wifi",
+      "breakfast"
+    ]
+  },
+  {
+    "city_key": "goreme",
+    "name": "Rose Valley Pension",
+    "stars": 2,
+    "rating": 7.9,
+    "price_per_night_usd": 40.0,
+    "distance_center_km": 2.4,
+    "latitude": 38.656082,
+    "longitude": 34.850611,
+    "description": "Небольшой семейный гостевой дом с несколькими номерами и уютным двором. До центра — 2,4 км, рядом — Розовая и Красная долины.",
+    "amenities": [
+      "wifi",
+      "breakfast",
+      "parking"
+    ]
+  },
+  {
+    "city_key": "goreme",
+    "name": "Avanos Riverside Hotel",
+    "stars": 3,
+    "rating": 7.9,
+    "price_per_night_usd": 80.0,
+    "distance_center_km": 8.0,
+    "latitude": 38.713753,
+    "longitude": 34.847843,
+    "description": "Отель среднего класса с удобными номерами и завтраком «шведский стол». До центра — 8,0 км, рядом — Аванос.",
+    "amenities": [
+      "wifi",
+      "breakfast",
+      "parking"
+    ]
+  },
+  {
+    "city_key": "goreme",
+    "name": "Cappadocia Balloon View",
+    "stars": 4,
+    "rating": 8.5,
+    "price_per_night_usd": 155.0,
+    "distance_center_km": 1.5,
+    "latitude": 38.638049,
+    "longitude": 34.844299,
+    "description": "Отель в старом каменном доме с пещерными номерами и видом на долины. До центра — 1,5 км, рядом — Музей под открытым небом Гёреме.",
+    "amenities": [
+      "wifi",
+      "breakfast",
+      "parking",
+      "airport_shuttle"
+    ]
+  },
+  {
+    "city_key": "hurghada",
+    "name": "Red Sea Coral Resort",
+    "stars": 4,
+    "rating": 8.8,
+    "price_per_night_usd": 120.0,
+    "distance_center_km": 4.8,
+    "latitude": 27.226122,
+    "longitude": 33.844263,
+    "description": "Пляжный комплекс с несколькими бассейнами, ресторанами и детским клубом. Работает по системе «всё включено». До центра — 4,8 км, рядом — Марина Хургады.",
+    "amenities": [
+      "wifi",
+      "breakfast",
+      "pool",
+      "parking",
+      "beach_access",
+      "spa",
+      "family_rooms",
+      "airport_shuttle"
+    ]
+  },
+  {
+    "city_key": "hurghada",
+    "name": "Sahl Hasheesh Grand Palace",
+    "stars": 5,
+    "rating": 9.4,
+    "price_per_night_usd": 185.0,
+    "distance_center_km": 25.9,
+    "latitude": 27.035352,
+    "longitude": 33.888373,
+    "description": "Отель класса люкс с ресторанами, СПА и персональным обслуживанием. До центра — 25,9 км, рядом — Залив Сахль-Хашиш.",
+    "amenities": [
+      "wifi",
+      "breakfast",
+      "pool",
+      "parking",
+      "beach_access",
+      "spa",
+      "gym",
+      "airport_shuttle"
+    ]
+  },
+  {
+    "city_key": "hurghada",
+    "name": "Hurghada Family Aqua Club",
+    "stars": 4,
+    "rating": 8.9,
+    "price_per_night_usd": 115.0,
+    "distance_center_km": 17.1,
+    "latitude": 27.105975,
+    "longitude": 33.838602,
+    "description": "Отель ориентирован на отдых с детьми: анимация, детское меню и игровая площадка. Работает по системе «всё включено». До центра — 17,1 км, рядом — Аквапарк «Джангл».",
+    "amenities": [
+      "wifi",
+      "breakfast",
+      "pool",
+      "parking",
+      "beach_access",
+      "family_rooms",
+      "airport_shuttle"
+    ]
+  },
+  {
+    "city_key": "hurghada",
+    "name": "El Dahar City Hotel",
+    "stars": 2,
+    "rating": 7.1,
+    "price_per_night_usd": 25.0,
+    "distance_center_km": 0.8,
+    "latitude": 27.250699,
+    "longitude": 33.812543,
+    "description": "Простой отель эконом-класса: чистые номера и всё необходимое для ночёвки без лишних услуг. До центра — 0,8 км, рядом — Район Эль-Дахар.",
+    "amenities": [
+      "wifi"
+    ]
+  },
+  {
+    "city_key": "hurghada",
+    "name": "Marina View Apartments",
+    "stars": 3,
+    "rating": 8.2,
+    "price_per_night_usd": 50.0,
+    "distance_center_km": 4.7,
+    "latitude": 27.228639,
+    "longitude": 33.845557,
+    "description": "Апарт-отель со студиями и кухней в номере — удобно для семей и длительного проживания. До центра — 4,7 км, рядом — Марина Хургады.",
+    "amenities": [
+      "wifi",
+      "family_rooms",
+      "kitchen"
+    ]
+  },
+  {
+    "city_key": "hurghada",
+    "name": "Sakkala Beach Hotel",
+    "stars": 3,
+    "rating": 7.6,
+    "price_per_night_usd": 85.0,
+    "distance_center_km": 6.2,
+    "latitude": 27.209341,
+    "longitude": 33.843393,
+    "description": "Курортный отель на первой линии со своим пляжем, бассейнами и вечерней анимацией. Работает по системе «всё включено». До центра — 6,2 км, рядом — Музей Хургады.",
+    "amenities": [
+      "wifi",
+      "breakfast",
+      "pool",
+      "parking",
+      "beach_access",
+      "family_rooms",
+      "airport_shuttle"
+    ]
+  },
+  {
+    "city_key": "sharm_el_sheikh",
+    "name": "Naama Bay Paradise",
+    "stars": 4,
+    "rating": 8.8,
+    "price_per_night_usd": 140.0,
+    "distance_center_km": 0.7,
+    "latitude": 27.909921,
+    "longitude": 34.329206,
+    "description": "Курортный отель на первой линии со своим пляжем, бассейнами и вечерней анимацией. Работает по системе «всё включено». До центра — 0,7 км, рядом — Залив Наама-Бей.",
+    "amenities": [
+      "wifi",
+      "breakfast",
+      "pool",
+      "parking",
+      "beach_access",
+      "spa",
+      "family_rooms",
+      "airport_shuttle"
+    ]
+  },
+  {
+    "city_key": "sharm_el_sheikh",
+    "name": "Sharks Bay Royal Resort",
+    "stars": 5,
+    "rating": 8.9,
+    "price_per_night_usd": 170.0,
+    "distance_center_km": 9.8,
+    "latitude": 27.958177,
+    "longitude": 34.417775,
+    "description": "Отель класса люкс с ресторанами, СПА и персональным обслуживанием. До центра — 9,8 км, рядом — Бухта Шаркс-Бей.",
+    "amenities": [
+      "wifi",
+      "breakfast",
+      "pool",
+      "parking",
+      "beach_access",
+      "spa",
+      "gym",
+      "airport_shuttle"
+    ]
+  },
+  {
+    "city_key": "sharm_el_sheikh",
+    "name": "Sinai Family Aqua Resort",
+    "stars": 4,
+    "rating": 8.1,
+    "price_per_night_usd": 135.0,
+    "distance_center_km": 8.4,
+    "latitude": 27.962758,
+    "longitude": 34.396665,
+    "description": "Отель ориентирован на отдых с детьми: анимация, детское меню и игровая площадка. Работает по системе «всё включено». До центра — 8,4 км, рядом — Сохо-сквер.",
+    "amenities": [
+      "wifi",
+      "breakfast",
+      "pool",
+      "parking",
+      "beach_access",
+      "family_rooms",
+      "airport_shuttle"
+    ]
+  },
+  {
+    "city_key": "sharm_el_sheikh",
+    "name": "Old Market Inn",
+    "stars": 2,
+    "rating": 7.7,
+    "price_per_night_usd": 30.0,
+    "distance_center_km": 6.7,
+    "latitude": 27.864583,
+    "longitude": 34.293529,
+    "description": "Простой отель эконом-класса: чистые номера и всё необходимое для ночёвки без лишних услуг. До центра — 6,7 км, рядом — Старый рынок Шарм-эль-Шейха.",
+    "amenities": [
+      "wifi"
+    ]
+  },
+  {
+    "city_key": "sharm_el_sheikh",
+    "name": "Ras Um Sid Beach Hotel",
+    "stars": 3,
+    "rating": 7.7,
+    "price_per_night_usd": 85.0,
+    "distance_center_km": 7.7,
+    "latitude": 27.848613,
+    "longitude": 34.310728,
+    "description": "Курортный отель на первой линии со своим пляжем, бассейнами и вечерней анимацией. Работает по системе «всё включено». До центра — 7,7 км, рядом — Рас-Ум-Сид.",
+    "amenities": [
+      "wifi",
+      "breakfast",
+      "pool",
+      "parking",
+      "beach_access",
+      "family_rooms",
+      "airport_shuttle"
+    ]
+  },
+  {
+    "city_key": "sharm_el_sheikh",
+    "name": "Hadaba Garden Apartments",
+    "stars": 3,
+    "rating": 8.2,
+    "price_per_night_usd": 55.0,
+    "distance_center_km": 6.5,
+    "latitude": 27.864446,
+    "longitude": 34.299244,
+    "description": "Апартаменты с одной-двумя спальнями и оборудованной кухней, подходят для компании или семьи. До центра — 6,5 км, рядом — Коптский собор Всех Святых.",
+    "amenities": [
+      "wifi",
+      "parking",
+      "family_rooms",
+      "kitchen"
+    ]
+  },
+  {
+    "city_key": "cairo",
+    "name": "Nile Corniche Grand",
+    "stars": 5,
+    "rating": 9.3,
+    "price_per_night_usd": 145.0,
+    "distance_center_km": 0.6,
+    "latitude": 30.049319,
+    "longitude": 31.23328,
+    "description": "Отель класса люкс с ресторанами, СПА и персональным обслуживанием. До центра — 0,6 км, рядом — Египетский музей на площади Тахрир.",
+    "amenities": [
+      "wifi",
+      "breakfast",
+      "pool",
+      "parking",
+      "spa",
+      "gym",
+      "airport_shuttle"
+    ]
+  },
+  {
+    "city_key": "cairo",
+    "name": "Pyramids View Inn",
+    "stars": 3,
+    "rating": 7.7,
+    "price_per_night_usd": 45.0,
+    "distance_center_km": 12.0,
+    "latitude": 29.980882,
+    "longitude": 31.135249,
+    "description": "Современный городской отель с просторными номерами и круглосуточной стойкой регистрации. До центра — 12,0 км, рядом — Пирамиды Гизы и Большой сфинкс.",
+    "amenities": [
+      "wifi",
+      "breakfast"
+    ]
+  },
+  {
+    "city_key": "cairo",
+    "name": "Zamalek Boutique",
+    "stars": 4,
+    "rating": 8.2,
+    "price_per_night_usd": 90.0,
+    "distance_center_km": 1.1,
+    "latitude": 30.04413,
+    "longitude": 31.224142,
+    "description": "Небольшой бутик-отель в отреставрированном здании с номерами в авторском дизайне. До центра — 1,1 км, рядом — Каирская башня.",
+    "amenities": [
+      "wifi",
+      "breakfast"
+    ]
+  },
+  {
+    "city_key": "cairo",
+    "name": "Khan Khalili Hostel",
+    "stars": 2,
+    "rating": 7.8,
+    "price_per_night_usd": 25.0,
+    "distance_center_km": 2.7,
+    "latitude": 30.046231,
+    "longitude": 31.263921,
+    "description": "Недорогая гостиница с компактными номерами — вариант для тех, кто большую часть дня проводит на прогулках и экскурсиях. До центра — 2,7 км, рядом — Рынок Хан эль-Халили.",
+    "amenities": [
+      "wifi"
+    ]
+  },
+  {
+    "city_key": "cairo",
+    "name": "Giza Plateau Resort",
+    "stars": 4,
+    "rating": 8.1,
+    "price_per_night_usd": 80.0,
+    "distance_center_km": 12.4,
+    "latitude": 29.995578,
+    "longitude": 31.119889,
+    "description": "Курортный отель с бассейном, СПА и большой ухоженной территорией. До центра — 12,4 км, рядом — Большой египетский музей.",
+    "amenities": [
+      "wifi",
+      "breakfast",
+      "pool",
+      "parking",
+      "spa",
+      "family_rooms"
+    ]
+  },
+  {
+    "city_key": "cairo",
+    "name": "Downtown Business Cairo",
+    "stars": 4,
+    "rating": 8.9,
+    "price_per_night_usd": 85.0,
+    "distance_center_km": 0.6,
+    "latitude": 30.049815,
+    "longitude": 31.234534,
+    "description": "Отель для деловых поездок: тихие номера с рабочей зоной и ресторан на первом этаже. До центра — 0,6 км, рядом — Египетский музей на площади Тахрир.",
+    "amenities": [
+      "wifi",
+      "breakfast",
+      "parking",
+      "gym"
+    ]
+  },
+  {
+    "city_key": "dubai",
+    "name": "Palm Crescent Resort",
+    "stars": 5,
+    "rating": 8.8,
+    "price_per_night_usd": 345.0,
+    "distance_center_km": 17.2,
+    "latitude": 25.13005,
+    "longitude": 55.120621,
+    "description": "Отель класса люкс с ресторанами, СПА и персональным обслуживанием. До центра — 17,2 км, рядом — Аквапарк Aquaventure.",
+    "amenities": [
+      "wifi",
+      "breakfast",
+      "pool",
+      "parking",
+      "beach_access",
+      "spa",
+      "gym",
+      "airport_shuttle"
+    ]
+  },
+  {
+    "city_key": "dubai",
+    "name": "JBR Sea Breeze",
+    "stars": 4,
+    "rating": 8.9,
+    "price_per_night_usd": 200.0,
+    "distance_center_km": 19.8,
+    "latitude": 25.077799,
+    "longitude": 55.132868,
+    "description": "Курортный отель на первой линии со своим пляжем, бассейнами и вечерней анимацией. До центра — 19,8 км, рядом — Пляж JBR.",
+    "amenities": [
+      "wifi",
+      "breakfast",
+      "pool",
+      "parking",
+      "beach_access",
+      "spa",
+      "family_rooms",
+      "airport_shuttle"
+    ]
+  },
+  {
+    "city_key": "dubai",
+    "name": "Downtown Skyline Hotel",
+    "stars": 4,
+    "rating": 9.0,
+    "price_per_night_usd": 195.0,
+    "distance_center_km": 0.7,
+    "latitude": 25.199257,
+    "longitude": 55.273091,
+    "description": "Отель для деловых поездок: тихие номера с рабочей зоной и ресторан на первом этаже. До центра — 0,7 км, рядом — Бурдж-Халифа.",
+    "amenities": [
+      "wifi",
+      "breakfast",
+      "parking",
+      "gym",
+      "airport_shuttle"
+    ]
+  },
+  {
+    "city_key": "dubai",
+    "name": "Deira Creek Hotel",
+    "stars": 2,
+    "rating": 7.6,
+    "price_per_night_usd": 50.0,
+    "distance_center_km": 7.7,
+    "latitude": 25.269723,
+    "longitude": 55.298362,
+    "description": "Простой отель эконом-класса: чистые номера и всё необходимое для ночёвки без лишних услуг. До центра — 7,7 км, рядом — Рынки специй и золота в Дейре.",
+    "amenities": [
+      "wifi",
+      "breakfast"
+    ]
+  },
+  {
+    "city_key": "dubai",
+    "name": "Marina Family Suites",
+    "stars": 3,
+    "rating": 8.2,
+    "price_per_night_usd": 100.0,
+    "distance_center_km": 19.1,
+    "latitude": 25.082362,
+    "longitude": 55.138279,
+    "description": "Апартаменты с одной-двумя спальнями и оборудованной кухней, подходят для компании или семьи. До центра — 19,1 км, рядом — Дубай Марина.",
+    "amenities": [
+      "wifi",
+      "family_rooms",
+      "kitchen"
+    ]
+  },
+  {
+    "city_key": "dubai",
+    "name": "Al Fahidi Heritage Inn",
+    "stars": 3,
+    "rating": 8.0,
+    "price_per_night_usd": 110.0,
+    "distance_center_km": 7.2,
+    "latitude": 25.264476,
+    "longitude": 55.297889,
+    "description": "Камерный отель на два десятка номеров с внимательным персоналом и атмосферой частного дома. До центра — 7,2 км, рядом — Исторический район Аль-Фахиди.",
+    "amenities": [
+      "wifi",
+      "breakfast"
+    ]
+  },
+  {
+    "city_key": "abu_dhabi",
+    "name": "Saadiyat Pearl Resort",
+    "stars": 5,
+    "rating": 9.3,
+    "price_per_night_usd": 315.0,
+    "distance_center_km": 11.4,
+    "latitude": 24.544551,
+    "longitude": 54.430156,
+    "description": "Отель класса люкс с ресторанами, СПА и персональным обслуживанием. До центра — 11,4 км, рядом — Пляж острова Саадият.",
+    "amenities": [
+      "wifi",
+      "breakfast",
+      "pool",
+      "parking",
+      "beach_access",
+      "spa",
+      "gym",
+      "airport_shuttle"
+    ]
+  },
+  {
+    "city_key": "abu_dhabi",
+    "name": "Yas Island Family Hotel",
+    "stars": 4,
+    "rating": 8.5,
+    "price_per_night_usd": 165.0,
+    "distance_center_km": 23.0,
+    "latitude": 24.488654,
+    "longitude": 54.601312,
+    "description": "Отель ориентирован на отдых с детьми: анимация, детское меню и игровая площадка. До центра — 23,0 км, рядом — Аквапарк Yas Waterworld.",
+    "amenities": [
+      "wifi",
+      "breakfast",
+      "pool",
+      "parking",
+      "beach_access",
+      "family_rooms",
+      "airport_shuttle"
+    ]
+  },
+  {
+    "city_key": "abu_dhabi",
+    "name": "Corniche Tower Hotel",
+    "stars": 4,
+    "rating": 8.8,
+    "price_per_night_usd": 170.0,
+    "distance_center_km": 4.2,
+    "latitude": 24.472061,
+    "longitude": 54.340793,
+    "description": "Отель для деловых поездок: тихие номера с рабочей зоной и ресторан на первом этаже. До центра — 4,2 км, рядом — Пляж Корниш.",
+    "amenities": [
+      "wifi",
+      "breakfast",
+      "parking",
+      "beach_access",
+      "gym"
+    ]
+  },
+  {
+    "city_key": "abu_dhabi",
+    "name": "Al Markaziyah City Inn",
+    "stars": 2,
+    "rating": 7.3,
+    "price_per_night_usd": 50.0,
+    "distance_center_km": 4.1,
+    "latitude": 24.484222,
+    "longitude": 54.354326,
+    "description": "Простой отель эконом-класса: чистые номера и всё необходимое для ночёвки без лишних услуг. До центра — 4,1 км, рядом — Форт Каср-аль-Хосн.",
+    "amenities": [
+      "wifi",
+      "breakfast"
+    ]
+  },
+  {
+    "city_key": "abu_dhabi",
+    "name": "Khalidiya Apartments",
+    "stars": 3,
+    "rating": 8.0,
+    "price_per_night_usd": 90.0,
+    "distance_center_km": 5.7,
+    "latitude": 24.45928,
+    "longitude": 54.320897,
+    "description": "Апарт-отель со студиями и кухней в номере — удобно для семей и длительного проживания. До центра — 5,7 км, рядом — Смотровая площадка Observation Deck at 300.",
+    "amenities": [
+      "wifi",
+      "family_rooms",
+      "kitchen"
+    ]
+  },
+  {
+    "city_key": "abu_dhabi",
+    "name": "Grand Mosque View",
+    "stars": 3,
+    "rating": 8.3,
+    "price_per_night_usd": 95.0,
+    "distance_center_km": 11.2,
+    "latitude": 24.411543,
+    "longitude": 54.477178,
+    "description": "Отель среднего класса с удобными номерами и завтраком «шведский стол». До центра — 11,2 км, рядом — Мечеть шейха Зайда.",
+    "amenities": [
+      "wifi",
+      "breakfast"
+    ]
+  },
+  {
+    "city_key": "ras_al_khaimah",
+    "name": "Marjan Island Resort",
+    "stars": 5,
+    "rating": 8.5,
+    "price_per_night_usd": 310.0,
+    "distance_center_km": 24.9,
+    "latitude": 25.667909,
+    "longitude": 55.734756,
+    "description": "Отель класса люкс с ресторанами, СПА и персональным обслуживанием. До центра — 24,9 км, рядом — Остров Аль-Марджан.",
+    "amenities": [
+      "wifi",
+      "breakfast",
+      "pool",
+      "parking",
+      "beach_access",
+      "spa",
+      "gym",
+      "airport_shuttle"
+    ]
+  },
+  {
+    "city_key": "ras_al_khaimah",
+    "name": "Al Hamra Beach Club",
+    "stars": 4,
+    "rating": 8.4,
+    "price_per_night_usd": 170.0,
+    "distance_center_km": 16.8,
+    "latitude": 25.710399,
+    "longitude": 55.80044,
+    "description": "Пляжный комплекс с несколькими бассейнами, ресторанами и детским клубом. До центра — 16,8 км, рядом — Деревня Аль-Джазира-аль-Хамра.",
+    "amenities": [
+      "wifi",
+      "breakfast",
+      "pool",
+      "parking",
+      "beach_access",
+      "spa",
+      "family_rooms",
+      "airport_shuttle"
+    ]
+  },
+  {
+    "city_key": "ras_al_khaimah",
+    "name": "Jebel Jais Mountain Lodge",
+    "stars": 3,
+    "rating": 8.4,
+    "price_per_night_usd": 95.0,
+    "distance_center_km": 25.6,
+    "latitude": 25.941296,
+    "longitude": 56.135872,
+    "description": "Горный отель с видом на хребты, камином в лобби и рестораном местной кухни. До центра — 25,6 км, рядом — Смотровые площадки Джебель-Джайс.",
+    "amenities": [
+      "wifi",
+      "breakfast",
+      "parking",
+      "family_rooms"
+    ]
+  },
+  {
+    "city_key": "ras_al_khaimah",
+    "name": "RAK Corniche Hotel",
+    "stars": 3,
+    "rating": 8.5,
+    "price_per_night_usd": 95.0,
+    "distance_center_km": 0.3,
+    "latitude": 25.790908,
+    "longitude": 55.945217,
+    "description": "Современный городской отель с просторными номерами и круглосуточной стойкой регистрации. До центра — 0,3 км, рядом — Национальный музей Рас-эль-Хаймы.",
+    "amenities": [
+      "wifi",
+      "breakfast",
+      "parking"
+    ]
+  },
+  {
+    "city_key": "ras_al_khaimah",
+    "name": "Al Nakheel Budget Inn",
+    "stars": 2,
+    "rating": 7.8,
+    "price_per_night_usd": 50.0,
+    "distance_center_km": 3.5,
+    "latitude": 25.800381,
+    "longitude": 55.975511,
+    "description": "Недорогая гостиница с компактными номерами — вариант для тех, кто большую часть дня проводит на прогулках и экскурсиях. До центра — 3,5 км, рядом — Торговый центр Manar Mall.",
+    "amenities": [
+      "wifi"
+    ]
+  },
+  {
+    "city_key": "ras_al_khaimah",
+    "name": "Al Wadi Desert Retreat",
+    "stars": 5,
+    "rating": 9.1,
+    "price_per_night_usd": 270.0,
+    "distance_center_km": 12.0,
+    "latitude": 25.698963,
+    "longitude": 55.878616,
+    "description": "Спокойный отель для восстановления сил: термальная зона, массаж и бассейн. До центра — 12,0 км, рядом — Пустынный заповедник Аль-Вади.",
+    "amenities": [
+      "wifi",
+      "breakfast",
+      "pool",
+      "parking",
+      "spa",
+      "gym"
+    ]
+  },
+  {
+    "city_key": "budva",
+    "name": "Mogren Bay Hotel",
+    "stars": 4,
+    "rating": 8.7,
+    "price_per_night_usd": 145.0,
+    "distance_center_km": 1.5,
+    "latitude": 42.275555,
+    "longitude": 18.830005,
+    "description": "Пляжный комплекс с несколькими бассейнами, ресторанами и детским клубом. До центра — 1,5 км, рядом — Пляж Могрен.",
+    "amenities": [
+      "wifi",
+      "breakfast",
+      "pool",
+      "parking",
+      "beach_access",
+      "spa",
+      "family_rooms",
+      "airport_shuttle"
+    ]
+  },
+  {
+    "city_key": "budva",
+    "name": "Budva Old Town Residence",
+    "stars": 3,
+    "rating": 8.1,
+    "price_per_night_usd": 80.0,
+    "distance_center_km": 0.9,
+    "latitude": 42.278525,
+    "longitude": 18.839694,
+    "description": "Небольшой бутик-отель в отреставрированном здании с номерами в авторском дизайне. До центра — 0,9 км, рядом — Старый город Будвы.",
+    "amenities": [
+      "wifi",
+      "breakfast"
+    ]
+  },
+  {
+    "city_key": "budva",
+    "name": "Adriatic Family Club",
+    "stars": 4,
+    "rating": 8.8,
+    "price_per_night_usd": 130.0,
+    "distance_center_km": 3.4,
+    "latitude": 42.282998,
+    "longitude": 18.799472,
+    "description": "Семейный отель с детским клубом, детским бассейном и семейными номерами. До центра — 3,4 км, рядом — Пляж Яз.",
+    "amenities": [
+      "wifi",
+      "breakfast",
+      "pool",
+      "parking",
+      "beach_access",
+      "family_rooms"
+    ]
+  },
+  {
+    "city_key": "budva",
+    "name": "Rafailovici Grand",
+    "stars": 5,
+    "rating": 9.2,
+    "price_per_night_usd": 220.0,
+    "distance_center_km": 5.5,
+    "latitude": 42.255088,
+    "longitude": 18.891103,
+    "description": "Отель класса люкс с ресторанами, СПА и персональным обслуживанием. До центра — 5,5 км, рядом — Свети-Стефан.",
+    "amenities": [
+      "wifi",
+      "breakfast",
+      "pool",
+      "parking",
+      "beach_access",
+      "spa",
+      "gym",
+      "airport_shuttle"
+    ]
+  },
+  {
+    "city_key": "budva",
+    "name": "Budva Rooms Lazi",
+    "stars": 2,
+    "rating": 7.3,
+    "price_per_night_usd": 35.0,
+    "distance_center_km": 2.9,
+    "latitude": 42.301724,
+    "longitude": 18.811741,
+    "description": "Недорогая гостиница с компактными номерами — вариант для тех, кто большую часть дня проводит на прогулках и экскурсиях. До центра — 2,9 км, рядом — Аквапарк Будва.",
+    "amenities": [
+      "wifi"
+    ]
+  },
+  {
+    "city_key": "budva",
+    "name": "Top Hill Apartments",
+    "stars": 3,
+    "rating": 8.5,
+    "price_per_night_usd": 70.0,
+    "distance_center_km": 1.1,
+    "latitude": 42.289737,
+    "longitude": 18.827736,
+    "description": "Апарт-отель со студиями и кухней в номере — удобно для семей и длительного проживания. До центра — 1,1 км, рядом — Клуб Top Hill.",
+    "amenities": [
+      "wifi",
+      "family_rooms",
+      "kitchen"
+    ]
+  },
+  {
+    "city_key": "kotor",
+    "name": "Kotor Old Town Palazzo",
+    "stars": 4,
+    "rating": 8.2,
+    "price_per_night_usd": 135.0,
+    "distance_center_km": 0.3,
+    "latitude": 42.422185,
+    "longitude": 18.773133,
+    "description": "Камерный отель на два десятка номеров с внимательным персоналом и атмосферой частного дома. До центра — 0,3 км, рядом — Старый город Котора.",
+    "amenities": [
+      "wifi",
+      "breakfast",
+      "spa"
+    ]
+  },
+  {
+    "city_key": "kotor",
+    "name": "Dobrota Bay Hotel",
+    "stars": 4,
+    "rating": 8.0,
+    "price_per_night_usd": 145.0,
+    "distance_center_km": 0.2,
+    "latitude": 42.422672,
+    "longitude": 18.772313,
+    "description": "Загородный отель для спокойного отдыха: бассейн, СПА и ресторан местной кухни. До центра — 0,2 км, рядом — Старый город Котора.",
+    "amenities": [
+      "wifi",
+      "breakfast",
+      "pool",
+      "parking",
+      "spa",
+      "family_rooms"
+    ]
+  },
+  {
+    "city_key": "kotor",
+    "name": "Perast Waterfront Inn",
+    "stars": 3,
+    "rating": 7.5,
+    "price_per_night_usd": 105.0,
+    "distance_center_km": 9.1,
+    "latitude": 42.485887,
+    "longitude": 18.697936,
+    "description": "Камерный отель на два десятка номеров с внимательным персоналом и атмосферой частного дома. До центра — 9,1 км, рядом — Пераст.",
+    "amenities": [
+      "wifi",
+      "breakfast"
+    ]
+  },
+  {
+    "city_key": "kotor",
+    "name": "Kotor Bay Rooms",
+    "stars": 2,
+    "rating": 7.9,
+    "price_per_night_usd": 40.0,
+    "distance_center_km": 0.3,
+    "latitude": 42.425739,
+    "longitude": 18.768291,
+    "description": "Недорогая гостиница с компактными номерами — вариант для тех, кто большую часть дня проводит на прогулках и экскурсиях. До центра — 0,3 км, рядом — Рынок Котора.",
+    "amenities": [
+      "wifi"
+    ]
+  },
+  {
+    "city_key": "kotor",
+    "name": "Porto Bay Luxury Suites",
+    "stars": 5,
+    "rating": 9.1,
+    "price_per_night_usd": 270.0,
+    "distance_center_km": 6.6,
+    "latitude": 42.435232,
+    "longitude": 18.692275,
+    "description": "Отель класса люкс с ресторанами, СПА и персональным обслуживанием. До центра — 6,6 км, рядом — Порто-Монтенегро.",
+    "amenities": [
+      "wifi",
+      "breakfast",
+      "pool",
+      "parking",
+      "spa",
+      "gym",
+      "airport_shuttle"
+    ]
+  },
+  {
+    "city_key": "kotor",
+    "name": "Skaljari Apartments",
+    "stars": 3,
+    "rating": 8.5,
+    "price_per_night_usd": 85.0,
+    "distance_center_km": 1.8,
+    "latitude": 42.41369,
+    "longitude": 18.787356,
+    "description": "Апарт-отель со студиями и кухней в номере — удобно для семей и длительного проживания. До центра — 1,8 км, рядом — Серпантин на Ловчен.",
+    "amenities": [
+      "wifi",
+      "family_rooms",
+      "kitchen"
+    ]
+  },
+  {
+    "city_key": "ulcinj",
+    "name": "Velika Plaza Beach Resort",
+    "stars": 4,
+    "rating": 9.0,
+    "price_per_night_usd": 105.0,
+    "distance_center_km": 6.1,
+    "latitude": 41.89649,
+    "longitude": 19.283983,
+    "description": "Курортный отель на первой линии со своим пляжем, бассейнами и вечерней анимацией. До центра — 6,1 км, рядом — Велика-Плажа.",
+    "amenities": [
+      "wifi",
+      "breakfast",
+      "pool",
+      "parking",
+      "beach_access",
+      "spa",
+      "family_rooms",
+      "airport_shuttle"
+    ]
+  },
+  {
+    "city_key": "ulcinj",
+    "name": "Ada Bojana Eco Bungalows",
+    "stars": 3,
+    "rating": 7.9,
+    "price_per_night_usd": 65.0,
+    "distance_center_km": 12.6,
+    "latitude": 41.861377,
+    "longitude": 19.345613,
+    "description": "Курортный отель на первой линии со своим пляжем, бассейнами и вечерней анимацией. До центра — 12,6 км, рядом — Остров Ада-Бояна.",
+    "amenities": [
+      "wifi",
+      "breakfast",
+      "pool",
+      "parking",
+      "beach_access",
+      "family_rooms"
+    ]
+  },
+  {
+    "city_key": "ulcinj",
+    "name": "Old Town Ulcinj Rooms",
+    "stars": 2,
+    "rating": 7.6,
+    "price_per_night_usd": 25.0,
+    "distance_center_km": 1.7,
+    "latitude": 41.923912,
+    "longitude": 19.205026,
+    "description": "Небольшой семейный гостевой дом с несколькими номерами и уютным двором. До центра — 1,7 км, рядом — Старый город Улциня.",
+    "amenities": [
+      "wifi",
+      "breakfast"
+    ]
+  },
+  {
+    "city_key": "ulcinj",
+    "name": "Mala Plaza Hotel",
+    "stars": 3,
+    "rating": 8.2,
+    "price_per_night_usd": 60.0,
+    "distance_center_km": 1.6,
+    "latitude": 41.924157,
+    "longitude": 19.20684,
+    "description": "Современный городской отель с просторными номерами и круглосуточной стойкой регистрации. До центра — 1,6 км, рядом — Малый пляж.",
+    "amenities": [
+      "wifi",
+      "breakfast",
+      "parking",
+      "beach_access"
+    ]
+  },
+  {
+    "city_key": "ulcinj",
+    "name": "Valdanos Olive Resort",
+    "stars": 5,
+    "rating": 9.0,
+    "price_per_night_usd": 185.0,
+    "distance_center_km": 6.0,
+    "latitude": 41.951727,
+    "longitude": 19.159007,
+    "description": "Отель класса люкс с ресторанами, СПА и персональным обслуживанием. До центра — 6,0 км, рядом — Бухта Валданос.",
+    "amenities": [
+      "wifi",
+      "breakfast",
+      "pool",
+      "parking",
+      "beach_access",
+      "spa",
+      "gym",
+      "airport_shuttle"
+    ]
+  },
+  {
+    "city_key": "ulcinj",
+    "name": "Ulcinj Family Apartments",
+    "stars": 3,
+    "rating": 7.6,
+    "price_per_night_usd": 50.0,
+    "distance_center_km": 6.1,
+    "latitude": 41.897589,
+    "longitude": 19.284273,
+    "description": "Апарт-отель со студиями и кухней в номере — удобно для семей и длительного проживания. До центра — 6,1 км, рядом — Велика-Плажа.",
+    "amenities": [
+      "wifi",
+      "beach_access",
+      "family_rooms",
+      "kitchen"
+    ]
+  },
+  {
+    "city_key": "rome",
+    "name": "Palazzo Aurelia Roma",
+    "stars": 5,
+    "rating": 9.1,
+    "price_per_night_usd": 420.0,
+    "distance_center_km": 1.3,
+    "latitude": 41.906022,
+    "longitude": 12.481482,
+    "description": "Отель класса люкс с ресторанами, СПА и персональным обслуживанием. До центра — 1,3 км, рядом — Испанская лестница.",
+    "amenities": [
+      "wifi",
+      "breakfast",
+      "pool",
+      "parking",
+      "spa",
+      "gym",
+      "airport_shuttle"
+    ]
+  },
+  {
+    "city_key": "rome",
+    "name": "Hotel Trastevere Corte",
+    "stars": 3,
+    "rating": 7.5,
+    "price_per_night_usd": 130.0,
+    "distance_center_km": 2.6,
+    "latitude": 41.887761,
+    "longitude": 12.472188,
+    "description": "Камерный отель на два десятка номеров с внимательным персоналом и атмосферой частного дома. До центра — 2,6 км, рядом — Трастевере.",
+    "amenities": [
+      "wifi",
+      "breakfast"
+    ]
+  },
+  {
+    "city_key": "rome",
+    "name": "Monti Colosseo Inn",
+    "stars": 3,
+    "rating": 8.4,
+    "price_per_night_usd": 115.0,
+    "distance_center_km": 1.4,
+    "latitude": 41.890836,
+    "longitude": 12.490702,
+    "description": "Современный городской отель с просторными номерами и круглосуточной стойкой регистрации. До центра — 1,4 км, рядом — Колизей.",
+    "amenities": [
+      "wifi",
+      "breakfast"
+    ]
+  },
+  {
+    "city_key": "rome",
+    "name": "Vaticano Family Suites",
+    "stars": 3,
+    "rating": 7.9,
+    "price_per_night_usd": 130.0,
+    "distance_center_km": 3.7,
+    "latitude": 41.90187,
+    "longitude": 12.451802,
+    "description": "Апарт-отель со студиями и кухней в номере — удобно для семей и длительного проживания. До центра — 3,7 км, рядом — Собор Святого Петра.",
+    "amenities": [
+      "wifi",
+      "family_rooms",
+      "kitchen"
+    ]
+  },
+  {
+    "city_key": "rome",
+    "name": "Esquilino Budget Rooms",
+    "stars": 2,
+    "rating": 7.5,
+    "price_per_night_usd": 65.0,
+    "distance_center_km": 0.2,
+    "latitude": 41.904417,
+    "longitude": 12.498035,
+    "description": "Недорогая гостиница с компактными номерами — вариант для тех, кто большую часть дня проводит на прогулках и экскурсиях. Расположен в центральной части города, до центра — 0,2 км.",
+    "amenities": [
+      "wifi",
+      "breakfast"
+    ]
+  },
+  {
+    "city_key": "rome",
+    "name": "Roma Business Pinciano",
+    "stars": 4,
+    "rating": 8.6,
+    "price_per_night_usd": 210.0,
+    "distance_center_km": 1.3,
+    "latitude": 41.913905,
+    "longitude": 12.490791,
+    "description": "Деловой отель с конференц-залами, тренажёрным залом и быстрым Wi‑Fi. До центра — 1,3 км, рядом — Галерея Боргезе.",
+    "amenities": [
+      "wifi",
+      "breakfast",
+      "parking",
+      "gym",
+      "airport_shuttle"
+    ]
+  },
+  {
+    "city_key": "florence",
+    "name": "Palazzo Medici Grand",
+    "stars": 5,
+    "rating": 9.4,
+    "price_per_night_usd": 390.0,
+    "distance_center_km": 0.2,
+    "latitude": 43.770385,
+    "longitude": 11.25819,
+    "description": "Пятизвёздочный отель с просторными номерами, бассейном и панорамными видами. До центра — 0,2 км, рядом — Площадь Синьории и Палаццо Веккьо.",
+    "amenities": [
+      "wifi",
+      "breakfast",
+      "pool",
+      "parking",
+      "spa",
+      "gym",
+      "airport_shuttle"
+    ]
+  },
+  {
+    "city_key": "florence",
+    "name": "Duomo Boutique Rooms",
+    "stars": 3,
+    "rating": 8.4,
+    "price_per_night_usd": 145.0,
+    "distance_center_km": 0.5,
+    "latitude": 43.773424,
+    "longitude": 11.258094,
+    "description": "Небольшой бутик-отель в отреставрированном здании с номерами в авторском дизайне. До центра — 0,5 км, рядом — Собор Санта-Мария-дель-Фьоре.",
+    "amenities": [
+      "wifi",
+      "breakfast"
+    ]
+  },
+  {
+    "city_key": "florence",
+    "name": "Oltrarno Artisan House",
+    "stars": 3,
+    "rating": 8.0,
+    "price_per_night_usd": 105.0,
+    "distance_center_km": 1.0,
+    "latitude": 43.765271,
+    "longitude": 11.245566,
+    "description": "Гостевой дом, который держит местная семья: домашние завтраки и советы хозяев. До центра — 1,0 км, рядом — Площадь Санто-Спирито.",
+    "amenities": [
+      "wifi",
+      "breakfast"
+    ]
+  },
+  {
+    "city_key": "florence",
+    "name": "Santa Croce Apartments",
+    "stars": 3,
+    "rating": 8.0,
+    "price_per_night_usd": 115.0,
+    "distance_center_km": 0.6,
+    "latitude": 43.771091,
+    "longitude": 11.263373,
+    "description": "Апартаменты с одной-двумя спальнями и оборудованной кухней, подходят для компании или семьи. До центра — 0,6 км, рядом — Базилика Санта-Кроче.",
+    "amenities": [
+      "wifi",
+      "parking",
+      "family_rooms",
+      "kitchen"
+    ]
+  },
+  {
+    "city_key": "florence",
+    "name": "Fortezza Budget Hotel",
+    "stars": 2,
+    "rating": 7.4,
+    "price_per_night_usd": 65.0,
+    "distance_center_km": 0.8,
+    "latitude": 43.776377,
+    "longitude": 11.255175,
+    "description": "Простой отель эконом-класса: чистые номера и всё необходимое для ночёвки без лишних услуг. До центра — 0,8 км, рядом — Центральный рынок Сан-Лоренцо.",
+    "amenities": [
+      "wifi"
+    ]
+  },
+  {
+    "city_key": "florence",
+    "name": "Firenze Business Novoli",
+    "stars": 4,
+    "rating": 8.3,
+    "price_per_night_usd": 215.0,
+    "distance_center_km": 0.3,
+    "latitude": 43.771315,
+    "longitude": 11.258842,
+    "description": "Отель для деловых поездок: тихие номера с рабочей зоной и ресторан на первом этаже. Расположен в центральной части города, до центра — 0,3 км.",
+    "amenities": [
+      "wifi",
+      "breakfast",
+      "parking",
+      "gym"
+    ]
+  },
+  {
+    "city_key": "venice",
+    "name": "Ca' Laguna Grand Palace",
+    "stars": 5,
+    "rating": 9.0,
+    "price_per_night_usd": 475.0,
+    "distance_center_km": 2.1,
+    "latitude": 45.434394,
+    "longitude": 12.341218,
+    "description": "Отель класса люкс с ресторанами, СПА и персональным обслуживанием. До центра — 2,1 км, рядом — Собор и площадь Сан-Марко.",
+    "amenities": [
+      "wifi",
+      "breakfast",
+      "pool",
+      "parking",
+      "spa",
+      "gym",
+      "airport_shuttle"
+    ]
+  },
+  {
+    "city_key": "venice",
+    "name": "Rialto Boutique Hotel",
+    "stars": 4,
+    "rating": 8.0,
+    "price_per_night_usd": 255.0,
+    "distance_center_km": 1.5,
+    "latitude": 45.43952,
+    "longitude": 12.334405,
+    "description": "Камерный отель на два десятка номеров с внимательным персоналом и атмосферой частного дома. До центра — 1,5 км, рядом — Мост Риальто.",
+    "amenities": [
+      "wifi",
+      "breakfast"
+    ]
+  },
+  {
+    "city_key": "venice",
+    "name": "Dorsoduro Guest Rooms",
+    "stars": 3,
+    "rating": 7.5,
+    "price_per_night_usd": 135.0,
+    "distance_center_km": 1.6,
+    "latitude": 45.429646,
+    "longitude": 12.329192,
+    "description": "Небольшой семейный гостевой дом с несколькими номерами и уютным двором. До центра — 1,6 км, рядом — Галерея Академии.",
+    "amenities": [
+      "wifi",
+      "breakfast",
+      "parking"
+    ]
+  },
+  {
+    "city_key": "venice",
+    "name": "Lido Beach Family Hotel",
+    "stars": 4,
+    "rating": 8.4,
+    "price_per_night_usd": 300.0,
+    "distance_center_km": 5.4,
+    "latitude": 45.412347,
+    "longitude": 12.371833,
+    "description": "Отель ориентирован на отдых с детьми: анимация, детское меню и игровая площадка. До центра — 5,4 км, рядом — Пляж Лидо.",
+    "amenities": [
+      "wifi",
+      "breakfast",
+      "pool",
+      "parking",
+      "family_rooms"
+    ]
+  },
+  {
+    "city_key": "venice",
+    "name": "Cannaregio Budget Rooms",
+    "stars": 2,
+    "rating": 7.3,
+    "price_per_night_usd": 75.0,
+    "distance_center_km": 0.4,
+    "latitude": 45.444042,
+    "longitude": 12.315166,
+    "description": "Простой отель эконом-класса: чистые номера и всё необходимое для ночёвки без лишних услуг. Расположен в центральной части города, до центра — 0,4 км.",
+    "amenities": [
+      "wifi"
+    ]
+  },
+  {
+    "city_key": "venice",
+    "name": "Castello Apartments",
+    "stars": 3,
+    "rating": 8.1,
+    "price_per_night_usd": 170.0,
+    "distance_center_km": 1.9,
+    "latitude": 45.434946,
+    "longitude": 12.338208,
+    "description": "Апарт-отель со студиями и кухней в номере — удобно для семей и длительного проживания. До центра — 1,9 км, рядом — Собор и площадь Сан-Марко.",
+    "amenities": [
+      "wifi",
+      "parking",
+      "family_rooms",
+      "kitchen"
+    ]
+  },
+  {
+    "city_key": "naples",
+    "name": "Lungomare Grand Napoli",
+    "stars": 5,
+    "rating": 9.1,
+    "price_per_night_usd": 285.0,
+    "distance_center_km": 3.3,
+    "latitude": 40.826055,
+    "longitude": 14.248792,
+    "description": "Пятизвёздочный отель с просторными номерами, бассейном и панорамными видами. До центра — 3,3 км, рядом — Замок Кастель-дель-Ово.",
+    "amenities": [
+      "wifi",
+      "breakfast",
+      "pool",
+      "parking",
+      "beach_access",
+      "spa",
+      "gym",
+      "airport_shuttle"
+    ]
+  },
+  {
+    "city_key": "naples",
+    "name": "Spaccanapoli Boutique",
+    "stars": 3,
+    "rating": 8.0,
+    "price_per_night_usd": 120.0,
+    "distance_center_km": 0.9,
+    "latitude": 40.850262,
+    "longitude": 14.257638,
+    "description": "Небольшой бутик-отель в отреставрированном здании с номерами в авторском дизайне. До центра — 0,9 км, рядом — Спакканаполи и Виа Сан-Грегорио-Армено.",
+    "amenities": [
+      "wifi",
+      "breakfast"
+    ]
+  },
+  {
+    "city_key": "naples",
+    "name": "Vomero Panorama Hotel",
+    "stars": 4,
+    "rating": 8.1,
+    "price_per_night_usd": 155.0,
+    "distance_center_km": 2.7,
+    "latitude": 40.843646,
+    "longitude": 14.237551,
+    "description": "Отель среднего класса с удобными номерами и завтраком «шведский стол». До центра — 2,7 км, рядом — Монастырь Сан-Мартино и замок Сант-Эльмо.",
+    "amenities": [
+      "wifi",
+      "breakfast"
+    ]
+  },
+  {
+    "city_key": "naples",
+    "name": "Toledo Budget Rooms",
+    "stars": 2,
+    "rating": 7.2,
+    "price_per_night_usd": 45.0,
+    "distance_center_km": 1.5,
+    "latitude": 40.850976,
+    "longitude": 14.250038,
+    "description": "Простой отель эконом-класса: чистые номера и всё необходимое для ночёвки без лишних услуг. До центра — 1,5 км, рядом — Площадь Беллини.",
+    "amenities": [
+      "wifi",
+      "breakfast"
+    ]
+  },
+  {
+    "city_key": "naples",
+    "name": "Napoli Centrale Business",
+    "stars": 4,
+    "rating": 8.4,
+    "price_per_night_usd": 170.0,
+    "distance_center_km": 0.4,
+    "latitude": 40.854351,
+    "longitude": 14.270807,
+    "description": "Отель для деловых поездок: тихие номера с рабочей зоной и ресторан на первом этаже. Расположен в центральной части города, до центра — 0,4 км.",
+    "amenities": [
+      "wifi",
+      "breakfast",
+      "parking",
+      "gym",
+      "airport_shuttle"
+    ]
+  },
+  {
+    "city_key": "naples",
+    "name": "Chiaia Family Apartments",
+    "stars": 3,
+    "rating": 8.0,
+    "price_per_night_usd": 95.0,
+    "distance_center_km": 3.4,
+    "latitude": 40.826365,
+    "longitude": 14.245618,
+    "description": "Апарт-отель со студиями и кухней в номере — удобно для семей и длительного проживания. До центра — 3,4 км, рядом — Замок Кастель-дель-Ово.",
+    "amenities": [
+      "wifi",
+      "family_rooms",
+      "kitchen"
+    ]
+  },
+  {
+    "city_key": "barcelona",
+    "name": "Passeig Gracia Grand",
+    "stars": 5,
+    "rating": 9.0,
+    "price_per_night_usd": 395.0,
+    "distance_center_km": 0.5,
+    "latitude": 41.389162,
+    "longitude": 2.163014,
+    "description": "Пятизвёздочный отель с просторными номерами, бассейном и панорамными видами. До центра — 0,5 км, рядом — Дом Бальо.",
+    "amenities": [
+      "wifi",
+      "breakfast",
+      "pool",
+      "parking",
+      "beach_access",
+      "spa",
+      "gym",
+      "airport_shuttle"
+    ]
+  },
+  {
+    "city_key": "barcelona",
+    "name": "Gothic Quarter Boutique",
+    "stars": 4,
+    "rating": 8.0,
+    "price_per_night_usd": 245.0,
+    "distance_center_km": 0.7,
+    "latitude": 41.383033,
+    "longitude": 2.174146,
+    "description": "Небольшой бутик-отель в отреставрированном здании с номерами в авторском дизайне. До центра — 0,7 км, рядом — Готический квартал.",
+    "amenities": [
+      "wifi",
+      "breakfast",
+      "spa"
+    ]
+  },
+  {
+    "city_key": "barcelona",
+    "name": "Barceloneta Beach Hotel",
+    "stars": 4,
+    "rating": 8.7,
+    "price_per_night_usd": 250.0,
+    "distance_center_km": 2.2,
+    "latitude": 41.379024,
+    "longitude": 2.192658,
+    "description": "Пляжный комплекс с несколькими бассейнами, ресторанами и детским клубом. До центра — 2,2 км, рядом — Пляж Барселонета.",
+    "amenities": [
+      "wifi",
+      "breakfast",
+      "pool",
+      "parking",
+      "beach_access",
+      "spa",
+      "family_rooms"
+    ]
+  },
+  {
+    "city_key": "barcelona",
+    "name": "Eixample City Hotel",
+    "stars": 3,
+    "rating": 7.9,
+    "price_per_night_usd": 120.0,
+    "distance_center_km": 1.2,
+    "latitude": 41.396997,
+    "longitude": 2.162924,
+    "description": "Отель среднего класса с удобными номерами и завтраком «шведский стол». До центра — 1,2 км, рядом — Дом Мила (Ла Педрера).",
+    "amenities": [
+      "wifi",
+      "breakfast",
+      "parking"
+    ]
+  },
+  {
+    "city_key": "barcelona",
+    "name": "Raval Budget Rooms",
+    "stars": 2,
+    "rating": 7.3,
+    "price_per_night_usd": 60.0,
+    "distance_center_km": 0.7,
+    "latitude": 41.381258,
+    "longitude": 2.169126,
+    "description": "Простой отель эконом-класса: чистые номера и всё необходимое для ночёвки без лишних услуг. До центра — 0,7 км, рядом — Рынок Бокерия.",
+    "amenities": [
+      "wifi"
+    ]
+  },
+  {
+    "city_key": "barcelona",
+    "name": "Sagrada Family Apartments",
+    "stars": 3,
+    "rating": 8.2,
+    "price_per_night_usd": 125.0,
+    "distance_center_km": 1.7,
+    "latitude": 41.402142,
+    "longitude": 2.173028,
+    "description": "Апарт-отель со студиями и кухней в номере — удобно для семей и длительного проживания. До центра — 1,7 км, рядом — Саграда Фамилия.",
+    "amenities": [
+      "wifi",
+      "parking",
+      "family_rooms",
+      "kitchen"
+    ]
+  },
+  {
+    "city_key": "madrid",
+    "name": "Gran Via Palace Madrid",
+    "stars": 5,
+    "rating": 9.2,
+    "price_per_night_usd": 395.0,
+    "distance_center_km": 0.2,
+    "latitude": 40.417818,
+    "longitude": -3.701987,
+    "description": "Отель класса люкс с ресторанами, СПА и персональным обслуживанием. До центра — 0,2 км, рядом — Пуэрта-дель-Соль и Гран-Виа.",
+    "amenities": [
+      "wifi",
+      "breakfast",
+      "pool",
+      "parking",
+      "spa",
+      "gym",
+      "airport_shuttle"
+    ]
+  },
+  {
+    "city_key": "madrid",
+    "name": "Huertas Boutique Hotel",
+    "stars": 4,
+    "rating": 8.8,
+    "price_per_night_usd": 220.0,
+    "distance_center_km": 1.2,
+    "latitude": 40.41339,
+    "longitude": -3.690412,
+    "description": "Камерный отель на два десятка номеров с внимательным персоналом и атмосферой частного дома. До центра — 1,2 км, рядом — Музей Прадо.",
+    "amenities": [
+      "wifi",
+      "breakfast",
+      "spa"
+    ]
+  },
+  {
+    "city_key": "madrid",
+    "name": "Retiro Park Hotel",
+    "stars": 3,
+    "rating": 8.5,
+    "price_per_night_usd": 105.0,
+    "distance_center_km": 1.9,
+    "latitude": 40.41281,
+    "longitude": -3.682139,
+    "description": "Современный городской отель с просторными номерами и круглосуточной стойкой регистрации. До центра — 1,9 км, рядом — Парк Ретиро.",
+    "amenities": [
+      "wifi",
+      "breakfast",
+      "parking"
+    ]
+  },
+  {
+    "city_key": "madrid",
+    "name": "Malasana Hostel Rooms",
+    "stars": 2,
+    "rating": 8.0,
+    "price_per_night_usd": 65.0,
+    "distance_center_km": 0.9,
+    "latitude": 40.424748,
+    "longitude": -3.702729,
+    "description": "Простой отель эконом-класса: чистые номера и всё необходимое для ночёвки без лишних услуг. До центра — 0,9 км, рядом — Квартал Маласанья.",
+    "amenities": [
+      "wifi"
+    ]
+  },
+  {
+    "city_key": "madrid",
+    "name": "Chamartin Business Hotel",
+    "stars": 4,
+    "rating": 8.7,
+    "price_per_night_usd": 185.0,
+    "distance_center_km": 4.2,
+    "latitude": 40.452619,
+    "longitude": -3.689164,
+    "description": "Отель для деловых поездок: тихие номера с рабочей зоной и ресторан на первом этаже. До центра — 4,2 км, рядом — Стадион «Сантьяго Бернабеу».",
+    "amenities": [
+      "wifi",
+      "breakfast",
+      "parking",
+      "gym",
+      "airport_shuttle"
+    ]
+  },
+  {
+    "city_key": "madrid",
+    "name": "La Latina Family Apartments",
+    "stars": 3,
+    "rating": 7.6,
+    "price_per_night_usd": 100.0,
+    "distance_center_km": 0.3,
+    "latitude": 40.41669,
+    "longitude": -3.707757,
+    "description": "Апарт-отель со студиями и кухней в номере — удобно для семей и длительного проживания. До центра — 0,3 км, рядом — Пласа-Майор.",
+    "amenities": [
+      "wifi",
+      "family_rooms",
+      "kitchen"
+    ]
+  },
+  {
+    "city_key": "malaga",
+    "name": "Malagueta Beach Resort",
+    "stars": 4,
+    "rating": 8.2,
+    "price_per_night_usd": 195.0,
+    "distance_center_km": 1.2,
+    "latitude": 36.717733,
+    "longitude": -4.408274,
+    "description": "Пляжный комплекс с несколькими бассейнами, ресторанами и детским клубом. До центра — 1,2 км, рядом — Пляж Малагета.",
+    "amenities": [
+      "wifi",
+      "breakfast",
+      "pool",
+      "parking",
+      "beach_access",
+      "spa",
+      "family_rooms"
+    ]
+  },
+  {
+    "city_key": "malaga",
+    "name": "Larios Boutique Hotel",
+    "stars": 4,
+    "rating": 8.9,
+    "price_per_night_usd": 160.0,
+    "distance_center_km": 0.1,
+    "latitude": 36.720221,
+    "longitude": -4.420915,
+    "description": "Камерный отель на два десятка номеров с внимательным персоналом и атмосферой частного дома. До центра — 0,1 км, рядом — Улица Маркес-де-Лариос.",
+    "amenities": [
+      "wifi",
+      "breakfast"
+    ]
+  },
+  {
+    "city_key": "malaga",
+    "name": "Soho Malaga Rooms",
+    "stars": 2,
+    "rating": 7.8,
+    "price_per_night_usd": 45.0,
+    "distance_center_km": 0.1,
+    "latitude": 36.720459,
+    "longitude": -4.422608,
+    "description": "Недорогая гостиница с компактными номерами — вариант для тех, кто большую часть дня проводит на прогулках и экскурсиях. До центра — 0,1 км, рядом — Рынок Атарасанас.",
+    "amenities": [
+      "wifi"
+    ]
+  },
+  {
+    "city_key": "malaga",
+    "name": "Gibralfaro Paradise",
+    "stars": 5,
+    "rating": 8.9,
+    "price_per_night_usd": 325.0,
+    "distance_center_km": 1.0,
+    "latitude": 36.720849,
+    "longitude": -4.41071,
+    "description": "Пятизвёздочный отель с просторными номерами, бассейном и панорамными видами. До центра — 1,0 км, рядом — Замок Хибральфаро.",
+    "amenities": [
+      "wifi",
+      "breakfast",
+      "pool",
+      "parking",
+      "beach_access",
+      "spa",
+      "gym",
+      "airport_shuttle"
+    ]
+  },
+  {
+    "city_key": "malaga",
+    "name": "Pedregalejo Family Apartments",
+    "stars": 3,
+    "rating": 8.0,
+    "price_per_night_usd": 105.0,
+    "distance_center_km": 1.1,
+    "latitude": 36.718568,
+    "longitude": -4.409793,
+    "description": "Апарт-отель со студиями и кухней в номере — удобно для семей и длительного проживания. До центра — 1,1 км, рядом — Пляж Малагета.",
+    "amenities": [
+      "wifi",
+      "family_rooms",
+      "kitchen"
+    ]
+  },
+  {
+    "city_key": "malaga",
+    "name": "Centro Historico Hotel",
+    "stars": 3,
+    "rating": 7.9,
+    "price_per_night_usd": 105.0,
+    "distance_center_km": 0.4,
+    "latitude": 36.718724,
+    "longitude": -4.418191,
+    "description": "Отель среднего класса с удобными номерами и завтраком «шведский стол». До центра — 0,4 км, рядом — Кафедральный собор Малаги.",
+    "amenities": [
+      "wifi",
+      "breakfast",
+      "parking"
+    ]
+  },
+  {
+    "city_key": "palma",
+    "name": "Playa de Palma Family Resort",
+    "stars": 4,
+    "rating": 8.2,
+    "price_per_night_usd": 195.0,
+    "distance_center_km": 8.7,
+    "latitude": 39.525316,
+    "longitude": 2.733688,
+    "description": "Семейный отель с детским клубом, детским бассейном и семейными номерами. До центра — 8,7 км, рядом — Плайя-де-Пальма.",
+    "amenities": [
+      "wifi",
+      "breakfast",
+      "pool",
+      "parking",
+      "beach_access",
+      "family_rooms"
+    ]
+  },
+  {
+    "city_key": "palma",
+    "name": "Casco Antiguo Boutique",
+    "stars": 4,
+    "rating": 8.7,
+    "price_per_night_usd": 200.0,
+    "distance_center_km": 0.1,
+    "latitude": 39.570281,
+    "longitude": 2.65078,
+    "description": "Небольшой бутик-отель в отреставрированном здании с номерами в авторском дизайне. До центра — 0,1 км, рядом — Старый город Пальмы.",
+    "amenities": [
+      "wifi",
+      "breakfast",
+      "spa"
+    ]
+  },
+  {
+    "city_key": "palma",
+    "name": "Bellver Hill Hotel",
+    "stars": 3,
+    "rating": 8.0,
+    "price_per_night_usd": 125.0,
+    "distance_center_km": 2.8,
+    "latitude": 39.562356,
+    "longitude": 2.618366,
+    "description": "Отель среднего класса с удобными номерами и завтраком «шведский стол». До центра — 2,8 км, рядом — Замок Бельвер.",
+    "amenities": [
+      "wifi",
+      "breakfast",
+      "parking"
+    ]
+  },
+  {
+    "city_key": "palma",
+    "name": "Paseo Maritimo Grand",
+    "stars": 5,
+    "rating": 8.7,
+    "price_per_night_usd": 350.0,
+    "distance_center_km": 0.1,
+    "latitude": 39.568718,
+    "longitude": 2.650266,
+    "description": "Отель класса люкс с ресторанами, СПА и персональным обслуживанием. До центра — 0,1 км, рядом — Собор Ла-Сеу.",
+    "amenities": [
+      "wifi",
+      "breakfast",
+      "pool",
+      "parking",
+      "spa",
+      "gym",
+      "airport_shuttle"
+    ]
+  },
+  {
+    "city_key": "palma",
+    "name": "Arenal Budget Inn",
+    "stars": 2,
+    "rating": 7.7,
+    "price_per_night_usd": 65.0,
+    "distance_center_km": 8.6,
+    "latitude": 39.525574,
+    "longitude": 2.732987,
+    "description": "Простой отель эконом-класса: чистые номера и всё необходимое для ночёвки без лишних услуг. До центра — 8,6 км, рядом — Плайя-де-Пальма.",
+    "amenities": [
+      "wifi",
+      "breakfast",
+      "beach_access"
+    ]
+  },
+  {
+    "city_key": "palma",
+    "name": "Olivar Apartments",
+    "stars": 3,
+    "rating": 8.1,
+    "price_per_night_usd": 115.0,
+    "distance_center_km": 0.3,
+    "latitude": 39.572345,
+    "longitude": 2.650958,
+    "description": "Апартаменты с одной-двумя спальнями и оборудованной кухней, подходят для компании или семьи. До центра — 0,3 км, рядом — Рынок Олива.",
+    "amenities": [
+      "wifi",
+      "family_rooms",
+      "kitchen"
+    ]
+  },
+  {
+    "city_key": "tenerife",
+    "name": "Anaga Coast Hotel",
+    "stars": 3,
+    "rating": 7.7,
+    "price_per_night_usd": 95.0,
+    "distance_center_km": 0.3,
+    "latitude": 28.4622,
+    "longitude": -16.249754,
+    "description": "Отель среднего класса с удобными номерами и завтраком «шведский стол». Расположен в центральной части города, до центра — 0,3 км.",
+    "amenities": [
+      "wifi",
+      "breakfast"
+    ]
+  },
+  {
+    "city_key": "tenerife",
+    "name": "Teresitas Beach Resort",
+    "stars": 4,
+    "rating": 8.8,
+    "price_per_night_usd": 170.0,
+    "distance_center_km": 8.0,
+    "latitude": 28.507318,
+    "longitude": -16.18743,
+    "description": "Пляжный комплекс с несколькими бассейнами, ресторанами и детским клубом. До центра — 8,0 км, рядом — Пляж Лас-Тереситас.",
+    "amenities": [
+      "wifi",
+      "breakfast",
+      "pool",
+      "parking",
+      "beach_access",
+      "spa",
+      "family_rooms"
+    ]
+  },
+  {
+    "city_key": "tenerife",
+    "name": "Puerto Cruz Family Club",
+    "stars": 4,
+    "rating": 8.7,
+    "price_per_night_usd": 160.0,
+    "distance_center_km": 29.0,
+    "latitude": 28.415318,
+    "longitude": -16.543192,
+    "description": "Семейный отель с детским клубом, детским бассейном и семейными номерами. До центра — 29,0 км, рядом — Озеро Мартианес.",
+    "amenities": [
+      "wifi",
+      "breakfast",
+      "pool",
+      "parking",
+      "beach_access",
+      "family_rooms"
+    ]
+  },
+  {
+    "city_key": "tenerife",
+    "name": "Las Americas Grand Ocean",
+    "stars": 5,
+    "rating": 8.9,
+    "price_per_night_usd": 300.0,
+    "distance_center_km": 65.1,
+    "latitude": 28.058362,
+    "longitude": -16.730899,
+    "description": "Пятизвёздочный отель с просторными номерами, бассейном и панорамными видами. До центра — 65,1 км, рядом — Плайя-де-лас-Америкас.",
+    "amenities": [
+      "wifi",
+      "breakfast",
+      "pool",
+      "parking",
+      "spa",
+      "gym",
+      "airport_shuttle"
+    ]
+  },
+  {
+    "city_key": "tenerife",
+    "name": "La Laguna Guest House",
+    "stars": 2,
+    "rating": 7.9,
+    "price_per_night_usd": 45.0,
+    "distance_center_km": 6.7,
+    "latitude": 28.490065,
+    "longitude": -16.313903,
+    "description": "Гостевой дом, который держит местная семья: домашние завтраки и советы хозяев. До центра — 6,7 км, рядом — Сан-Кристобаль-де-Ла-Лагуна.",
+    "amenities": [
+      "wifi",
+      "breakfast",
+      "parking"
+    ]
+  },
+  {
+    "city_key": "tenerife",
+    "name": "Santa Cruz Apartments",
+    "stars": 3,
+    "rating": 7.7,
+    "price_per_night_usd": 105.0,
+    "distance_center_km": 0.4,
+    "latitude": 28.463144,
+    "longitude": -16.255713,
+    "description": "Апарт-отель со студиями и кухней в номере — удобно для семей и длительного проживания. До центра — 0,4 км, рядом — Рынок Нуэстра-Сеньора-де-Африка.",
+    "amenities": [
+      "wifi",
+      "family_rooms",
+      "kitchen"
+    ]
+  }
+]

@@ -1,0 +1,46 @@
+// TO-BE (курсовая): ведение базы знаний
+module.exports = {
+  id: 'tobe_kb', file: '2-5-tobe-baza-znanij', title: 'Модель TO-BE процесса «Ведение базы знаний»',
+  gapAfter: { 2: 34 },
+  pools: [{
+    id: 'P_Main', name: 'ТурПодбор: ведение базы знаний',
+    lanes: [
+      { id: 'L_E', name: 'Эксперт' },
+      { id: 'L_S', name: 'Система ТурПодбор' },
+      { id: 'L_AI', name: 'Интеллектуальный сервис' },
+    ],
+    nodes: [
+      { id: 'S1', type: 'start', name: 'Нужно обновить сведения', lane: 'L_E', col: 0 },
+      { id: 'T1', type: 'user', name: 'Открыть базу знаний и выбрать объект', lane: 'L_E', col: 1 },
+      { id: 'G1', type: 'xor', name: 'Требуемое действие?', lane: 'L_E', col: 2 },
+      { id: 'T2', type: 'user', name: 'Заполнить карточку: поля, климат за 12 месяцев, оценки 0–10', lane: 'L_E', col: 3 },
+      { id: 'S0', type: 'service', name: 'Перевести объект в архив', lane: 'L_S', col: 3, row: 1 },
+      { id: 'E0', type: 'end', name: 'Объект в архиве', lane: 'L_S', col: 4, row: 1 },
+      { id: 'S2', type: 'service', name: 'Проверить данные по правилам валидации', lane: 'L_S', col: 4 },
+      { id: 'G2', type: 'xor', name: 'Данные корректны?', lane: 'L_S', col: 5, labelPos: 'bottom' },
+      { id: 'T3', type: 'user', name: 'Исправить отмеченные поля', lane: 'L_E', col: 5 },
+      { id: 'S3', type: 'service', name: 'Сохранить объект в базе знаний', lane: 'L_S', col: 6 },
+      { id: 'G3', type: 'xor', name: 'Нужен новый вектор?', lane: 'L_S', col: 7 },
+      { id: 'A1', type: 'service', name: 'Построить вектор текста моделью bge-m3', lane: 'L_AI', col: 8 },
+      { id: 'S4', type: 'service', name: 'Сохранить вектор и хеш исходного текста', lane: 'L_S', col: 9, row: 1 },
+      { id: 'G4', type: 'xor', lane: 'L_S', col: 10 },
+      { id: 'E1', type: 'end', name: 'Сведения обновлены', lane: 'L_S', col: 11 },
+    ],
+    flows: [
+      { from: 'S1', to: 'T1' }, { from: 'T1', to: 'G1' },
+      { from: 'G1', to: 'T2', name: 'Изменить' },
+      { from: 'G1', to: 'S0', name: 'В архив' },
+      { from: 'S0', to: 'E0' },
+      { from: 'T2', to: 'S2' }, { from: 'S2', to: 'G2' },
+      { from: 'G2', to: 'T3', name: 'Нет' },
+      { from: 'T3', to: 'S2', exit: 'L', entry: 'T' },
+      { from: 'G2', to: 'S3', name: 'Да' }, { from: 'S3', to: 'G3' },
+      { from: 'G3', to: 'A1', name: 'Да' },
+      { from: 'G3', to: 'G4', name: 'Нет' },
+      { from: 'A1', to: 'S4' }, { from: 'S4', to: 'G4' }, { from: 'G4', to: 'E1' },
+    ],
+  }],
+  annotations: [
+    { id: 'N1', pool: 'P_Main', target: 'A1', text: 'При недоступности модели вектор остаётся устаревшим и пересчитывается по кнопке «Пересчитать векторы»', lane: 'L_AI', col: 10, row: 0, w: 220 },
+  ],
+};

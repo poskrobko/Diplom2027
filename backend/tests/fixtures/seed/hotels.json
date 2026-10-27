@@ -1,0 +1,171 @@
+[
+ {
+  "city_key": "antalya",
+  "name": "Лара Бич Резорт",
+  "stars": 5,
+  "rating": 9.0,
+  "price_per_night_usd": 150,
+  "distance_center_km": 9.5,
+  "latitude": null,
+  "longitude": null,
+  "description": "Демонстрационный отель.",
+  "amenities": [
+   "pool",
+   "breakfast",
+   "beach_access",
+   "family_rooms",
+   "wifi"
+  ]
+ },
+ {
+  "city_key": "antalya",
+  "name": "Калеичи Бутик",
+  "stars": 3,
+  "rating": 8.6,
+  "price_per_night_usd": 60,
+  "distance_center_km": 0.5,
+  "latitude": null,
+  "longitude": null,
+  "description": "Демонстрационный отель.",
+  "amenities": [
+   "wifi",
+   "breakfast"
+  ]
+ },
+ {
+  "city_key": "antalya",
+  "name": "Коньяалты Сити",
+  "stars": 4,
+  "rating": 8.2,
+  "price_per_night_usd": 90,
+  "distance_center_km": 3.0,
+  "latitude": null,
+  "longitude": null,
+  "description": "Демонстрационный отель.",
+  "amenities": [
+   "pool",
+   "wifi",
+   "breakfast"
+  ]
+ },
+ {
+  "city_key": "istanbul",
+  "name": "Султанахмет Палас",
+  "stars": 4,
+  "rating": 8.8,
+  "price_per_night_usd": 110,
+  "distance_center_km": 1.0,
+  "latitude": null,
+  "longitude": null,
+  "description": "Демонстрационный отель.",
+  "amenities": [
+   "wifi",
+   "breakfast"
+  ]
+ },
+ {
+  "city_key": "istanbul",
+  "name": "Бейоглу Хостел-Отель",
+  "stars": 2,
+  "rating": 7.5,
+  "price_per_night_usd": 45,
+  "distance_center_km": 2.0,
+  "latitude": null,
+  "longitude": null,
+  "description": "Демонстрационный отель.",
+  "amenities": [
+   "wifi"
+  ]
+ },
+ {
+  "city_key": "barcelona",
+  "name": "Готик Плаза",
+  "stars": 4,
+  "rating": 8.7,
+  "price_per_night_usd": 160,
+  "distance_center_km": 0.6,
+  "latitude": null,
+  "longitude": null,
+  "description": "Демонстрационный отель.",
+  "amenities": [
+   "wifi",
+   "breakfast"
+  ]
+ },
+ {
+  "city_key": "barcelona",
+  "name": "Барселонета Мар",
+  "stars": 3,
+  "rating": 8.1,
+  "price_per_night_usd": 120,
+  "distance_center_km": 2.5,
+  "latitude": null,
+  "longitude": null,
+  "description": "Демонстрационный отель.",
+  "amenities": [
+   "wifi",
+   "beach_access"
+  ]
+ },
+ {
+  "city_key": "prague",
+  "name": "Старе Место",
+  "stars": 4,
+  "rating": 9.1,
+  "price_per_night_usd": 100,
+  "distance_center_km": 0.4,
+  "latitude": null,
+  "longitude": null,
+  "description": "Демонстрационный отель.",
+  "amenities": [
+   "wifi",
+   "breakfast"
+  ]
+ },
+ {
+  "city_key": "prague",
+  "name": "Влтава Апарт",
+  "stars": 3,
+  "rating": 8.4,
+  "price_per_night_usd": 70,
+  "distance_center_km": 2.0,
+  "latitude": null,
+  "longitude": null,
+  "description": "Демонстрационный отель.",
+  "amenities": [
+   "kitchen",
+   "wifi"
+  ]
+ },
+ {
+  "city_key": "batumi",
+  "name": "Батуми Бульвар",
+  "stars": 4,
+  "rating": 8.5,
+  "price_per_night_usd": 80,
+  "distance_center_km": 1.5,
+  "latitude": null,
+  "longitude": null,
+  "description": "Демонстрационный отель.",
+  "amenities": [
+   "pool",
+   "wifi",
+   "breakfast",
+   "family_rooms"
+  ]
+ },
+ {
+  "city_key": "batumi",
+  "name": "Старый Батуми",
+  "stars": 3,
+  "rating": 8.0,
+  "price_per_night_usd": 50,
+  "distance_center_km": 0.8,
+  "latitude": null,
+  "longitude": null,
+  "description": "Демонстрационный отель.",
+  "amenities": [
+   "wifi"
+  ]
+ }
+]

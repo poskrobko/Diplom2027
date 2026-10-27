@@ -1,0 +1,304 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Модель AS-IS процесса «Выбор туристического продукта». Сгенерировано docs/tools/bpmn/build.js из docs/tools/bpmn/models; правки вносить в описание модели. -->
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:bioc="http://bpmn.io/schema/bpmn/biocolor/1.0" xmlns:color="http://www.omg.org/spec/BPMN/non-normative/color/1.0" id="Definitions_asis_trip_choice" targetNamespace="http://tourpodbor.local/bpmn" exporter="tourpodbor-bpmn-build" exporterVersion="1.0">
+  <bpmn:collaboration id="Collaboration_asis_trip_choice">
+    <bpmn:participant id="P_Tourist" name="Турист" processRef="Process_P_Tourist" />
+    <bpmn:participant id="P_Agency" name="Турагентство" processRef="Process_P_Agency" />
+    <bpmn:participant id="BB_Guides" name="Путеводители, блоги, социальные сети, сайты отзывов и погоды" />
+    <bpmn:participant id="BB_Official" name="Сайты МИД, посольств и поиска авиабилетов" />
+    <bpmn:participant id="BB_Aggr" name="Агрегаторы туров и сайты бронирования" />
+    <bpmn:messageFlow id="Msg_BB_Guides_T2" name="Идеи, отзывы" sourceRef="BB_Guides" targetRef="T2" />
+    <bpmn:messageFlow id="Msg_BB_Guides_T4" name="Климат, отзывы, места" sourceRef="BB_Guides" targetRef="T4" />
+    <bpmn:messageFlow id="Msg_BB_Official_T3" name="Визовые требования, рейсы" sourceRef="BB_Official" targetRef="T3" />
+    <bpmn:messageFlow id="Msg_BB_Aggr_T4" name="Цены туров и отелей" sourceRef="BB_Aggr" targetRef="T4" />
+    <bpmn:messageFlow id="Msg_T6_AS" name="Запрос" sourceRef="T6" targetRef="AS" />
+    <bpmn:messageFlow id="Msg_AE_C1" name="Варианты туров" sourceRef="AE" targetRef="C1" />
+  </bpmn:collaboration>
+  <bpmn:process id="Process_P_Tourist" name="Турист" isExecutable="false">
+    <bpmn:startEvent id="S1" name="Возникла потребность в поездке">
+      <bpmn:outgoing>Flow_S1_T1</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:userTask id="T1" name="Определить сроки, бюджет и состав группы">
+      <bpmn:incoming>Flow_S1_T1</bpmn:incoming>
+      <bpmn:outgoing>Flow_T1_T2</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="T2" name="Найти идеи направлений">
+      <bpmn:incoming>Flow_T1_T2</bpmn:incoming>
+      <bpmn:incoming>Flow_G1_T2</bpmn:incoming>
+      <bpmn:outgoing>Flow_T2_T3</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="T3" name="Проверить визовый режим и перелёт из Минска">
+      <bpmn:incoming>Flow_T2_T3</bpmn:incoming>
+      <bpmn:outgoing>Flow_T3_G1</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="G1" name="Направление подходит?">
+      <bpmn:incoming>Flow_T3_G1</bpmn:incoming>
+      <bpmn:outgoing>Flow_G1_T4</bpmn:outgoing>
+      <bpmn:outgoing>Flow_G1_T2</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="T4" name="Сравнить цены, климат, отели и достопримечательности">
+      <bpmn:incoming>Flow_G1_T4</bpmn:incoming>
+      <bpmn:outgoing>Flow_T4_T5</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="T5" name="Свести сведения в заметки или таблицу">
+      <bpmn:incoming>Flow_T4_T5</bpmn:incoming>
+      <bpmn:outgoing>Flow_T5_G2</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="G2" name="Выбор сделан?">
+      <bpmn:incoming>Flow_T5_G2</bpmn:incoming>
+      <bpmn:outgoing>Flow_G2_G3</bpmn:outgoing>
+      <bpmn:outgoing>Flow_G2_T6</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:sendTask id="T6" name="Обратиться в турагентство">
+      <bpmn:incoming>Flow_G2_T6</bpmn:incoming>
+      <bpmn:outgoing>Flow_T6_C1</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:intermediateCatchEvent id="C1" name="Получены варианты туров">
+      <bpmn:incoming>Flow_T6_C1</bpmn:incoming>
+      <bpmn:outgoing>Flow_C1_T7</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="C1_def" />
+    </bpmn:intermediateCatchEvent>
+    <bpmn:userTask id="T7" name="Изучить предложенные туры">
+      <bpmn:incoming>Flow_C1_T7</bpmn:incoming>
+      <bpmn:outgoing>Flow_T7_G3</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="G3">
+      <bpmn:incoming>Flow_G2_G3</bpmn:incoming>
+      <bpmn:incoming>Flow_T7_G3</bpmn:incoming>
+      <bpmn:outgoing>Flow_G3_T8</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="T8" name="Выбрать направление, отель и места для посещения">
+      <bpmn:incoming>Flow_G3_T8</bpmn:incoming>
+      <bpmn:outgoing>Flow_T8_T9</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="T9" name="Сохранить план поездки в заметках и закладках">
+      <bpmn:incoming>Flow_T8_T9</bpmn:incoming>
+      <bpmn:outgoing>Flow_T9_E1</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:endEvent id="E1" name="Вариант поездки выбран">
+      <bpmn:incoming>Flow_T9_E1</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_S1_T1" sourceRef="S1" targetRef="T1" />
+    <bpmn:sequenceFlow id="Flow_T1_T2" sourceRef="T1" targetRef="T2" />
+    <bpmn:sequenceFlow id="Flow_T2_T3" sourceRef="T2" targetRef="T3" />
+    <bpmn:sequenceFlow id="Flow_T3_G1" sourceRef="T3" targetRef="G1" />
+    <bpmn:sequenceFlow id="Flow_G1_T4" name="Да" sourceRef="G1" targetRef="T4" />
+    <bpmn:sequenceFlow id="Flow_G1_T2" name="Нет" sourceRef="G1" targetRef="T2" />
+    <bpmn:sequenceFlow id="Flow_T4_T5" sourceRef="T4" targetRef="T5" />
+    <bpmn:sequenceFlow id="Flow_T5_G2" sourceRef="T5" targetRef="G2" />
+    <bpmn:sequenceFlow id="Flow_G2_G3" name="Да" sourceRef="G2" targetRef="G3" />
+    <bpmn:sequenceFlow id="Flow_G2_T6" name="Нет" sourceRef="G2" targetRef="T6" />
+    <bpmn:sequenceFlow id="Flow_T6_C1" sourceRef="T6" targetRef="C1" />
+    <bpmn:sequenceFlow id="Flow_C1_T7" sourceRef="C1" targetRef="T7" />
+    <bpmn:sequenceFlow id="Flow_T7_G3" sourceRef="T7" targetRef="G3" />
+    <bpmn:sequenceFlow id="Flow_G3_T8" sourceRef="G3" targetRef="T8" />
+    <bpmn:sequenceFlow id="Flow_T8_T9" sourceRef="T8" targetRef="T9" />
+    <bpmn:sequenceFlow id="Flow_T9_E1" sourceRef="T9" targetRef="E1" />
+  </bpmn:process>
+  <bpmn:process id="Process_P_Agency" name="Турагентство" isExecutable="false">
+    <bpmn:startEvent id="AS" name="Получен запрос туриста">
+      <bpmn:outgoing>Flow_AS_AT</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="AS_def" />
+    </bpmn:startEvent>
+    <bpmn:userTask id="AT" name="Уточнить пожелания и подобрать туры из ассортимента туроператоров">
+      <bpmn:incoming>Flow_AS_AT</bpmn:incoming>
+      <bpmn:outgoing>Flow_AT_AE</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:endEvent id="AE" name="Варианты туров предложены">
+      <bpmn:incoming>Flow_AT_AE</bpmn:incoming>
+      <bpmn:messageEventDefinition id="AE_def" />
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_AS_AT" sourceRef="AS" targetRef="AT" />
+    <bpmn:sequenceFlow id="Flow_AT_AE" sourceRef="AT" targetRef="AE" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram_asis_trip_choice" name="Модель AS-IS процесса «Выбор туристического продукта»">
+    <bpmndi:BPMNPlane id="Plane_asis_trip_choice" bpmnElement="Collaboration_asis_trip_choice">
+      <bpmndi:BPMNShape id="P_Tourist_di" bpmnElement="P_Tourist" isHorizontal="true">
+        <dc:Bounds x="20" y="252" width="2586" height="300" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P_Agency_di" bpmnElement="P_Agency" isHorizontal="true">
+        <dc:Bounds x="20" y="602" width="2586" height="160" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="BB_Guides_di" bpmnElement="BB_Guides" isHorizontal="true">
+        <dc:Bounds x="350" y="20" width="618" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="BB_Official_di" bpmnElement="BB_Official" isHorizontal="true">
+        <dc:Bounds x="550" y="136" width="148" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="BB_Aggr_di" bpmnElement="BB_Aggr" isHorizontal="true">
+        <dc:Bounds x="898" y="136" width="334" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S1_di" bpmnElement="S1">
+        <dc:Bounds x="76" y="314" width="36" height="36" />
+        <bpmndi:BPMNLabel><dc:Bounds x="49" y="356" width="90" height="51" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T1_di" bpmnElement="T1">
+        <dc:Bounds x="166" y="284" width="140" height="97" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T2_di" bpmnElement="T2">
+        <dc:Bounds x="360" y="292" width="140" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T3_di" bpmnElement="T3">
+        <dc:Bounds x="554" y="275" width="140" height="114" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="G1_di" bpmnElement="G1">
+        <dc:Bounds x="748" y="307" width="50" height="50" />
+        <bpmndi:BPMNLabel><dc:Bounds x="728" y="267" width="90" height="34" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T4_di" bpmnElement="T4">
+        <dc:Bounds x="852" y="284" width="176" height="97" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T5_di" bpmnElement="T5">
+        <dc:Bounds x="1082" y="284" width="140" height="97" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="G2_di" bpmnElement="G2">
+        <dc:Bounds x="1276" y="307" width="50" height="50" />
+        <bpmndi:BPMNLabel><dc:Bounds x="1256" y="267" width="90" height="34" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T6_di" bpmnElement="T6">
+        <dc:Bounds x="1380" y="432" width="140" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="C1_di" bpmnElement="C1">
+        <dc:Bounds x="1768" y="454" width="36" height="36" />
+        <bpmndi:BPMNLabel><dc:Bounds x="1741" y="397" width="90" height="51" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T7_di" bpmnElement="T7">
+        <dc:Bounds x="1858" y="424" width="140" height="97" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="G3_di" bpmnElement="G3">
+        <dc:Bounds x="2052" y="307" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T8_di" bpmnElement="T8">
+        <dc:Bounds x="2156" y="275" width="140" height="114" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T9_di" bpmnElement="T9">
+        <dc:Bounds x="2350" y="275" width="140" height="114" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="E1_di" bpmnElement="E1">
+        <dc:Bounds x="2544" y="314" width="36" height="36" />
+        <bpmndi:BPMNLabel><dc:Bounds x="2517" y="356" width="90" height="51" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="AS_di" bpmnElement="AS">
+        <dc:Bounds x="1432" y="664" width="36" height="36" />
+        <bpmndi:BPMNLabel><dc:Bounds x="1405" y="706" width="90" height="51" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="AT_di" bpmnElement="AT">
+        <dc:Bounds x="1574" y="617" width="140" height="131" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="AE_di" bpmnElement="AE">
+        <dc:Bounds x="1768" y="664" width="36" height="36" />
+        <bpmndi:BPMNLabel><dc:Bounds x="1741" y="706" width="90" height="51" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_S1_T1_di" bpmnElement="Flow_S1_T1">
+        <di:waypoint x="112" y="332" />
+        <di:waypoint x="166" y="333" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_T1_T2_di" bpmnElement="Flow_T1_T2">
+        <di:waypoint x="306" y="333" />
+        <di:waypoint x="360" y="332" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_T2_T3_di" bpmnElement="Flow_T2_T3">
+        <di:waypoint x="500" y="332" />
+        <di:waypoint x="554" y="332" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_T3_G1_di" bpmnElement="Flow_T3_G1">
+        <di:waypoint x="694" y="332" />
+        <di:waypoint x="748" y="332" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_G1_T4_di" bpmnElement="Flow_G1_T4">
+        <di:waypoint x="798" y="332" />
+        <di:waypoint x="852" y="333" />
+        <bpmndi:BPMNLabel><dc:Bounds x="769" y="312" width="90" height="17" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_G1_T2_di" bpmnElement="Flow_G1_T2">
+        <di:waypoint x="773" y="357" />
+        <di:waypoint x="773" y="405" />
+        <di:waypoint x="430" y="405" />
+        <di:waypoint x="430" y="372" />
+        <bpmndi:BPMNLabel><dc:Bounds x="746" y="365" width="90" height="17" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_T4_T5_di" bpmnElement="Flow_T4_T5">
+        <di:waypoint x="1028" y="333" />
+        <di:waypoint x="1082" y="333" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_T5_G2_di" bpmnElement="Flow_T5_G2">
+        <di:waypoint x="1222" y="333" />
+        <di:waypoint x="1276" y="332" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_G2_G3_di" bpmnElement="Flow_G2_G3">
+        <di:waypoint x="1326" y="332" />
+        <di:waypoint x="2052" y="332" />
+        <bpmndi:BPMNLabel><dc:Bounds x="1297" y="312" width="90" height="17" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_G2_T6_di" bpmnElement="Flow_G2_T6">
+        <di:waypoint x="1301" y="357" />
+        <di:waypoint x="1301" y="472" />
+        <di:waypoint x="1380" y="472" />
+        <bpmndi:BPMNLabel><dc:Bounds x="1274" y="365" width="90" height="17" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_T6_C1_di" bpmnElement="Flow_T6_C1">
+        <di:waypoint x="1520" y="472" />
+        <di:waypoint x="1768" y="472" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_C1_T7_di" bpmnElement="Flow_C1_T7">
+        <di:waypoint x="1804" y="472" />
+        <di:waypoint x="1858" y="473" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_T7_G3_di" bpmnElement="Flow_T7_G3">
+        <di:waypoint x="1998" y="473" />
+        <di:waypoint x="2077" y="473" />
+        <di:waypoint x="2077" y="357" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_G3_T8_di" bpmnElement="Flow_G3_T8">
+        <di:waypoint x="2102" y="332" />
+        <di:waypoint x="2156" y="332" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_T8_T9_di" bpmnElement="Flow_T8_T9">
+        <di:waypoint x="2296" y="332" />
+        <di:waypoint x="2350" y="332" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_T9_E1_di" bpmnElement="Flow_T9_E1">
+        <di:waypoint x="2490" y="332" />
+        <di:waypoint x="2544" y="332" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_AS_AT_di" bpmnElement="Flow_AS_AT">
+        <di:waypoint x="1468" y="682" />
+        <di:waypoint x="1574" y="683" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_AT_AE_di" bpmnElement="Flow_AT_AE">
+        <di:waypoint x="1714" y="683" />
+        <di:waypoint x="1768" y="682" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Msg_BB_Guides_T2_di" bpmnElement="Msg_BB_Guides_T2">
+        <di:waypoint x="430" y="80" />
+        <di:waypoint x="430" y="292" />
+        <bpmndi:BPMNLabel><dc:Bounds x="436" y="169" width="90" height="34" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Msg_BB_Guides_T4_di" bpmnElement="Msg_BB_Guides_T4">
+        <di:waypoint x="906" y="80" />
+        <di:waypoint x="906" y="284" />
+        <bpmndi:BPMNLabel><dc:Bounds x="812" y="157" width="90" height="51" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Msg_BB_Official_T3_di" bpmnElement="Msg_BB_Official_T3">
+        <di:waypoint x="624" y="196" />
+        <di:waypoint x="624" y="275" />
+        <bpmndi:BPMNLabel><dc:Bounds x="630" y="210" width="90" height="51" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Msg_BB_Aggr_T4_di" bpmnElement="Msg_BB_Aggr_T4">
+        <di:waypoint x="974" y="196" />
+        <di:waypoint x="974" y="284" />
+        <bpmndi:BPMNLabel><dc:Bounds x="980" y="223" width="90" height="34" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Msg_T6_AS_di" bpmnElement="Msg_T6_AS">
+        <di:waypoint x="1450" y="512" />
+        <di:waypoint x="1450" y="664" />
+        <bpmndi:BPMNLabel><dc:Bounds x="1456" y="580" width="90" height="17" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Msg_AE_C1_di" bpmnElement="Msg_AE_C1">
+        <di:waypoint x="1786" y="664" />
+        <di:waypoint x="1786" y="490" />
+        <bpmndi:BPMNLabel><dc:Bounds x="1792" y="560" width="90" height="34" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

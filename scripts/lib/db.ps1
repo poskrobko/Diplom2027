@@ -74,8 +74,8 @@ function Start-PgCluster {
     Write-Step 'Запуск PostgreSQL'
     # pg_ctl запускается отдельным скрытым процессом: иначе PowerShell ждёт закрытия потоков вывода,
     # которые наследует сервер, и зависает.
-    $args = @('start', '-D', "`"$PgData`"", '-l', "`"$(Join-Path $Logs 'postgres.log')`"", '-w', '-t', '60')
-    $p = Start-Process -FilePath (Join-Path $bin 'pg_ctl.exe') -ArgumentList $args -WindowStyle Hidden -PassThru
+    $argList = @('start', '-D', "`"$PgData`"", '-l', "`"$(Join-Path $Logs 'postgres.log')`"", '-w', '-t', '60')
+    $p = Start-Process -FilePath (Join-Path $bin 'pg_ctl.exe') -ArgumentList $argList -WindowStyle Hidden -PassThru
     if (-not $p.WaitForExit(90000) -or $p.ExitCode -ne 0) {
         if (-not (Test-PgRunning)) { throw 'Не удалось запустить PostgreSQL, см. runtime\logs\postgres.log' }
     }

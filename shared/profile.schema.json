@@ -1,0 +1,353 @@
+{
+  "$defs": {
+    "CityWeights": {
+      "additionalProperties": false,
+      "description": "Важность критериев города (0 — не учитывать, 5 — очень важно)",
+      "properties": {
+        "trip_cost": {
+          "default": 0,
+          "description": "Оценка полной стоимости: перелёт из Минска, проживание и ежедневные расходы на всю группу",
+          "maximum": 5,
+          "minimum": 0,
+          "title": "Стоимость поездки",
+          "type": "integer"
+        },
+        "climate_comfort": {
+          "default": 0,
+          "description": "Насколько погода в выбранный месяц соответствует желаемому климату (0–10)",
+          "maximum": 5,
+          "minimum": 0,
+          "title": "Климат в выбранный месяц",
+          "type": "integer"
+        },
+        "beach": {
+          "default": 0,
+          "description": "Качество пляжей с поправкой на температуру моря в выбранный месяц (0–10)",
+          "maximum": 5,
+          "minimum": 0,
+          "title": "Пляжный отдых",
+          "type": "integer"
+        },
+        "culture": {
+          "default": 0,
+          "description": "Музеи, архитектура, исторические места (0–10)",
+          "maximum": 5,
+          "minimum": 0,
+          "title": "Культура и история",
+          "type": "integer"
+        },
+        "nature": {
+          "default": 0,
+          "description": "Парки, горы, природные достопримечательности (0–10)",
+          "maximum": 5,
+          "minimum": 0,
+          "title": "Природа",
+          "type": "integer"
+        },
+        "gastronomy": {
+          "default": 0,
+          "description": "Местная кухня, рестораны, рынки (0–10)",
+          "maximum": 5,
+          "minimum": 0,
+          "title": "Гастрономия",
+          "type": "integer"
+        },
+        "nightlife": {
+          "default": 0,
+          "description": "Бары, клубы, вечерние развлечения (0–10)",
+          "maximum": 5,
+          "minimum": 0,
+          "title": "Ночная жизнь",
+          "type": "integer"
+        },
+        "safety": {
+          "default": 0,
+          "description": "Общий уровень безопасности для туриста (0–10)",
+          "maximum": 5,
+          "minimum": 0,
+          "title": "Безопасность",
+          "type": "integer"
+        },
+        "family_friendly": {
+          "default": 0,
+          "description": "Насколько город удобен для отдыха с детьми (0–10)",
+          "maximum": 5,
+          "minimum": 0,
+          "title": "Отдых с детьми",
+          "type": "integer"
+        },
+        "interests_match": {
+          "default": 0,
+          "description": "Смысловая близость достопримечательностей города к вашим интересам, рассчитанная интеллектуальным сервисом (0–10)",
+          "maximum": 5,
+          "minimum": 0,
+          "title": "Соответствие интересам",
+          "type": "integer"
+        },
+        "flight_time": {
+          "default": 0,
+          "description": "Время в пути из Минска в одну сторону, часы",
+          "maximum": 5,
+          "minimum": 0,
+          "title": "Время перелёта",
+          "type": "integer"
+        }
+      },
+      "title": "CityWeights",
+      "type": "object"
+    },
+    "Constraints": {
+      "description": "Жёсткие ограничения: нарушение исключает город до оценки.",
+      "properties": {
+        "month": {
+          "maximum": 12,
+          "minimum": 1,
+          "title": "Месяц поездки",
+          "type": "integer"
+        },
+        "nights": {
+          "default": 7,
+          "maximum": 30,
+          "minimum": 1,
+          "title": "Ночей",
+          "type": "integer"
+        },
+        "adults": {
+          "default": 2,
+          "maximum": 10,
+          "minimum": 1,
+          "title": "Взрослых",
+          "type": "integer"
+        },
+        "children": {
+          "default": 0,
+          "maximum": 10,
+          "minimum": 0,
+          "title": "Детей",
+          "type": "integer"
+        },
+        "budget_usd": {
+          "anyOf": [
+            {
+              "maximum": 100000,
+              "minimum": 100,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Бюджет на всю группу, USD"
+        },
+        "visa_free_only": {
+          "default": false,
+          "title": "Только без оформления визы заранее",
+          "type": "boolean"
+        },
+        "max_flight_hours": {
+          "anyOf": [
+            {
+              "maximum": 24,
+              "minimum": 1,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Максимальное время перелёта, ч"
+        },
+        "preferred_climate": {
+          "anyOf": [
+            {
+              "enum": [
+                "hot",
+                "warm",
+                "mild",
+                "cool"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Желаемый климат"
+        },
+        "excluded_country_ids": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Исключённые страны",
+          "type": "array"
+        }
+      },
+      "required": [
+        "month"
+      ],
+      "title": "Constraints",
+      "type": "object"
+    },
+    "HotelPreferences": {
+      "properties": {
+        "weights": {
+          "$ref": "#/$defs/HotelWeights",
+          "title": "Веса критериев отеля"
+        },
+        "min_stars": {
+          "anyOf": [
+            {
+              "maximum": 5,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Минимальная звёздность"
+        },
+        "amenities": {
+          "items": {
+            "enum": [
+              "wifi",
+              "breakfast",
+              "pool",
+              "parking",
+              "beach_access",
+              "spa",
+              "gym",
+              "family_rooms",
+              "airport_shuttle",
+              "kitchen"
+            ],
+            "type": "string"
+          },
+          "title": "Желаемые удобства",
+          "type": "array"
+        }
+      },
+      "required": [
+        "weights"
+      ],
+      "title": "HotelPreferences",
+      "type": "object"
+    },
+    "HotelWeights": {
+      "additionalProperties": false,
+      "description": "Важность критериев отеля (0 — не учитывать, 5 — очень важно)",
+      "properties": {
+        "price_per_night": {
+          "default": 0,
+          "description": "Стоимость номера за ночь, USD",
+          "maximum": 5,
+          "minimum": 0,
+          "title": "Цена за ночь",
+          "type": "integer"
+        },
+        "stars": {
+          "default": 0,
+          "description": "Категория отеля, 1–5 звёзд",
+          "maximum": 5,
+          "minimum": 0,
+          "title": "Звёздность",
+          "type": "integer"
+        },
+        "rating": {
+          "default": 0,
+          "description": "Средняя оценка гостей, 0–10",
+          "maximum": 5,
+          "minimum": 0,
+          "title": "Рейтинг гостей",
+          "type": "integer"
+        },
+        "distance_center": {
+          "default": 0,
+          "description": "Расстояние до центра города, км",
+          "maximum": 5,
+          "minimum": 0,
+          "title": "Расстояние до центра",
+          "type": "integer"
+        },
+        "amenities_match": {
+          "default": 0,
+          "description": "Доля желаемых удобств, которые есть в отеле",
+          "maximum": 5,
+          "minimum": 0,
+          "title": "Нужные удобства",
+          "type": "integer"
+        }
+      },
+      "title": "HotelWeights",
+      "type": "object"
+    }
+  },
+  "description": "Профиль предпочтений туриста.",
+  "properties": {
+    "name": {
+      "maxLength": 100,
+      "minLength": 1,
+      "title": "Название профиля",
+      "type": "string"
+    },
+    "source": {
+      "default": "form",
+      "enum": [
+        "form",
+        "text"
+      ],
+      "title": "Источник: анкета или свободный текст",
+      "type": "string"
+    },
+    "constraints": {
+      "$ref": "#/$defs/Constraints"
+    },
+    "weights": {
+      "$ref": "#/$defs/CityWeights",
+      "title": "Веса критериев города"
+    },
+    "interests_text": {
+      "default": "",
+      "maxLength": 1000,
+      "title": "Интересы свободным текстом",
+      "type": "string"
+    },
+    "interest_categories": {
+      "items": {
+        "enum": [
+          "museum",
+          "history",
+          "religion",
+          "nature",
+          "beach",
+          "viewpoint",
+          "entertainment",
+          "food",
+          "nightlife",
+          "shopping",
+          "family",
+          "active"
+        ],
+        "type": "string"
+      },
+      "title": "Категории интересов",
+      "type": "array"
+    },
+    "hotel": {
+      "$ref": "#/$defs/HotelPreferences"
+    }
+  },
+  "required": [
+    "name",
+    "constraints",
+    "weights",
+    "hotel"
+  ],
+  "title": "ProfileInput",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

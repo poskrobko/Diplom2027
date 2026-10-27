@@ -1,0 +1,81 @@
+/* Глобальные стили «ТурПодбор». Цвета — CSS-переменные из src/theme/theme.ts (cssVariablesResolver). */
+html, body { min-width: 360px; }
+body {
+  background: var(--c-cream);
+  color: var(--c-ink);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+.mantine-Card-root,
+.mantine-Paper-root:not(.mantine-Menu-dropdown):not(.mantine-Popover-dropdown) {
+  background-color: var(--c-surface);
+}
+.mantine-Card-root[data-with-border],
+.mantine-Paper-root[data-with-border] {
+  border-color: var(--c-border);
+}
+
+.mantine-Input-input { background-color: #fff; }
+.mantine-Table-th { font-weight: 700; color: var(--c-ink); white-space: nowrap; }
+.mantine-Tabs-tab[data-active] { color: var(--c-primary-strong); font-weight: 700; }
+
+a { color: var(--c-primary-strong); }
+
+.page-title { font-family: var(--font-heading); }
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  background:
+    radial-gradient(circle at 88% 18%, rgba(245, 221, 97, .9) 0 90px, transparent 91px),
+    linear-gradient(135deg, #FFF6E0 0%, #FFE3C4 55%, #FFD0B0 100%);
+  border: 1px solid var(--c-border);
+}
+.hero-wave {
+  position: absolute; left: 0; right: 0; bottom: -1px; height: 70px;
+  background: radial-gradient(120% 100% at 50% 100%, rgba(254, 93, 38, .18) 0 60%, transparent 61%);
+  pointer-events: none;
+}
+
+.best-card { border: 2px solid var(--c-sun) !important; box-shadow: 0 8px 28px rgba(250, 163, 0, .22) !important; }
+.badge-best { background: var(--c-sun) !important; color: var(--c-ink) !important; }
+
+.step-number {
+  width: 44px; height: 44px; border-radius: 999px;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--c-primary); color: var(--c-ink);
+  font-family: var(--font-heading); font-weight: 700; font-size: 18px;
+}
+
+.rank-circle {
+  min-width: 44px; height: 44px; border-radius: 999px;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-family: var(--font-heading); font-weight: 700; font-size: 18px;
+  background: var(--c-cream); color: var(--c-ink); border: 1px solid var(--c-border);
+}
+.rank-circle[data-best] { background: var(--c-sun); border-color: var(--c-amber); }
+
+.score-big { font-family: var(--font-heading); font-weight: 700; font-size: 28px; line-height: 1; color: var(--c-ink); }
+
+.weight-btn[data-active] { background: var(--c-primary); color: var(--c-ink); border-color: var(--c-primary); }
+
+.nav-link {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 8px 12px; border-radius: 10px;
+  color: var(--c-ink); text-decoration: none; font-weight: 600;
+}
+.nav-link:hover { background: rgba(254, 93, 38, .10); }
+.nav-link.active { background: rgba(254, 93, 38, .14); color: var(--c-primary-strong); }
+
+.logo-text { font-family: var(--font-heading); font-weight: 700; font-size: 20px; color: var(--c-ink); letter-spacing: -0.01em; }
+
+.table-scroll { overflow-x: auto; }
+
+.text-strong-accent { color: var(--c-primary-strong); }
+
+@media print {
+  header, .no-print { display: none !important; }
+}

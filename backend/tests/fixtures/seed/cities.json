@@ -1,0 +1,102 @@
+[
+ {
+  "key": "antalya",
+  "country_iso": "TR",
+  "name": "Анталья",
+  "latitude": 36.8969,
+  "longitude": 30.7133,
+  "description": "Курорт на Средиземном море с пляжами и аквапарками. Старый город Калеичи.",
+  "avg_daily_cost_usd": 45,
+  "flight_price_usd": 420,
+  "flight_hours": 3.5,
+  "scores": {
+   "beach": 9,
+   "culture": 5,
+   "nature": 7,
+   "gastronomy": 6,
+   "nightlife": 7,
+   "safety": 7,
+   "family_friendly": 9
+  }
+ },
+ {
+  "key": "istanbul",
+  "country_iso": "TR",
+  "name": "Стамбул",
+  "latitude": 41.0082,
+  "longitude": 28.9784,
+  "description": "Город на двух континентах: мечети, базары, Босфор.",
+  "avg_daily_cost_usd": 55,
+  "flight_price_usd": 350,
+  "flight_hours": 2.5,
+  "scores": {
+   "beach": 3,
+   "culture": 10,
+   "nature": 5,
+   "gastronomy": 9,
+   "nightlife": 8,
+   "safety": 6,
+   "family_friendly": 6
+  }
+ },
+ {
+  "key": "barcelona",
+  "country_iso": "ES",
+  "name": "Барселона",
+  "latitude": 41.3874,
+  "longitude": 2.1686,
+  "description": "Архитектура Гауди, пляжи и гастрономия.",
+  "avg_daily_cost_usd": 80,
+  "flight_price_usd": 600,
+  "flight_hours": 5.5,
+  "scores": {
+   "beach": 8,
+   "culture": 9,
+   "nature": 6,
+   "gastronomy": 9,
+   "nightlife": 9,
+   "safety": 7,
+   "family_friendly": 7
+  }
+ },
+ {
+  "key": "prague",
+  "country_iso": "CZ",
+  "name": "Прага",
+  "latitude": 50.0755,
+  "longitude": 14.4378,
+  "description": "Средневековый центр, замки и пиво.",
+  "avg_daily_cost_usd": 60,
+  "flight_price_usd": 300,
+  "flight_hours": 2.0,
+  "scores": {
+   "beach": 0,
+   "culture": 9,
+   "nature": 6,
+   "gastronomy": 7,
+   "nightlife": 7,
+   "safety": 8,
+   "family_friendly": 7
+  }
+ },
+ {
+  "key": "batumi",
+  "country_iso": "GE",
+  "name": "Батуми",
+  "latitude": 41.6168,
+  "longitude": 41.6367,
+  "description": "Черноморский курорт с бульваром и ботаническим садом.",
+  "avg_daily_cost_usd": 40,
+  "flight_price_usd": 380,
+  "flight_hours": 3.0,
+  "scores": {
+   "beach": 7,
+   "culture": 5,
+   "nature": 8,
+   "gastronomy": 8,
+   "nightlife": 6,
+   "safety": 7,
+   "family_friendly": 8
+  }
+ }
+]

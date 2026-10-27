@@ -25,3 +25,6 @@ frontend/dist/
 .idea/
 Thumbs.db
 .DS_Store
+
+# Инструменты отрисовки диаграмм (скачиваются)
+docs/tools/*.jar

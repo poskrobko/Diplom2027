@@ -1,0 +1,39 @@
+# Обратный прокси и раздача клиента «ТурПодбор».
+# Переменные окружения задаёт scripts\start.ps1: CADDY_PORT, BACKEND_PORT, FRONTEND_DIST.
+{
+	admin 127.0.0.1:2019
+	auto_https disable_redirects
+	local_certs
+	skip_install_trust
+}
+
+https://localhost:{$CADDY_PORT} {
+	tls internal
+
+	encode gzip
+
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		Content-Security-Policy "default-src 'self'; img-src 'self' data: https://*.tile.openstreetmap.org; style-src 'self' 'unsafe-inline'; font-src 'self' data:; connect-src 'self'; frame-ancestors 'none'"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		-Server
+	}
+
+	handle /api/* {
+		reverse_proxy 127.0.0.1:{$BACKEND_PORT}
+	}
+
+	handle {
+		root * {$FRONTEND_DIST}
+		try_files {path} /index.html
+		file_server
+	}
+
+	log {
+		output stderr
+		format console
+		level WARN
+	}
+}

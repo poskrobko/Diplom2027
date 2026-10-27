@@ -1,0 +1,48 @@
+// TO-BE (курсовая): формирование профиля предпочтений
+module.exports = {
+  id: 'tobe_profile', file: '2-3-tobe-profil', title: 'Модель TO-BE процесса «Формирование профиля предпочтений»',
+  pools: [{
+    id: 'P_Main', name: 'ТурПодбор: формирование профиля предпочтений',
+    lanes: [
+      { id: 'L_T', name: 'Турист', extraTop: 46 },
+      { id: 'L_S', name: 'Система ТурПодбор' },
+      { id: 'L_AI', name: 'Интеллектуальный сервис' },
+    ],
+    nodes: [
+      { id: 'S1', type: 'start', name: 'Требуется подобрать поездку', lane: 'L_T', col: 0 },
+      { id: 'T1', type: 'user', name: 'Открыть мастер предпочтений', lane: 'L_T', col: 1 },
+      { id: 'G1', type: 'xor', name: 'Описать своими словами?', lane: 'L_T', col: 2, labelPos: 'bottom' },
+      { id: 'T2', type: 'user', name: 'Ввести описание поездки (до 1000 символов)', lane: 'L_T', col: 3 },
+      { id: 'S2', type: 'service', name: 'Передать текст в интеллектуальный сервис', lane: 'L_S', col: 3, w: 170 },
+      { id: 'A1', type: 'service', name: 'Запросить черновик у языковой модели по JSON-схеме и проверить ответ', lane: 'L_AI', col: 4 },
+      { id: 'G2', type: 'xor', name: 'Ответ корректен?', lane: 'L_AI', col: 5 },
+      { id: 'A2', type: 'service', name: 'Разобрать текст по ключевым словам (резервный алгоритм)', lane: 'L_AI', col: 6, row: 1 },
+      { id: 'G3', type: 'xor', lane: 'L_AI', col: 7 },
+      { id: 'S3', type: 'service', name: 'Дополнить черновик значениями по умолчанию', lane: 'L_S', col: 8 },
+      { id: 'T3', type: 'user', name: 'Проверить распознанное и применить черновик', lane: 'L_T', col: 8 },
+      { id: 'G4', type: 'xor', lane: 'L_T', col: 9 },
+      { id: 'T4', type: 'user', name: 'Заполнить анкету: ограничения, важность критериев (0–5), интересы, отель', lane: 'L_T', col: 10 },
+      { id: 'S4', type: 'service', name: 'Проверить профиль по правилам валидации', lane: 'L_S', col: 10 },
+      { id: 'G5', type: 'xor', name: 'Профиль корректен?', lane: 'L_S', col: 11, labelPos: 'bottom' },
+      { id: 'S5', type: 'service', name: 'Зашифровать текст интересов и сохранить профиль', lane: 'L_S', col: 12 },
+      { id: 'E1', type: 'end', name: 'Профиль сохранён', lane: 'L_S', col: 13 },
+    ],
+    flows: [
+      { from: 'S1', to: 'T1' }, { from: 'T1', to: 'G1' },
+      { from: 'G1', to: 'T2', name: 'Да' },
+      { from: 'G1', to: 'G4', name: 'Нет', exit: 'T', entry: 'T', via: -0.62 },
+      { from: 'T2', to: 'S2' }, { from: 'S2', to: 'A1' }, { from: 'A1', to: 'G2' },
+      { from: 'G2', to: 'G3', name: 'Да' },
+      { from: 'G2', to: 'A2', name: 'Нет' },
+      { from: 'A2', to: 'G3' },
+      { from: 'G3', to: 'S3' }, { from: 'S3', to: 'T3' }, { from: 'T3', to: 'G4' },
+      { from: 'G4', to: 'T4' }, { from: 'T4', to: 'S4' }, { from: 'S4', to: 'G5' },
+      { from: 'G5', to: 'S5', name: 'Да' },
+      { from: 'G5', to: 'T4', name: 'Нет', exit: 'T', entry: 'R' },
+      { from: 'S5', to: 'E1' },
+    ],
+  }],
+  annotations: [
+    { id: 'N1', pool: 'P_Main', target: 'A1', text: 'Модель qwen3:4b (Ollama); одна повторная попытка при некорректном ответе', lane: 'L_AI', col: 4, row: 1, w: 180 },
+  ],
+};
