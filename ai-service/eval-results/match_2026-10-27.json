@@ -1,0 +1,231 @@
+{
+  "operation": "match_items",
+  "date": "2026-10-27",
+  "embedding_model": "bge-m3",
+  "queries": 6,
+  "items": 12,
+  "embeddings": {
+    "top1_accuracy": 0.833,
+    "top3_hit_rate": 1.0,
+    "mrr": 0.917,
+    "mean_latency_ms": 35.8
+  },
+  "fallback": {
+    "top1_accuracy": 0.667,
+    "top3_hit_rate": 0.667,
+    "mrr": 0.728,
+    "mean_latency_ms": 2.7
+  },
+  "details": [
+    {
+      "id": "q1",
+      "query": "хочу посмотреть картины великих художников",
+      "expected": "a01",
+      "embeddings_top3": [
+        {
+          "id": "a01",
+          "similarity": 0.5935
+        },
+        {
+          "id": "a10",
+          "similarity": 0.4699
+        },
+        {
+          "id": "a03",
+          "similarity": 0.4481
+        }
+      ],
+      "fallback_top3": [
+        {
+          "id": "a01",
+          "similarity": 0.5
+        },
+        {
+          "id": "a12",
+          "similarity": 0.5
+        },
+        {
+          "id": "a02",
+          "similarity": 0.0
+        }
+      ],
+      "embeddings_rank_of_expected": 1,
+      "fallback_rank_of_expected": 1
+    },
+    {
+      "id": "q2",
+      "query": "поплавать в тёплой воде и позагорать на берегу",
+      "expected": "a02",
+      "embeddings_top3": [
+        {
+          "id": "a02",
+          "similarity": 0.5425
+        },
+        {
+          "id": "a11",
+          "similarity": 0.5256
+        },
+        {
+          "id": "a07",
+          "similarity": 0.5246
+        }
+      ],
+      "fallback_top3": [
+        {
+          "id": "a02",
+          "similarity": 0.2
+        },
+        {
+          "id": "a01",
+          "similarity": 0.0
+        },
+        {
+          "id": "a03",
+          "similarity": 0.0
+        }
+      ],
+      "embeddings_rank_of_expected": 1,
+      "fallback_rank_of_expected": 1
+    },
+    {
+      "id": "q3",
+      "query": "пешие прогулки на природе, чистые озёра",
+      "expected": "a04",
+      "embeddings_top3": [
+        {
+          "id": "a04",
+          "similarity": 0.5661
+        },
+        {
+          "id": "a02",
+          "similarity": 0.5171
+        },
+        {
+          "id": "a07",
+          "similarity": 0.4824
+        }
+      ],
+      "fallback_top3": [
+        {
+          "id": "a04",
+          "similarity": 0.7
+        },
+        {
+          "id": "a02",
+          "similarity": 0.6
+        },
+        {
+          "id": "a01",
+          "similarity": 0.0
+        }
+      ],
+      "embeddings_rank_of_expected": 1,
+      "fallback_rank_of_expected": 1
+    },
+    {
+      "id": "q4",
+      "query": "повеселиться ночью, потанцевать и выпить коктейль",
+      "expected": "a05",
+      "embeddings_top3": [
+        {
+          "id": "a06",
+          "similarity": 0.4604
+        },
+        {
+          "id": "a05",
+          "similarity": 0.4506
+        },
+        {
+          "id": "a07",
+          "similarity": 0.4337
+        }
+      ],
+      "fallback_top3": [
+        {
+          "id": "a01",
+          "similarity": 0.0
+        },
+        {
+          "id": "a02",
+          "similarity": 0.0
+        },
+        {
+          "id": "a03",
+          "similarity": 0.0
+        }
+      ],
+      "embeddings_rank_of_expected": 2,
+      "fallback_rank_of_expected": 5
+    },
+    {
+      "id": "q5",
+      "query": "попробовать местные деликатесы и уличную еду",
+      "expected": "a06",
+      "embeddings_top3": [
+        {
+          "id": "a06",
+          "similarity": 0.5349
+        },
+        {
+          "id": "a10",
+          "similarity": 0.4839
+        },
+        {
+          "id": "a01",
+          "similarity": 0.3985
+        }
+      ],
+      "fallback_top3": [
+        {
+          "id": "a05",
+          "similarity": 0.25
+        },
+        {
+          "id": "a01",
+          "similarity": 0.0
+        },
+        {
+          "id": "a02",
+          "similarity": 0.0
+        }
+      ],
+      "embeddings_rank_of_expected": 1,
+      "fallback_rank_of_expected": 6
+    },
+    {
+      "id": "q6",
+      "query": "чем занять детей, чтобы им было весело",
+      "expected": "a07",
+      "embeddings_top3": [
+        {
+          "id": "a07",
+          "similarity": 0.4917
+        },
+        {
+          "id": "a06",
+          "similarity": 0.3767
+        },
+        {
+          "id": "a10",
+          "similarity": 0.3562
+        }
+      ],
+      "fallback_top3": [
+        {
+          "id": "a07",
+          "similarity": 0.5
+        },
+        {
+          "id": "a01",
+          "similarity": 0.0
+        },
+        {
+          "id": "a02",
+          "similarity": 0.0
+        }
+      ],
+      "embeddings_rank_of_expected": 1,
+      "fallback_rank_of_expected": 1
+    }
+  ]
+}

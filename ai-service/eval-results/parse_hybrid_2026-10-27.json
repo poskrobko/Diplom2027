@@ -1,0 +1,419 @@
+{
+  "operation": "parse_profile",
+  "mode": "hybrid",
+  "date": "2026-10-27",
+  "provider": "ollama",
+  "model": "qwen3:4b",
+  "prompt_version": "parse_profile@1",
+  "cases": 25,
+  "fields": [
+    "month",
+    "nights",
+    "adults",
+    "children",
+    "budget_usd",
+    "visa_free_only",
+    "max_flight_hours",
+    "preferred_climate",
+    "min_stars",
+    "categories",
+    "amenities",
+    "weights_high"
+  ],
+  "field_accuracy": {
+    "month": 1.0,
+    "nights": 1.0,
+    "adults": 0.88,
+    "children": 1.0,
+    "budget_usd": 1.0,
+    "visa_free_only": 1.0,
+    "max_flight_hours": 1.0,
+    "preferred_climate": 1.0,
+    "min_stars": 1.0,
+    "categories": 0.68,
+    "amenities": 0.96,
+    "weights_high": 0.84
+  },
+  "overall_accuracy": 0.947,
+  "exact_cases": 0.6,
+  "hallucination_rate": 0.014,
+  "latency_ms": {
+    "mean": 10566,
+    "median": 9948,
+    "p95": 13982,
+    "max": 16520
+  },
+  "llm_fallbacks": 0,
+  "details": [
+    {
+      "id": "p01",
+      "text": "Хочу в мае на море с ребёнком, до 2000 долларов, без визы",
+      "mode": "llm",
+      "latency_ms": 10055,
+      "correct_fields": 12,
+      "errors": {},
+      "meta_error": null
+    },
+    {
+      "id": "p02",
+      "text": "Вдвоём с женой на неделю в сентябре, хотим музеи и старинную архитектуру, недорого",
+      "mode": "llm",
+      "latency_ms": 9948,
+      "correct_fields": 12,
+      "errors": {},
+      "meta_error": null
+    },
+    {
+      "id": "p03",
+      "text": "Летом в горы, природа, походы, чтобы было прохладно, бюджет 1500 долларов",
+      "mode": "llm",
+      "latency_ms": 9595,
+      "correct_fields": 12,
+      "errors": {},
+      "meta_error": null
+    },
+    {
+      "id": "p04",
+      "text": "Тусовки, клубы и ночная жизнь, жара, 10 дней в июле, $1200 на двоих",
+      "mode": "llm",
+      "latency_ms": 10397,
+      "correct_fields": 11,
+      "errors": {
+        "categories": {
+          "predicted": [
+            "beach",
+            "nightlife"
+          ],
+          "expected": [
+            "nightlife"
+          ]
+        }
+      },
+      "meta_error": null
+    },
+    {
+      "id": "p05",
+      "text": "Едем с двумя детьми в августе на 5 ночей, нужен отель 4 звезды с бассейном и перелёт не больше 4 часов",
+      "mode": "llm",
+      "latency_ms": 10535,
+      "correct_fields": 11,
+      "errors": {
+        "categories": {
+          "predicted": [
+            "beach",
+            "family"
+          ],
+          "expected": [
+            "family"
+          ]
+        }
+      },
+      "meta_error": null
+    },
+    {
+      "id": "p06",
+      "text": "Еду одна в октябре, без тусовок, хочу спокойно погулять, вкусно поесть и попробовать местное вино, до 1500 евро",
+      "mode": "llm",
+      "latency_ms": 10429,
+      "correct_fields": 11,
+      "errors": {
+        "categories": {
+          "predicted": [
+            "beach",
+            "food"
+          ],
+          "expected": [
+            "food"
+          ]
+        }
+      },
+      "meta_error": null
+    },
+    {
+      "id": "p07",
+      "text": "Хотим на Новый год куда-нибудь, где тепло и есть пляж, бюджет 3000 usd, без визы",
+      "mode": "llm",
+      "latency_ms": 9564,
+      "correct_fields": 11,
+      "errors": {
+        "categories": {
+          "predicted": [
+            "beach",
+            "family"
+          ],
+          "expected": [
+            "beach"
+          ]
+        }
+      },
+      "meta_error": null
+    },
+    {
+      "id": "p08",
+      "text": "Ищу недорогой отдых на море в июне, отель рядом с пляжем, завтрак включён",
+      "mode": "llm",
+      "latency_ms": 9649,
+      "correct_fields": 12,
+      "errors": {},
+      "meta_error": null
+    },
+    {
+      "id": "p09",
+      "text": "Нас четверо взрослых, хотим в марте на 8 ночей, экскурсии и история, есть шенгенская виза",
+      "mode": "llm",
+      "latency_ms": 13056,
+      "correct_fields": 12,
+      "errors": {},
+      "meta_error": null
+    },
+    {
+      "id": "p10",
+      "text": "Медовый месяц в сентябре, вдвоём, роскошный отель 5 звёзд со спа, пляж и романтика",
+      "mode": "llm",
+      "latency_ms": 12049,
+      "correct_fields": 9,
+      "errors": {
+        "categories": {
+          "predicted": [
+            "beach",
+            "family"
+          ],
+          "expected": [
+            "beach"
+          ]
+        },
+        "amenities": {
+          "predicted": [
+            "beach_access",
+            "pool",
+            "spa"
+          ],
+          "expected": [
+            "spa"
+          ]
+        },
+        "weights_high": {
+          "predicted": [
+            "beach",
+            "family_friendly",
+            "flight_time"
+          ],
+          "expected": [
+            "beach"
+          ]
+        }
+      },
+      "meta_error": null
+    },
+    {
+      "id": "p11",
+      "text": "Хочу в Европу на выходные в ноябре, посмотреть замки и соборы, лететь недолго",
+      "mode": "llm",
+      "latency_ms": 8790,
+      "correct_fields": 12,
+      "errors": {},
+      "meta_error": null
+    },
+    {
+      "id": "p12",
+      "text": "Семья с тремя детьми, нужен аквапарк и анимация, отель с семейными номерами, в июле на две недели",
+      "mode": "llm",
+      "latency_ms": 10273,
+      "correct_fields": 10,
+      "errors": {
+        "adults": {
+          "predicted": 1,
+          "expected": null
+        },
+        "categories": {
+          "predicted": [
+            "active",
+            "entertainment",
+            "family"
+          ],
+          "expected": [
+            "family",
+            "entertainment"
+          ]
+        }
+      },
+      "meta_error": null
+    },
+    {
+      "id": "p13",
+      "text": "Дайвинг и снорклинг, тёплое море, в феврале, бюджет до 2500 долларов",
+      "mode": "llm",
+      "latency_ms": 9799,
+      "correct_fields": 12,
+      "errors": {},
+      "meta_error": null
+    },
+    {
+      "id": "p14",
+      "text": "Хочется на горнолыжный курорт в январе, на 7 ночей, вдвоём",
+      "mode": "llm",
+      "latency_ms": 8496,
+      "correct_fields": 12,
+      "errors": {},
+      "meta_error": null
+    },
+    {
+      "id": "p15",
+      "text": "Не люблю жару, хочу умеренный климат, парки и музеи, апрель",
+      "mode": "llm",
+      "latency_ms": 9658,
+      "correct_fields": 10,
+      "errors": {
+        "categories": {
+          "predicted": [
+            "history",
+            "museum",
+            "nature"
+          ],
+          "expected": [
+            "nature",
+            "museum"
+          ]
+        },
+        "weights_high": {
+          "predicted": [
+            "climate_comfort",
+            "culture",
+            "gastronomy",
+            "nature"
+          ],
+          "expected": [
+            "culture",
+            "nature"
+          ]
+        }
+      },
+      "meta_error": null
+    },
+    {
+      "id": "p16",
+      "text": "Безопасное место для отдыха с пожилыми родителями, спокойно, без долгого перелёта, в мае",
+      "mode": "llm",
+      "latency_ms": 8072,
+      "correct_fields": 12,
+      "errors": {},
+      "meta_error": null
+    },
+    {
+      "id": "p17",
+      "text": "Хотим посмотреть как можно больше достопримечательностей и смотровых площадок, 6 ночей, бюджет 1800$",
+      "mode": "llm",
+      "latency_ms": 13959,
+      "correct_fields": 10,
+      "errors": {
+        "categories": {
+          "predicted": [
+            "history",
+            "nature",
+            "viewpoint"
+          ],
+          "expected": [
+            "viewpoint"
+          ]
+        },
+        "weights_high": {
+          "predicted": [],
+          "expected": [
+            "culture"
+          ]
+        }
+      },
+      "meta_error": null
+    },
+    {
+      "id": "p18",
+      "text": "Шопинг и рестораны, в декабре, на 4 дня, отель в центре города",
+      "mode": "llm",
+      "latency_ms": 13982,
+      "correct_fields": 12,
+      "errors": {},
+      "meta_error": null
+    },
+    {
+      "id": "p19",
+      "text": "Поехать бы куда-нибудь отдохнуть",
+      "mode": "llm",
+      "latency_ms": 6672,
+      "correct_fields": 12,
+      "errors": {},
+      "meta_error": null
+    },
+    {
+      "id": "p20",
+      "text": "С мужем и сыном 8 лет на море в конце августа, нужен свой пляж и Wi-Fi, до 3500 долларов",
+      "mode": "llm",
+      "latency_ms": 10794,
+      "correct_fields": 12,
+      "errors": {},
+      "meta_error": null
+    },
+    {
+      "id": "p21",
+      "text": "Осенью на 10 дней, природа, озёра и водопады, не дороже 1000 долларов на человека",
+      "mode": "llm",
+      "latency_ms": 9727,
+      "correct_fields": 11,
+      "errors": {
+        "adults": {
+          "predicted": 1,
+          "expected": null
+        }
+      },
+      "meta_error": null
+    },
+    {
+      "id": "p22",
+      "text": "Летим втроём с друзьями в июне, нужна ночная жизнь и пляжи, виза не проблема",
+      "mode": "llm",
+      "latency_ms": 9307,
+      "correct_fields": 12,
+      "errors": {},
+      "meta_error": null
+    },
+    {
+      "id": "p23",
+      "text": "Гастрономический тур весной: вино, сыры, рынки, отель не ниже 3 звёзд с завтраком",
+      "mode": "llm",
+      "latency_ms": 9699,
+      "correct_fields": 12,
+      "errors": {},
+      "meta_error": null
+    },
+    {
+      "id": "p24",
+      "text": "В следующем месяце хочу к тёплому морю на неделю, недорого, перелёт до 5 часов",
+      "mode": "llm",
+      "latency_ms": 13115,
+      "correct_fields": 10,
+      "errors": {
+        "adults": {
+          "predicted": 1,
+          "expected": null
+        },
+        "weights_high": {
+          "predicted": [],
+          "expected": [
+            "beach",
+            "trip_cost"
+          ]
+        }
+      },
+      "meta_error": null
+    },
+    {
+      "id": "p25",
+      "text": "Отдых с детьми двух и пяти лет, безвизовая страна, январь, нужен трансфер из аэропорта и детская кроватка",
+      "mode": "llm",
+      "latency_ms": 16520,
+      "correct_fields": 12,
+      "errors": {},
+      "meta_error": null
+    }
+  ],
+  "cases_file": "parse_profile_cases.json"
+}

@@ -1,0 +1,297 @@
+{
+  "operation": "parse_profile",
+  "mode": "fallback",
+  "date": "2026-10-27",
+  "provider": "ollama",
+  "model": "keyword_parser",
+  "prompt_version": null,
+  "cases": 25,
+  "fields": [
+    "month",
+    "nights",
+    "adults",
+    "children",
+    "budget_usd",
+    "visa_free_only",
+    "max_flight_hours",
+    "preferred_climate",
+    "min_stars",
+    "categories",
+    "amenities",
+    "weights_high"
+  ],
+  "field_accuracy": {
+    "month": 1.0,
+    "nights": 1.0,
+    "adults": 0.96,
+    "children": 1.0,
+    "budget_usd": 1.0,
+    "visa_free_only": 1.0,
+    "max_flight_hours": 1.0,
+    "preferred_climate": 1.0,
+    "min_stars": 1.0,
+    "categories": 0.96,
+    "amenities": 1.0,
+    "weights_high": 0.96
+  },
+  "overall_accuracy": 0.99,
+  "exact_cases": 0.88,
+  "hallucination_rate": 0.0,
+  "latency_ms": {
+    "mean": 0,
+    "median": 0,
+    "p95": 0,
+    "max": 4
+  },
+  "llm_fallbacks": 0,
+  "details": [
+    {
+      "id": "p01",
+      "text": "Хочу в мае на море с ребёнком, до 2000 долларов, без визы",
+      "mode": "fallback",
+      "latency_ms": 4,
+      "correct_fields": 12,
+      "errors": {},
+      "meta_error": "Режим резервного разбора"
+    },
+    {
+      "id": "p02",
+      "text": "Вдвоём с женой на неделю в сентябре, хотим музеи и старинную архитектуру, недорого",
+      "mode": "fallback",
+      "latency_ms": 0,
+      "correct_fields": 12,
+      "errors": {},
+      "meta_error": "Режим резервного разбора"
+    },
+    {
+      "id": "p03",
+      "text": "Летом в горы, природа, походы, чтобы было прохладно, бюджет 1500 долларов",
+      "mode": "fallback",
+      "latency_ms": 0,
+      "correct_fields": 12,
+      "errors": {},
+      "meta_error": "Режим резервного разбора"
+    },
+    {
+      "id": "p04",
+      "text": "Тусовки, клубы и ночная жизнь, жара, 10 дней в июле, $1200 на двоих",
+      "mode": "fallback",
+      "latency_ms": 0,
+      "correct_fields": 11,
+      "errors": {
+        "adults": {
+          "predicted": null,
+          "expected": 2
+        }
+      },
+      "meta_error": "Режим резервного разбора"
+    },
+    {
+      "id": "p05",
+      "text": "Едем с двумя детьми в августе на 5 ночей, нужен отель 4 звезды с бассейном и перелёт не больше 4 часов",
+      "mode": "fallback",
+      "latency_ms": 0,
+      "correct_fields": 12,
+      "errors": {},
+      "meta_error": "Режим резервного разбора"
+    },
+    {
+      "id": "p06",
+      "text": "Еду одна в октябре, без тусовок, хочу спокойно погулять, вкусно поесть и попробовать местное вино, до 1500 евро",
+      "mode": "fallback",
+      "latency_ms": 0,
+      "correct_fields": 12,
+      "errors": {},
+      "meta_error": "Режим резервного разбора"
+    },
+    {
+      "id": "p07",
+      "text": "Хотим на Новый год куда-нибудь, где тепло и есть пляж, бюджет 3000 usd, без визы",
+      "mode": "fallback",
+      "latency_ms": 0,
+      "correct_fields": 12,
+      "errors": {},
+      "meta_error": "Режим резервного разбора"
+    },
+    {
+      "id": "p08",
+      "text": "Ищу недорогой отдых на море в июне, отель рядом с пляжем, завтрак включён",
+      "mode": "fallback",
+      "latency_ms": 0,
+      "correct_fields": 12,
+      "errors": {},
+      "meta_error": "Режим резервного разбора"
+    },
+    {
+      "id": "p09",
+      "text": "Нас четверо взрослых, хотим в марте на 8 ночей, экскурсии и история, есть шенгенская виза",
+      "mode": "fallback",
+      "latency_ms": 0,
+      "correct_fields": 12,
+      "errors": {},
+      "meta_error": "Режим резервного разбора"
+    },
+    {
+      "id": "p10",
+      "text": "Медовый месяц в сентябре, вдвоём, роскошный отель 5 звёзд со спа, пляж и романтика",
+      "mode": "fallback",
+      "latency_ms": 0,
+      "correct_fields": 12,
+      "errors": {},
+      "meta_error": "Режим резервного разбора"
+    },
+    {
+      "id": "p11",
+      "text": "Хочу в Европу на выходные в ноябре, посмотреть замки и соборы, лететь недолго",
+      "mode": "fallback",
+      "latency_ms": 0,
+      "correct_fields": 11,
+      "errors": {
+        "weights_high": {
+          "predicted": [
+            "culture"
+          ],
+          "expected": [
+            "culture",
+            "flight_time"
+          ]
+        }
+      },
+      "meta_error": "Режим резервного разбора"
+    },
+    {
+      "id": "p12",
+      "text": "Семья с тремя детьми, нужен аквапарк и анимация, отель с семейными номерами, в июле на две недели",
+      "mode": "fallback",
+      "latency_ms": 0,
+      "correct_fields": 12,
+      "errors": {},
+      "meta_error": "Режим резервного разбора"
+    },
+    {
+      "id": "p13",
+      "text": "Дайвинг и снорклинг, тёплое море, в феврале, бюджет до 2500 долларов",
+      "mode": "fallback",
+      "latency_ms": 0,
+      "correct_fields": 12,
+      "errors": {},
+      "meta_error": "Режим резервного разбора"
+    },
+    {
+      "id": "p14",
+      "text": "Хочется на горнолыжный курорт в январе, на 7 ночей, вдвоём",
+      "mode": "fallback",
+      "latency_ms": 0,
+      "correct_fields": 11,
+      "errors": {
+        "categories": {
+          "predicted": [],
+          "expected": [
+            "active"
+          ]
+        }
+      },
+      "meta_error": "Режим резервного разбора"
+    },
+    {
+      "id": "p15",
+      "text": "Не люблю жару, хочу умеренный климат, парки и музеи, апрель",
+      "mode": "fallback",
+      "latency_ms": 0,
+      "correct_fields": 12,
+      "errors": {},
+      "meta_error": "Режим резервного разбора"
+    },
+    {
+      "id": "p16",
+      "text": "Безопасное место для отдыха с пожилыми родителями, спокойно, без долгого перелёта, в мае",
+      "mode": "fallback",
+      "latency_ms": 0,
+      "correct_fields": 12,
+      "errors": {},
+      "meta_error": "Режим резервного разбора"
+    },
+    {
+      "id": "p17",
+      "text": "Хотим посмотреть как можно больше достопримечательностей и смотровых площадок, 6 ночей, бюджет 1800$",
+      "mode": "fallback",
+      "latency_ms": 0,
+      "correct_fields": 12,
+      "errors": {},
+      "meta_error": "Режим резервного разбора"
+    },
+    {
+      "id": "p18",
+      "text": "Шопинг и рестораны, в декабре, на 4 дня, отель в центре города",
+      "mode": "fallback",
+      "latency_ms": 0,
+      "correct_fields": 12,
+      "errors": {},
+      "meta_error": "Режим резервного разбора"
+    },
+    {
+      "id": "p19",
+      "text": "Поехать бы куда-нибудь отдохнуть",
+      "mode": "fallback",
+      "latency_ms": 0,
+      "correct_fields": 12,
+      "errors": {},
+      "meta_error": "Режим резервного разбора"
+    },
+    {
+      "id": "p20",
+      "text": "С мужем и сыном 8 лет на море в конце августа, нужен свой пляж и Wi-Fi, до 3500 долларов",
+      "mode": "fallback",
+      "latency_ms": 0,
+      "correct_fields": 12,
+      "errors": {},
+      "meta_error": "Режим резервного разбора"
+    },
+    {
+      "id": "p21",
+      "text": "Осенью на 10 дней, природа, озёра и водопады, не дороже 1000 долларов на человека",
+      "mode": "fallback",
+      "latency_ms": 0,
+      "correct_fields": 12,
+      "errors": {},
+      "meta_error": "Режим резервного разбора"
+    },
+    {
+      "id": "p22",
+      "text": "Летим втроём с друзьями в июне, нужна ночная жизнь и пляжи, виза не проблема",
+      "mode": "fallback",
+      "latency_ms": 0,
+      "correct_fields": 12,
+      "errors": {},
+      "meta_error": "Режим резервного разбора"
+    },
+    {
+      "id": "p23",
+      "text": "Гастрономический тур весной: вино, сыры, рынки, отель не ниже 3 звёзд с завтраком",
+      "mode": "fallback",
+      "latency_ms": 0,
+      "correct_fields": 12,
+      "errors": {},
+      "meta_error": "Режим резервного разбора"
+    },
+    {
+      "id": "p24",
+      "text": "В следующем месяце хочу к тёплому морю на неделю, недорого, перелёт до 5 часов",
+      "mode": "fallback",
+      "latency_ms": 0,
+      "correct_fields": 12,
+      "errors": {},
+      "meta_error": "Режим резервного разбора"
+    },
+    {
+      "id": "p25",
+      "text": "Отдых с детьми двух и пяти лет, безвизовая страна, январь, нужен трансфер из аэропорта и детская кроватка",
+      "mode": "fallback",
+      "latency_ms": 0,
+      "correct_fields": 12,
+      "errors": {},
+      "meta_error": "Режим резервного разбора"
+    }
+  ],
+  "cases_file": "parse_profile_cases.json"
+}

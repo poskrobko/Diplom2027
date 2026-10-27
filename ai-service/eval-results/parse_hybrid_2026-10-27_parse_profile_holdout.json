@@ -1,0 +1,270 @@
+{
+  "operation": "parse_profile",
+  "mode": "hybrid",
+  "date": "2026-10-27",
+  "provider": "ollama",
+  "model": "qwen3:4b",
+  "prompt_version": "parse_profile@1",
+  "cases": 15,
+  "fields": [
+    "month",
+    "nights",
+    "adults",
+    "children",
+    "budget_usd",
+    "visa_free_only",
+    "max_flight_hours",
+    "preferred_climate",
+    "min_stars",
+    "categories",
+    "amenities",
+    "weights_high"
+  ],
+  "field_accuracy": {
+    "month": 1.0,
+    "nights": 1.0,
+    "adults": 0.867,
+    "children": 0.933,
+    "budget_usd": 1.0,
+    "visa_free_only": 1.0,
+    "max_flight_hours": 1.0,
+    "preferred_climate": 1.0,
+    "min_stars": 1.0,
+    "categories": 0.667,
+    "amenities": 1.0,
+    "weights_high": 0.733
+  },
+  "overall_accuracy": 0.933,
+  "exact_cases": 0.467,
+  "hallucination_rate": 0.0,
+  "latency_ms": {
+    "mean": 9775,
+    "median": 9157,
+    "p95": 13947,
+    "max": 15675
+  },
+  "llm_fallbacks": 0,
+  "details": [
+    {
+      "id": "h01",
+      "text": "Мечтаю о солнечном отпуске у воды в июле, бюджет примерно 1800 долларов",
+      "mode": "llm",
+      "latency_ms": 8766,
+      "correct_fields": 12,
+      "errors": {},
+      "meta_error": null
+    },
+    {
+      "id": "h02",
+      "text": "Планируем поездку семьёй: я, супруга и дочка, конец декабря, хотим увидеть снег",
+      "mode": "llm",
+      "latency_ms": 7263,
+      "correct_fields": 11,
+      "errors": {
+        "categories": {
+          "predicted": [],
+          "expected": [
+            "family"
+          ]
+        }
+      },
+      "meta_error": null
+    },
+    {
+      "id": "h03",
+      "text": "Нужен недельный тур в Грузию в октябре на двоих, винные дегустации и горы",
+      "mode": "llm",
+      "latency_ms": 13427,
+      "correct_fields": 11,
+      "errors": {
+        "weights_high": {
+          "predicted": [],
+          "expected": [
+            "gastronomy",
+            "nature"
+          ]
+        }
+      },
+      "meta_error": null
+    },
+    {
+      "id": "h04",
+      "text": "Хочу отдохнуть от города: тишина, лес, речка, никаких толп. Август, 12 ночей",
+      "mode": "llm",
+      "latency_ms": 9297,
+      "correct_fields": 12,
+      "errors": {},
+      "meta_error": null
+    },
+    {
+      "id": "h05",
+      "text": "Бабушка и двое внуков, едем в июне, чтобы недорого и без визы",
+      "mode": "llm",
+      "latency_ms": 8202,
+      "correct_fields": 9,
+      "errors": {
+        "children": {
+          "predicted": null,
+          "expected": 2
+        },
+        "categories": {
+          "predicted": [],
+          "expected": [
+            "family"
+          ]
+        },
+        "weights_high": {
+          "predicted": [],
+          "expected": [
+            "trip_cost",
+            "family_friendly"
+          ]
+        }
+      },
+      "meta_error": null
+    },
+    {
+      "id": "h06",
+      "text": "Отпуск в апреле на 9 дней, интересует архитектура модерна и галереи современного искусства",
+      "mode": "llm",
+      "latency_ms": 13947,
+      "correct_fields": 11,
+      "errors": {
+        "weights_high": {
+          "predicted": [],
+          "expected": [
+            "culture"
+          ]
+        }
+      },
+      "meta_error": null
+    },
+    {
+      "id": "h07",
+      "text": "Студенты, нас пятеро, хотим веселиться всю ночь, бюджет у каждого 600$",
+      "mode": "llm",
+      "latency_ms": 6906,
+      "correct_fields": 9,
+      "errors": {
+        "adults": {
+          "predicted": null,
+          "expected": 5
+        },
+        "categories": {
+          "predicted": [],
+          "expected": [
+            "nightlife"
+          ]
+        },
+        "weights_high": {
+          "predicted": [
+            "trip_cost"
+          ],
+          "expected": [
+            "nightlife"
+          ]
+        }
+      },
+      "meta_error": null
+    },
+    {
+      "id": "h08",
+      "text": "Зимой хочется погреться: пляж, +30, всё включено, перелёт не дольше 6 часов",
+      "mode": "llm",
+      "latency_ms": 10590,
+      "correct_fields": 12,
+      "errors": {},
+      "meta_error": null
+    },
+    {
+      "id": "h09",
+      "text": "Хотим на майские праздники в Стамбул: мечети, базары и вид на Босфор",
+      "mode": "llm",
+      "latency_ms": 7140,
+      "correct_fields": 11,
+      "errors": {
+        "categories": {
+          "predicted": [
+            "religion"
+          ],
+          "expected": [
+            "religion",
+            "shopping",
+            "viewpoint"
+          ]
+        }
+      },
+      "meta_error": null
+    },
+    {
+      "id": "h10",
+      "text": "Едем вдвоём на 3 ночи, куда-нибудь недалеко от Минска, гастрономия и прогулки",
+      "mode": "llm",
+      "latency_ms": 9243,
+      "correct_fields": 12,
+      "errors": {},
+      "meta_error": null
+    },
+    {
+      "id": "h11",
+      "text": "Подбери что-нибудь на две недели в сентябре для пары пенсионеров, важны безопасность и хорошая медицина",
+      "mode": "llm",
+      "latency_ms": 8590,
+      "correct_fields": 12,
+      "errors": {},
+      "meta_error": null
+    },
+    {
+      "id": "h12",
+      "text": "Сёрфинг, океан, ноябрь, до 2,5 тыс. долларов",
+      "mode": "llm",
+      "latency_ms": 8174,
+      "correct_fields": 12,
+      "errors": {},
+      "meta_error": null
+    },
+    {
+      "id": "h13",
+      "text": "Без детей, только взрослые, отель минимум 4 звезды, спа и бассейн, в марте",
+      "mode": "llm",
+      "latency_ms": 15675,
+      "correct_fields": 11,
+      "errors": {
+        "adults": {
+          "predicted": 1,
+          "expected": null
+        }
+      },
+      "meta_error": null
+    },
+    {
+      "id": "h14",
+      "text": "Хочу туда, где можно покататься на лыжах и потом попариться в сауне, февраль, 6 ночей",
+      "mode": "llm",
+      "latency_ms": 10252,
+      "correct_fields": 11,
+      "errors": {
+        "categories": {
+          "predicted": [
+            "active",
+            "religion"
+          ],
+          "expected": [
+            "active"
+          ]
+        }
+      },
+      "meta_error": null
+    },
+    {
+      "id": "h15",
+      "text": "Летим с малышом 2 лет, нужен короткий перелёт, тёплое море и детское меню, июль",
+      "mode": "llm",
+      "latency_ms": 9157,
+      "correct_fields": 12,
+      "errors": {},
+      "meta_error": null
+    }
+  ],
+  "cases_file": "parse_profile_holdout.json"
+}
