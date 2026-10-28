@@ -1,45 +1,140 @@
 @startuml 3-9-er-diplomnaja-vetka
-' ER-диаграмма, лист 4: дипломная ветка миграций (ПРОЕКТ; состав таблиц — 02-db-schema.md §6, поля предварительные)
+' ER-диаграмма, лист 4: дипломная ветка миграций (backend/migrations/versions/diploma/dp0002_diploma_tables.py)
 !include ../../common/er.iuml
 skinparam class {
   BackgroundColor<<new>> #F5DD61
 }
 
+entity preference_profiles {
+  * id : bigint <<PK>>
+  --
+  (лист 1)
+  * weight_mode : text {direct, ahp} — новая колонка
+}
+entity profile_ahp_comparisons <<new>> {
+  * profile_id : bigint <<PK, FK>>
+  * matrix_code : text <<PK>>
+  * row_code : text <<PK>>
+  * col_code : text <<PK>>
+  --
+  * value : numeric(8,5) 1/9…9
+}
+entity profile_ahp_results <<new>> {
+  * profile_id : bigint <<PK, FK>>
+  * matrix_code : text <<PK>>
+  * item_code : text <<PK>>
+  --
+  * weight : numeric(8,6) 0…1
+}
+entity profile_ahp_status <<new>> {
+  * profile_id : bigint <<PK, FK>>
+  --
+  * cr_max : numeric(6,4)
+  * consistent : boolean
+  * matrices : jsonb
+  * updated_at : timestamptz
+}
 entity profile_versions <<new>> {
   * id : bigint <<PK>>
   --
   * profile_id : bigint <<FK>>
-  * version : smallint, UQ (profile_id, version)
+  * version_no : integer > 0, UQ (profile_id, version_no)
+  * reason : text {create, edit, learning, restore}
   * snapshot : jsonb
-  * reason : text {manual, learning}
   * created_at : timestamptz
 }
-entity pairwise_comparisons <<new>> {
-  * profile_id : bigint <<PK, FK>>
-  * criterion_a_id : bigint <<PK, FK>>
-  * criterion_b_id : bigint <<PK, FK>>
-  --
-  * value : numeric(5,3) 1/9 … 9 (шкала Саати)
-  * updated_at : timestamptz
-}
-entity selection_ratings <<new>> {
+entity recommendation_runs {
   * id : bigint <<PK>>
   --
-  * selection_id : bigint <<FK>>
-  * overall : smallint 1–5
-  city_rating, hotel_rating : smallint 1–5
-  comment_enc : bytea (AES-256-GCM)
+  (лист 3)
+}
+entity run_method_results <<new>> {
+  * run_id : bigint <<PK, FK>>
+  * method : text <<PK>> {topsis, saw, vikor}
+  * city_id : bigint <<PK, FK>>
+  --
+  * rank : smallint
+  * score : numeric(6,4)
+}
+entity run_method_criteria <<new>> {
+  * run_id, method, city_id <<PK, FK>>
+  * criterion_id : bigint <<PK, FK>>
+  --
+  * normalized_value : numeric(10,6)
+  * contribution : numeric(8,6)
+}
+entity run_consensus <<new>> {
+  * run_id : bigint <<PK, FK>>
+  * city_id : bigint <<PK, FK>>
+  --
+  * rank : smallint
+  * borda : smallint
+}
+entity run_agreement <<new>> {
+  * run_id : bigint <<PK, FK>>
+  --
+  * same_leader : boolean
+  * kendall_w : numeric(5,4) 0…1
+  vikor_c1, vikor_c2 : boolean
+}
+entity run_matrix <<new>> {
+  * run_id : bigint <<PK, FK>>
+  --
+  * matrix : jsonb
+}
+entity run_sensitivity <<new>> {
+  * run_id : bigint <<PK, FK>>
+  * method : text <<PK>>
+  --
+  * result : jsonb
   * created_at : timestamptz
+}
+entity run_explanations <<new>> {
+  * run_id : bigint <<PK, FK>>
+  --
+  * text : text
+  * mode : text {llm, template}
+  model : text
+  * created_at : timestamptz
+}
+entity selections {
+  * id : bigint <<PK>>
+  --
+  (лист 3)
+}
+entity selection_ratings <<new>> {
+  * selection_id : bigint <<PK, FK>>
+  --
+  * rating : smallint 1–5
+  comment : text
+  * created_at : timestamptz
+}
+entity selection_rating_criteria <<new>> {
+  * selection_id : bigint <<PK, FK>>
+  * criterion_id : bigint <<PK, FK>>
+  --
+  * sentiment : text {liked, disliked}
+}
+entity selection_route_items <<new>> {
+  * selection_id : bigint <<PK, FK>>
+  * day_no : smallint <<PK>> 1–14
+  * position : smallint <<PK>> ≥ 1
+  --
+  * attraction_id : bigint <<FK>>
+  * arrive_time, depart_time : time
+  * travel_min : smallint ≥ 0
 }
 entity kb_import_jobs <<new>> {
   * id : bigint <<PK>>
   --
-  * user_id : bigint <<FK>>
+  * entity : text {cities, hotels, attractions, climate}
   * file_name : text
-  * object_type : text {countries, cities, hotels, attractions}
-  * status : text {validated, applied, failed}
-  * rows_total, rows_created, rows_updated : integer
+  * status : text {validated, imported, failed}
+  * total, created, updated, skipped : integer
+  payload : jsonb
+  created_by : bigint <<FK>>, SET NULL
   * created_at : timestamptz
+  committed_at : timestamptz
 }
 entity kb_import_errors <<new>> {
   * job_id : bigint <<PK, FK>>
@@ -48,59 +143,53 @@ entity kb_import_errors <<new>> {
   --
   * message : text
 }
-entity route_days <<new>> {
-  * id : bigint <<PK>>
-  --
-  * selection_id : bigint <<FK>>
-  * day_no : smallint, UQ (selection_id, day_no)
-  total_minutes : integer
-  distance_km : numeric(6,2)
-}
-entity route_items <<new>> {
-  * route_day_id : bigint <<PK, FK>>
-  * position : smallint <<PK>>
-  --
-  * attraction_id : bigint <<FK>>
-  start_time : time
-  travel_min : smallint
-}
-entity preference_profiles {
-  * id : bigint <<PK>>
-  --
-  (лист 1)
-}
 entity criteria {
   * id : bigint <<PK>>
   --
   (лист 2)
 }
-entity selections {
+entity cities {
   * id : bigint <<PK>>
   --
-  (лист 3)
-}
-entity users {
-  * id : bigint <<PK>>
-  --
-  (лист 1)
+  (лист 2)
 }
 entity attractions {
   * id : bigint <<PK>>
   --
   (лист 2)
 }
+entity users {
+  * id : bigint <<PK>>
+  --
+  (лист 1)
+}
 
+preference_profiles ||--o{ profile_ahp_comparisons
+preference_profiles ||--o{ profile_ahp_results
+preference_profiles ||--o| profile_ahp_status
 preference_profiles ||--o{ profile_versions
-preference_profiles ||--o{ pairwise_comparisons
-pairwise_comparisons }o--|| criteria
-selections ||--o{ selection_ratings
-selections ||--o{ route_days
-route_days ||--o{ route_items
-route_items }o--|| attractions
-users ||--o{ kb_import_jobs
+recommendation_runs ||--o{ run_method_results
+run_method_results ||--o{ run_method_criteria
+run_method_criteria }o--|| criteria
+run_method_results }o--|| cities
+recommendation_runs ||--o{ run_consensus
+run_consensus }o--|| cities
+recommendation_runs ||--o| run_agreement
+recommendation_runs ||--o| run_matrix
+recommendation_runs ||--o{ run_sensitivity
+recommendation_runs ||--o| run_explanations
+selections ||--o| selection_ratings
+selection_ratings ||--o{ selection_rating_criteria
+selection_rating_criteria }o--|| criteria
+selections ||--o{ selection_route_items
+selection_route_items }o--|| attractions
+users |o--o{ kb_import_jobs
 kb_import_jobs ||--o{ kb_import_errors
+profile_ahp_results -[hidden]down-> selections
+profile_ahp_status -[hidden]down-> users
+run_method_criteria -[hidden]down-> selections
 
 legend right
-  <back:#F5DD61>      </back>  Таблицы дипломной ветки миграций (проект)
+  <back:#F5DD61>      </back>  Добавлено в дипломе: таблицы ветки миграций diploma (dp0002)
 endlegend
 @enduml

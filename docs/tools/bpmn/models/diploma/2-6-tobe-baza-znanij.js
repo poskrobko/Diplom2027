@@ -30,7 +30,7 @@ module.exports = {
         { id: 'A1', type: 'service', name: 'Построить вектор текста моделью bge-m3', lane: 'L_AI', col: 12 },
         { id: 'S4', type: 'service', name: 'Сохранить вектор и хеш исходного текста', lane: 'L_S', col: 13, row: 1 },
         { id: 'G4', type: 'xor', lane: 'L_S', col: 14 },
-        { id: 'S6', type: 'service', name: 'Пересчитать показатели полноты базы знаний', lane: 'L_S', col: 15, hl: true },
+        { id: 'S6', type: 'service', name: 'Рассчитать полноту базы знаний (8 проверок)', lane: 'L_S', col: 15, hl: true },
         { id: 'E1', type: 'end', name: 'Сведения обновлены', lane: 'L_S', col: 16 },
       ],
       flows: [

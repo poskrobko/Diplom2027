@@ -1,5 +1,5 @@
 @startuml 3-12-navigacija
-' Схема навигации клиентской части — дипломная редакция (#F5DD61 — разделы дипломных функций, проект)
+' Схема навигации клиентской части — дипломная редакция (frontend/src/router.tsx, src/features/registry.tsx, slots.tsx)
 !include ../../common/style.iuml
 skinparam nodesep 45
 skinparam ranksep 60
@@ -9,35 +9,27 @@ skinparam rectangle {
 
 package "Доступно всем" as P1 {
   rectangle "Главная\n/" as home
-  rectangle "Каталог: страны\n/catalog" as cat
-  rectangle "Карта каталога\n(catalog_map)" as map #F5DD61
+  rectangle "Каталог: страны\n/catalog\n+ карта городов (catalog_map)" as cat #F5DD61
   rectangle "Страна\n/catalog/countries/:id" as country
-  rectangle "Город\n/catalog/cities/:id" as city
+  rectangle "Город\n/catalog/cities/:id\n+ карта объектов (catalog_map)" as city #F5DD61
 }
 package "Гость" as P2 {
   rectangle "Вход\n/login" as login
   rectangle "Регистрация\n/register" as reg
 }
 package "Турист и выше" as P3 {
-  rectangle "Мои профили и история\n(multi_profiles)" as profs #F5DD61
-  rectangle "Мастер предпочтений  /preferences\n1 Своими словами · 2 Ограничения · 3 Важность\n4 Интересы · 5 Отель" as pref
-  rectangle "Попарные сравнения\nкритериев (ahp)" as ahp #F5DD61
-  rectangle "Результаты подбора\n/results/:runId" as res
-  rectangle "Выбор метода и сводный\nрейтинг (saw, vikor)" as methods #F5DD61
-  rectangle "Анализ чувствительности\n(sensitivity)" as sens #F5DD61
+  rectangle "Мои профили  /profiles\nверсии, восстановление, копия\n(multi_profiles)" as profs #F5DD61
+  rectangle "Мастер предпочтений  /preferences/:id\nшаг «Важность»: оценки 0–5\nили попарные сравнения МАИ (ahp)" as pref #F5DD61
+  rectangle "Результаты подбора  /results/:runId\nвкладки TOPSIS / SAW / VIKOR / сводный рейтинг,\nобоснование LLM (saw, vikor, ai_explanation)" as res #F5DD61
+  rectangle "Чувствительность и «что если»\n/results/:runId/sensitivity (sensitivity)" as sens #F5DD61
   rectangle "История подборов\n/results" as hist
-  rectangle "Подбор в городе\n/results/:runId/cities/:cityId" as pick
-  rectangle "Карточка подборки\n/selections/:id" as sel
-  rectangle "Маршрут по дням\n(route)" as route #F5DD61
-  rectangle "Оценка подборки\n(profile_learning)" as rate #F5DD61
+  rectangle "Подбор в городе  /results/:runId/cities/:cityId\nвкладка «Маршрут» с картой (route)" as pick #F5DD61
+  rectangle "Карточка подборки  /selections/:id\nмаршрут, оценка подборки (profile_learning)" as sel #F5DD61
   rectangle "Мои подборки\n/selections" as sels
-  rectangle "Сравнение 2–3 подборок\n(selection_compare)" as cmp #F5DD61
+  rectangle "Сравнение подборок\n/selections/compare (selection_compare)" as cmp #F5DD61
 }
 package "Эксперт и выше" as P4 {
-  rectangle "База знаний  /kb" as kb
-  rectangle "Импорт CSV/JSON\n(kb_import)" as imp #F5DD61
-  rectangle "Поиск в OpenStreetMap\n(osm_lookup)" as osm #F5DD61
-  rectangle "Полнота базы знаний\n(kb_completeness)" as compl #F5DD61
+  rectangle "База знаний  /kb\nвкладки «Импорт» (kb_import), «Полнота» (kb_completeness),\n«Найти в OpenStreetMap» в формах (osm_lookup)" as kb #F5DD61
 }
 package "Администратор" as P5 {
   rectangle "Администрирование  /admin" as adm
@@ -45,31 +37,24 @@ package "Администратор" as P5 {
 
 home -right-> cat : «Каталог»
 cat -right-> country
-cat -down-> map
 country -right-> city
 home -down-> login : «Вход»
 login -right-> reg : «Регистрация»
-home -down-> pref : «Подобрать поездку»
+home -down-> profs : «Мои профили»
+profs -right-> pref : «Изменить»
 city -down-> pref : «Подобрать поездку»
-profs -right-> pref
-pref -right-> ahp : «Уточнить веса»
+profs -down-> res : «Подобрать»
 pref -down-> res : «Сохранить и подобрать»
-res -left-> methods
-res -right-> sens
+res -right-> sens : «Анализ чувствительности»
 hist -right-> res
 res -down-> pick : «Подобрать отель и места»
-pick -down-> sel : «Сохранить подборку»
-sel -right-> route
-sel -left-> rate
+pick -down-> sel : «Сохранить подборку с маршрутом»
 sels -right-> sel
-sels -down-> cmp
-kb -right-> imp
-kb -down-> osm
-kb -down-> compl
+sels -down-> cmp : выбор 2–3 подборок
 P3 -[hidden]down-> P4
 P4 -[hidden]right-> P5
 
 legend bottom left
-  <back:#F5DD61>      </back>  Добавлено в дипломе: разделы появляются при включённых флагах из GET /api/config
+  <back:#F5DD61>      </back>  Добавлено в дипломе: разделы и вкладки, включаемые флагами из GET /api/config
 endlegend
 @enduml

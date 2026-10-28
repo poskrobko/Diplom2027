@@ -5,7 +5,8 @@ skinparam nodesep 40
 skinparam ranksep 60
 left to right direction
 
-cloud "OpenStreetMap\n(поиск объектов, тайлы карты)" as osm #F5DD61
+cloud "Nominatim\nnominatim.openstreetmap.org" as osm #F5DD61
+cloud "Тайлы OpenStreetMap\ntile.openstreetmap.org" as tiles #F5DD61
 
 node "Рабочая станция пользователя" as client {
   component "Веб-браузер" as browser
@@ -44,8 +45,8 @@ back --> pg : TCP, scram-sha-256\nроль tour_app
 ai --> ol : HTTP /api/chat,\n/api/embed
 back ..> bk : pg_dump → AES-256-GCM
 pg -- pgdata
-back ..> osm #B08800 : HTTPS, поиск объекта
-browser ..> osm #B08800 : HTTPS, тайлы карты
+back ..> osm #B08800 : HTTPS /search, 1 запрос/с,\nкэш 24 ч, тайм-аут 10 с
+browser ..> tiles #B08800 : HTTPS, тайлы Leaflet\n(разрешены CSP Caddy)
 
 note as N1
   Все серверные процессы слушают только 127.0.0.1;

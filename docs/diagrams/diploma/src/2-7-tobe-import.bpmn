@@ -34,7 +34,7 @@
       <bpmn:incoming>Flow_G2_T1</bpmn:incoming>
       <bpmn:outgoing>Flow_T1_S2</bpmn:outgoing>
     </bpmn:userTask>
-    <bpmn:serviceTask id="S2" name="Разобрать файл и проверить записи по правилам валидации">
+    <bpmn:serviceTask id="S2" name="Проверить записи, сохранить задание и протокол ошибок">
       <bpmn:incoming>Flow_T1_S2</bpmn:incoming>
       <bpmn:outgoing>Flow_S2_G1</bpmn:outgoing>
     </bpmn:serviceTask>
@@ -61,11 +61,11 @@
       <bpmn:incoming>Flow_G3_S3</bpmn:incoming>
       <bpmn:outgoing>Flow_S3_S4</bpmn:outgoing>
     </bpmn:serviceTask>
-    <bpmn:serviceTask id="S4" name="Сохранить задание импорта и протокол">
+    <bpmn:serviceTask id="S4" name="Отметить задание выполненным">
       <bpmn:incoming>Flow_S3_S4</bpmn:incoming>
       <bpmn:outgoing>Flow_S4_A1</bpmn:outgoing>
     </bpmn:serviceTask>
-    <bpmn:serviceTask id="A1" name="Построить векторы новых и изменённых достопримечательностей">
+    <bpmn:serviceTask id="A1" name="Построить векторы новых и изменённых достопримечательностей (в фоне)">
       <bpmn:incoming>Flow_S4_A1</bpmn:incoming>
       <bpmn:outgoing>Flow_A1_S5</bpmn:outgoing>
     </bpmn:serviceTask>
@@ -117,7 +117,7 @@
         <dc:Bounds x="196" y="89" width="140" height="114" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="S2_di" bpmnElement="S2" bioc:fill="#F5DD61" bioc:stroke="#000000" color:background-color="#F5DD61" color:border-color="#000000">
-        <dc:Bounds x="390" y="249" width="140" height="114" />
+        <dc:Bounds x="390" y="241" width="140" height="131" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="G1_di" bpmnElement="G1" bioc:fill="#F5DD61" bioc:stroke="#000000" color:background-color="#F5DD61" color:border-color="#000000">
         <dc:Bounds x="629" y="281" width="50" height="50" />
@@ -137,10 +137,10 @@
         <dc:Bounds x="986" y="232" width="140" height="148" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="S4_di" bpmnElement="S4" bioc:fill="#F5DD61" bioc:stroke="#000000" color:background-color="#F5DD61" color:border-color="#000000">
-        <dc:Bounds x="1180" y="258" width="140" height="97" />
+        <dc:Bounds x="1180" y="266" width="140" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="A1_di" bpmnElement="A1" bioc:fill="#F5DD61" bioc:stroke="#000000" color:background-color="#F5DD61" color:border-color="#000000">
-        <dc:Bounds x="1374" y="418" width="180" height="97" />
+        <dc:Bounds x="1374" y="409" width="180" height="114" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="S5_di" bpmnElement="S5" bioc:fill="#F5DD61" bioc:stroke="#000000" color:background-color="#F5DD61" color:border-color="#000000">
         <dc:Bounds x="1608" y="266" width="140" height="80" />
@@ -159,11 +159,11 @@
       <bpmndi:BPMNEdge id="Flow_T1_S2_di" bpmnElement="Flow_T1_S2">
         <di:waypoint x="336" y="146" />
         <di:waypoint x="363" y="146" />
-        <di:waypoint x="363" y="306" />
-        <di:waypoint x="390" y="306" />
+        <di:waypoint x="363" y="307" />
+        <di:waypoint x="390" y="307" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_S2_G1_di" bpmnElement="Flow_S2_G1">
-        <di:waypoint x="530" y="306" />
+        <di:waypoint x="530" y="307" />
         <di:waypoint x="629" y="306" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_G1_T2_di" bpmnElement="Flow_G1_T2">
@@ -199,17 +199,17 @@
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_S3_S4_di" bpmnElement="Flow_S3_S4">
         <di:waypoint x="1126" y="306" />
-        <di:waypoint x="1180" y="307" />
+        <di:waypoint x="1180" y="306" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_S4_A1_di" bpmnElement="Flow_S4_A1">
-        <di:waypoint x="1320" y="307" />
-        <di:waypoint x="1347" y="307" />
-        <di:waypoint x="1347" y="467" />
-        <di:waypoint x="1374" y="467" />
+        <di:waypoint x="1320" y="306" />
+        <di:waypoint x="1347" y="306" />
+        <di:waypoint x="1347" y="466" />
+        <di:waypoint x="1374" y="466" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_A1_S5_di" bpmnElement="Flow_A1_S5">
-        <di:waypoint x="1554" y="467" />
-        <di:waypoint x="1581" y="467" />
+        <di:waypoint x="1554" y="466" />
+        <di:waypoint x="1581" y="466" />
         <di:waypoint x="1581" y="306" />
         <di:waypoint x="1608" y="306" />
       </bpmndi:BPMNEdge>

@@ -182,7 +182,7 @@
     <bpmn:association id="Assoc_N1" sourceRef="S2" targetRef="N1" />
     <bpmn:textAnnotation id="N2"><bpmn:text>При недоступности модели — сопоставление по ключевым словам или категориям</bpmn:text></bpmn:textAnnotation>
     <bpmn:association id="Assoc_N2" sourceRef="A1" targetRef="N2" />
-    <bpmn:textAnnotation id="N3"><bpmn:text>При недоступности модели — шаблонное обоснование</bpmn:text></bpmn:textAnnotation>
+    <bpmn:textAnnotation id="N3"><bpmn:text>Запрашивается клиентом после показа рейтинга; проверка фактов, при отказе — шаблон</bpmn:text></bpmn:textAnnotation>
     <bpmn:association id="Assoc_N3" sourceRef="A4" targetRef="N3" />
   </bpmn:process>
   <bpmndi:BPMNDiagram id="Diagram_tobe_selection_d" name="Модель TO-BE процесса «Подбор направления и формирование подборки» (дипломная редакция)">
@@ -444,11 +444,11 @@
         <di:waypoint x="848" y="830" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNShape id="N3_di" bpmnElement="N3">
-        <dc:Bounds x="1534" y="839" width="180" height="63" />
+        <dc:Bounds x="1534" y="822" width="180" height="97" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNEdge id="Assoc_N3_di" bpmnElement="Assoc_N3">
         <di:waypoint x="1624" y="779" />
-        <di:waypoint x="1624" y="839" />
+        <di:waypoint x="1624" y="822" />
       </bpmndi:BPMNEdge>
     </bpmndi:BPMNPlane>
   </bpmndi:BPMNDiagram>

@@ -113,7 +113,7 @@
       <bpmn:incoming>Flow_S4_G4</bpmn:incoming>
       <bpmn:outgoing>Flow_G4_S6</bpmn:outgoing>
     </bpmn:exclusiveGateway>
-    <bpmn:serviceTask id="S6" name="Пересчитать показатели полноты базы знаний">
+    <bpmn:serviceTask id="S6" name="Рассчитать полноту базы знаний (8 проверок)">
       <bpmn:incoming>Flow_G4_S6</bpmn:incoming>
       <bpmn:outgoing>Flow_S6_E1</bpmn:outgoing>
     </bpmn:serviceTask>

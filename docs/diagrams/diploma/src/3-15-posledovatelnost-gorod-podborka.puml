@@ -1,8 +1,8 @@
 @startuml 3-15-posledovatelnost-gorod-podborka
-' Диаграмма последовательности: подбор в городе, сохранение подборки, маршрут и оценка — дипломная редакция
+' Диаграмма последовательности: подбор в городе, маршрут, подборка, оценка и обучение профиля — дипломная редакция
 !include ../../common/style.iuml
 autonumber
-skinparam maxMessageSize 230
+skinparam maxMessageSize 240
 
 actor "Турист" as T
 participant "Клиентская часть" as C
@@ -12,33 +12,40 @@ participant "ИИ-сервис" as A
 
 T -> C : «Подобрать отель и места»
 C -> S : POST /api/recommendations/{run_id}/cities/{city_id}
-S -> D : снимок профиля, город, отели, достопримечательности
-S -> A : POST /v1/rank (критерии отеля)
-A --> S : рейтинг отелей
-S -> A : POST /v1/match/items
-A --> S : similarity
-S -> S : десять лучших мест, оценка стоимости
-S --> C : отели, места, стоимость
-T -> C : Выбрать отель и места, «Сохранить подборку»
-C -> S : POST /api/selections
-S -> D : selections, selection_attractions
-S --> C : 201 Selection
-group #F5DD61 Добавлено в дипломе
-  T -> C : «Построить маршрут по дням»
-  C -> S : POST /api/selections/{id}/route
-  S -> A : POST /v1/route {места: координаты, длительность,\nopening_hours; число дней}
-  A -> A : распределение по дням, порядок обхода\n(минимум переездов, часы работы)
-  A --> S : дни и элементы маршрута
-  S -> D : route_days, route_items
-  S --> C : маршрут
-  T -> C : Оценить подборку (1–5)
-  C -> S : POST /api/selections/{id}/rating
-  S -> D : selection_ratings
-  S -> A : расчёт корректировки весов
-  A --> S : предлагаемые веса
-  S --> C : текущие и предлагаемые веса
-  T -> C : «Принять изменения»
-  C -> S : PUT профиль
-  S -> D : новая версия в profile_versions
+S -> A : POST /v1/rank (критерии отеля), /v1/match/items
+A --> S : рейтинг отелей, близость мест
+S --> C : отели, десять мест, оценка стоимости
+group #F5DD61 Маршрут по дням (route)
+  T -> C : вкладка «Маршрут»
+  C -> S : POST /api/recommendations/{run_id}/cities/{city_id}/route\n{hotel_id, attraction_ids | null}
+  S -> D : отель (старт), места с координатами, длительностью,\nopening_hours (null — топ-20 по интересам)
+  S -> A : POST /v1/route {start, days = nights (≤ 14), day_start 09:30,\nday_minutes 480, speed_kmh 12, max_per_day 5, items}
+  A -> A : жадная вставка → 2-opt → повторная вставка → 2-opt
+  A --> S : days (arrive, depart, travel_min, wait_min),\nunscheduled (closed | no_time | no_coordinates)
+  S --> C : маршрут с названиями и координатами
+  C --> T : дни, карта с линиями по дням
 end
+T -> C : «Сохранить подборку с маршрутом»
+C -> S : POST /api/selections {run_id, city_id, hotel_id, attraction_ids, route}
+S -> D : selections, selection_attractions
+group #F5DD61 Маршрут подборки
+  S -> D : selection_route_items
+end
+S --> C : 201 Selection {route}
+group #F5DD61 Оценка подборки и обучение профиля (profile_learning)
+  T -> C : оценка 1–5, «понравилось» / «не понравилось» по критериям
+  C -> S : PUT /api/selections/{id}/rating {rating, liked, disliked, comment}
+  S -> D : selection_ratings, selection_rating_criteria
+  S -> A : POST /v1/profile/learn {weights 0–5, полезности u_j города,\nrating, liked, disliked}
+  A -> A : Δ_j = 2·((rating − 3)/2)·(u_j − ū) + отметки;\nclip(round(w_j + Δ_j), 0, 5)
+  A --> S : weights_after, changes с причинами
+  S --> C : предложение (веса не меняются)
+  T -> C : «Применить к профилю»
+  C -> S : POST /api/profiles/{id}/apply-suggestion {weights}
+  S -> D : profile_weights; profile_versions (reason = learning)
+  S --> C : обновлённый профиль
+end
+legend right
+  <back:#F5DD61>      </back>  Добавлено в дипломе
+endlegend
 @enduml

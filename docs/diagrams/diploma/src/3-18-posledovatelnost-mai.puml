@@ -1,39 +1,46 @@
 @startuml 3-18-posledovatelnost-mai
-' Диаграмма последовательности: задание весов попарными сравнениями (МАИ) с проверкой согласованности — ПРОЕКТ (диплом)
+' Диаграмма последовательности: веса попарными сравнениями (МАИ) с проверкой CR и подсказкой Харкера — дипломная редакция
 !include ../../common/style.iuml
 autonumber
-skinparam maxMessageSize 240
+skinparam maxMessageSize 250
 skinparam sequence {
   ParticipantBackgroundColor #F5DD61
   ActorBackgroundColor #F5DD61
 }
 
 actor "Турист" as T
-participant "Клиентская часть\nраздел МАИ" as C
+participant "Клиентская часть\nшаг «Важность», режим МАИ" as C
 participant "Сервер\nfeatures/ahp" as S
 database "PostgreSQL" as D
 participant "ИИ-сервис\nmethods/ahp.py" as A
 
-T -> C : «Уточнить веса попарно»
-C -> C : выбрать критерии с весом > 0 (n);\nпоказать n(n−1)/2 пар
-loop для каждой пары (i, j)
-  T -> C : оценка по шкале Саати 1/9 … 9
+T -> C : переключатель «Попарные сравнения (МАИ)»
+C -> S : GET /api/profiles/{id}/ahp
+S -> D : profile_ahp_comparisons, profile_ahp_status
+S --> C : сохранённые сравнения или шаблон иерархии:\nгруппы cost, climate, impressions, comfort (19 сравнений),\nматрица отеля 5×5 (необязательно)
+loop по матрицам: группы, затем критерии внутри групп
+  T -> C : оценки верхнего треугольника по шкале Саати 1/9 … 9
 end
-C -> S : PUT /api/profiles/{id}/pairwise {comparisons}
-S -> S : проверка: значения шкалы, коды критериев
-S -> A : POST /v1/rank {method: ahp, matrix P}
-A -> A : P·w = λmax·w (собственный вектор),\nCI = (λmax − n)/(n − 1), CR = CI / RI(n)
-A --> S : веса w, λmax, CI, CR, наиболее\nпротиворечивые пары
-alt CR ≤ 0,1
-  S -> D : pairwise_comparisons;\nверсия профиля в profile_versions
-  S -> S : перевести w в веса профиля 0–5\n(пропорционально, с округлением)
-  S --> C : веса и CR
-  C --> T : «Сравнения согласованы», новые веса
-else CR > 0,1
-  S --> C : CR и подсказка по противоречивым парам
-  C --> T : предложение пересмотреть сравнения
+C -> S : PUT /api/profiles/{id}/ahp {matrices}
+S -> A : POST /v1/ahp/weights {matrices, hierarchy}
+A -> A : степенной метод (до 1e-9, ≤ 1000 итераций): w, λmax;\nCI = (λmax − n)/(n − 1), CR = CI / RI(n)
+alt CR > 0,10
+  A -> A : пара (i, j) с наибольшим |ln a_ij − ln(w_i/w_j)|;\nрекомендуемое значение — по весам без этой пары (Харкер),\nближайшее по шкале Саати
+end
+A -> A : глобальный вес = вес группы × локальный вес
+A --> S : weights, λmax, CI, CR, consistent, suggestion,\nglobal_weights
+S -> D : profile_ahp_comparisons, profile_ahp_results,\nprofile_ahp_status (cr_max, consistent, matrices)
+S --> C : результат с названиями
+alt все матрицы согласованы
+  C --> T : CR по каждой матрице, глобальные веса (диаграмма)
+  T -> C : применить веса МАИ к профилю
+  C -> S : PUT /api/profiles/{id}/weight-mode {mode: ahp}
+  S -> D : preference_profiles.weight_mode = ahp
+else есть несогласованная матрица
+  C --> T : подсветка пары, «Исправить на рекомендуемое»
+  note right of S : подбор с weight_mode = ahp\nотклоняется: 400 ahp_inconsistent
 end
 legend right
-  <back:#F5DD61>      </back>  Добавлено в дипломе: вся диаграмма — проект функции ahp
+  <back:#F5DD61>      </back>  Добавлено в дипломе: функция ahp
 endlegend
 @enduml

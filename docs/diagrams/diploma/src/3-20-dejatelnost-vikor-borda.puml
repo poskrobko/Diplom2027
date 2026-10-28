@@ -1,5 +1,5 @@
 @startuml 3-20-dejatelnost-vikor-borda
-' Диаграмма деятельности: метод VIKOR и сводный рейтинг по Борда — ПРОЕКТ (диплом)
+' Диаграмма деятельности: VIKOR и сводный рейтинг по Борда (ai-service/app/methods/vikor.py, consensus.py)
 !include ../../common/style.iuml
 skinparam activity {
   BackgroundColor #F5DD61
@@ -7,33 +7,42 @@ skinparam activity {
 }
 
 start
-:Получить матрицу «альтернативы × критерии»,
-веса и направления;
-partition "VIKOR" {
-  :Найти лучшие f*_j и худшие f−_j значения критериев;
-  :Рассчитать S_i = Σ w_j (f*_j − f_ij)/(f*_j − f−_j)
-  и R_i = max_j [w_j (f*_j − f_ij)/(f*_j − f−_j)];
-  :Q_i = v (S_i − S*)/(S− − S*) + (1 − v)(R_i − R*)/(R− − R*), v = 0,5;
-  :Упорядочить по возрастанию Q_i;
-  if (Выполнены условия приемлемого преимущества
-  и стабильности решения?) then (да)
-    :Лидер VIKOR — первая альтернатива;
-  else (нет)
-    :Сформировать компромиссное множество;
+:POST /v1/rank/consensus {methods: topsis, saw, vikor,
+criteria, alternatives};
+partition "VIKOR (v = 0,5)" {
+  :f*_j, f−_j — лучшее и худшее значение критерия;
+  :d_ij = w_j (f*_j − x_ij)/(f*_j − f−_j),
+  S_i = Σ_j d_ij,  R_i = max_j d_ij;
+  :Q_i = v (S_i − S*)/(S− − S*) + (1 − v)(R_i − R*)/(R− − R*);
+  :Ранг по возрастанию Q, score_i = 1 − Q_i;
+  :DQ = 1/(m − 1),
+  C1: Q(a2) − Q(a1) ≥ DQ,
+  C2: лидер по Q лучший также по S или R;
+  if (C1 выполнено?) then (нет)
+    :Компромиссное множество:
+    все альтернативы с Q − Q(a1) < DQ;
+  else (да)
+    if (C2 выполнено?) then (нет)
+      :Компромиссное множество: a1 и a2;
+    else (да)
+      :Компромиссное множество: a1;
+    endif
   endif
+  :Вклады: score_i (w_j − d_ij)/Σ_k (w_k − d_ik);
 }
+:TOPSIS и SAW — тем же форматом ответа;
 partition "Сводный рейтинг" {
-  :Получить места альтернатив по TOPSIS, SAW и VIKOR;
-  :Начислить баллы Борда: m − место
-  (m — число альтернатив) по каждому методу;
-  :Сумма баллов; при равенстве — меньший
-  средний ранг, затем id;
-  :Отметить альтернативы с расхождением мест
-  между методами больше заданного порога;
+  :Очки Борда: m − rank по каждому методу, сумма;
+  :Порядок по сумме, при равенстве —
+  лучший ранг TOPSIS;
+  :W Кендалла — согласованность рангов методов,
+  same_leader — одинаковый ли лидер;
 }
-:Вернуть рейтинги методов и сводный рейтинг;
+:Вернуть by_method, consensus, agreement;
+:Сервер: run_method_results, run_method_criteria,
+run_consensus, run_agreement (vikor_c1, vikor_c2);
 stop
 legend right
-  <back:#F5DD61>      </back>  Добавлено в дипломе: вся диаграмма — проект функций saw и vikor
+  <back:#F5DD61>      </back>  Добавлено в дипломе: функции saw и vikor
 endlegend
 @enduml

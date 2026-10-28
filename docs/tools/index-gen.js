@@ -105,7 +105,7 @@ const SETS = {
         { n: '3.6', file: '3-6-er-polzovateli-profili', src: 'puml', cap: 'ER-диаграмма, лист 1: пользователи и профили предпочтений' },
         { n: '3.7', file: '3-7-er-spravochnik', src: 'puml', cap: 'ER-диаграмма, лист 2: справочник' },
         { n: '3.8', file: '3-8-er-podbor', src: 'puml', cap: 'ER-диаграмма, лист 3: запуски подбора, подборки и служебные таблицы' },
-        { n: '3.9', file: '3-9-er-diplomnaja-vetka', src: 'puml', cap: 'ER-диаграмма, лист 4: дипломная ветка миграций (проект)' },
+        { n: '3.9', file: '3-9-er-diplomnaja-vetka', src: 'puml', cap: 'ER-диаграмма, лист 4: дипломная ветка миграций (dp0002)' },
       ] },
       { id: 's34', title: 'Интеллектуальный компонент и интерфейс', figs: [
         { n: '3.10', file: '3-10-dejatelnost-topsis', src: 'puml', cap: 'Диаграмма деятельности алгоритма TOPSIS' },
@@ -119,14 +119,30 @@ const SETS = {
         { n: '3.16', file: '3-16-posledovatelnost-autentifikacija', src: 'puml', cap: 'Диаграмма последовательности аутентификации и ротации токена обновления' },
         { n: '3.17', file: '3-17-dejatelnost-rezervnoe-kopirovanie', src: 'puml', cap: 'Диаграмма деятельности резервного копирования и безопасной остановки СУБД' },
       ] },
-      { id: 's39', title: 'Дипломные функции (проект)', figs: [
-        { n: '3.18', file: '3-18-posledovatelnost-mai', src: 'puml', cap: 'Диаграмма последовательности задания весов попарными сравнениями (МАИ) с проверкой CR' },
-        { n: '3.19', file: '3-19-dejatelnost-chuvstvitelnost', src: 'puml', cap: 'Диаграмма деятельности анализа чувствительности рейтинга к весам' },
+      { id: 's39', title: 'Алгоритмы дипломных функций', figs: [
+        { n: '3.18', file: '3-18-posledovatelnost-mai', src: 'puml', cap: 'Диаграмма последовательности задания весов попарными сравнениями (МАИ) с проверкой CR и подсказкой Харкера' },
+        { n: '3.19', file: '3-19-dejatelnost-chuvstvitelnost', src: 'puml', cap: 'Диаграмма деятельности анализа чувствительности и «что если»' },
         { n: '3.20', file: '3-20-dejatelnost-vikor-borda', src: 'puml', cap: 'Диаграмма деятельности метода VIKOR и сводного рейтинга по Борда' },
-        { n: '3.21', file: '3-21-dejatelnost-marshrut', src: 'puml', cap: 'Диаграмма деятельности построения маршрута по дням' },
+        { n: '3.21', file: '3-21-dejatelnost-marshrut', src: 'puml', cap: 'Диаграмма деятельности построения маршрута по дням (жадная вставка + 2-opt)' },
+        { n: '3.22', file: '3-22-dejatelnost-obosnovanie', src: 'puml', cap: 'Диаграмма деятельности обоснования подбора языковой моделью с проверкой фактов' },
+        { n: '3.23', file: '3-23-posledovatelnost-import', src: 'puml', cap: 'Диаграмма последовательности импорта справочника (предпросмотр и импорт)' },
       ] },
       { id: 's41', title: 'Тестирование', figs: [
-        { n: '4.1', file: '4-1-piramida-testirovanija', src: 'svg', cap: 'Пирамида тестирования (с планом дипломных тестов)' },
+        { n: '4.1', file: '4-1-piramida-testirovanija', src: 'svg', cap: 'Пирамида тестирования дипломной редакции' },
+      ] },
+      { id: 'shots', title: 'Скриншоты рабочих окон', figs: [
+        { n: '5.1', shot: 'diploma/01-moi-profili', cap: 'Мои профили' },
+        { n: '5.2', shot: 'diploma/02-mai-sravneniya', cap: 'Попарные сравнения критериев (МАИ)' },
+        { n: '5.3', shot: 'diploma/03-rezultaty-topsis', cap: 'Результаты подбора: рейтинг TOPSIS' },
+        { n: '5.4', shot: 'diploma/04-svodnyj-rejting', cap: 'Сводный рейтинг по методам' },
+        { n: '5.5', shot: 'diploma/05-vikor', cap: 'Рейтинг VIKOR и условия компромисса' },
+        { n: '5.6', shot: 'diploma/06-chuvstvitelnost', cap: 'Анализ чувствительности и «что если»' },
+        { n: '5.7', shot: 'diploma/07-marshrut', cap: 'Маршрут по дням в подборе в городе' },
+        { n: '5.8', shot: 'diploma/08-podborka-s-marshrutom', cap: 'Карточка подборки с маршрутом' },
+        { n: '5.9', shot: 'diploma/09-sravnenie-podborok', cap: 'Сравнение подборок' },
+        { n: '5.10', shot: 'diploma/10-katalog-karta', cap: 'Каталог с картой городов' },
+        { n: '5.11', shot: 'diploma/11-bz-import', cap: 'База знаний: импорт справочника' },
+        { n: '5.12', shot: 'diploma/12-bz-polnota', cap: 'База знаний: полнота данных' },
       ] },
     ],
   },
@@ -214,7 +230,7 @@ function root() {
   const card = (key) => {
     const s = SETS[key];
     const count = s.sections.reduce((a, x) => a + x.figs.length, 0);
-    return `<a class="card" href="${key}/index.html"><b>${esc(s.title.replace('Диаграммы программного средства «ТурПодбор» — ', ''))}</b><span>${count} рисунков · ${esc(s.note)}</span></a>`;
+    return `<a class="card" href="${key}/index.html"><b>${esc(s.title.replace('Диаграммы программного средства «ТурПодбор» — ', ''))}</b><span>${count} ${((n) => (n % 10 === 1 && n % 100 !== 11) ? "рисунок" : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20)) ? "рисунка" : "рисунков")(count)} · ${esc(s.note)}</span></a>`;
   };
   return `<!doctype html>
 <html lang="ru">

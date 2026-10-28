@@ -1,0 +1,42 @@
+@startuml 3-23-posledovatelnost-import
+' Диаграмма последовательности: импорт справочника dry_run → commit (backend features/kb_import)
+!include ../../common/style.iuml
+autonumber
+skinparam maxMessageSize 240
+skinparam sequence {
+  ParticipantBackgroundColor #F5DD61
+  ActorBackgroundColor #F5DD61
+}
+
+actor "Эксперт" as E
+participant "Клиентская часть\nвкладка «Импорт»" as C
+participant "Сервер\nfeatures/kb_import" as S
+database "PostgreSQL" as D
+participant "ИИ-сервис" as A
+
+E -> C : сущность (cities, hotels, attractions, climate), файл CSV или JSON
+C -> S : POST /api/kb/import?entity=…&dry_run=true (multipart)
+S -> S : разбор CSV («;» или «,», UTF-8) или JSON формата seed;\nпроверка строк, сопоставление по естественным ключам
+S -> D : kb_import_jobs (status = validated | failed,\npayload — проверенные строки), kb_import_errors
+S --> C : {job_id, status, total, created, updated, skipped, errors}
+C --> E : предпросмотр: что будет создано и обновлено, ошибки по строкам
+alt есть ошибки и эксперт исправляет файл
+  E -> C : загрузить исправленный файл (новый dry_run)
+else импортировать корректные строки
+  E -> C : «Импортировать»
+  C -> S : POST /api/kb/import/{job_id}/commit
+  alt status = imported
+    S --> C : 409 «Этот импорт уже выполнен»
+  else нет корректных строк
+    S --> C : 400 import_failed
+  else задание проверено, есть корректные строки
+    S -> D : повторное сопоставление с текущим справочником,\nзапись строк; status = imported, committed_at
+    S --> C : итог: created, updated, skipped
+    S -> A : фон: POST /v1/embed для новых и изменённых\nдостопримечательностей
+    S -> D : attraction_embeddings
+  end
+end
+legend right
+  <back:#F5DD61>      </back>  Добавлено в дипломе: функция kb_import
+endlegend
+@enduml

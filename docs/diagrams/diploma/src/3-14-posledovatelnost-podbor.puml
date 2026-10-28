@@ -1,45 +1,71 @@
 @startuml 3-14-posledovatelnost-podbor
-' Диаграмма последовательности: подбор направлений — дипломная редакция (#F5DD61 — добавлено в дипломе, проект)
+' Диаграмма последовательности: подбор направлений — дипломная редакция (#F5DD61 — добавлено в дипломе)
 !include ../../common/style.iuml
 autonumber
-skinparam maxMessageSize 230
+skinparam maxMessageSize 240
 
 actor "Турист" as T
 participant "Клиентская часть" as C
-participant "Сервер\nrecommendation.py" as S
+participant "Сервер\nrecommendation.py,\nfeatures/*" as S
 database "PostgreSQL" as D
 participant "ИИ-сервис" as A
 participant "Ollama" as O
 
-T -> C : Выбрать профиль и методы ранжирования,\n«Подобрать поездку»
-C -> S : POST /api/recommendations {profile_id, methods}
-S -> D : профиль, веса (при МАИ — из попарных сравнений), справочник
-S -> D : города, климат, оценки, отели, достопримечательности, векторы
-S -> S : find_exclusion() для каждого города
-opt кандидаты есть и учитывается «Соответствие интересам»
+T -> C : «Подобрать» по выбранному профилю
+C -> S : POST /api/recommendations {profile_id}
+S -> D : профиль, справочник, города, векторы
+group #F5DD61 Веса МАИ (weight_mode = ahp)
+  S -> D : profile_ahp_status, profile_ahp_results
+  alt хотя бы одна матрица несогласована
+    S --> C : 400 ahp_inconsistent
+  end
+end
+S -> S : find_exclusion(), city_value(): матрица «города × критерии»
+opt учитывается «Соответствие интересам»
   S -> A : POST /v1/match/groups
   A -> O : /api/embed (bge-m3)
-  A --> S : scores, mode
+  A --> S : scores
 end
-S -> S : city_value(): матрица «города × критерии»
-S -> A : POST /v1/rank {method: topsis}
-A --> S : ranking TOPSIS
-group #F5DD61 Добавлено в дипломе
-  S -> A : POST /v1/rank {method: saw}, {method: vikor}
-  A --> S : рейтинги SAW и VIKOR (Q, S, R)
-  S -> S : сводный рейтинг по Борда
-  S -> A : POST /v1/explain {факты: лидер, вклады, исключения}
-  A -> O : /api/chat (qwen3:4b), проверка текста по фактам
-  A --> S : текст обоснования или отказ → шаблон
+group #F5DD61 Методы и сводный рейтинг (saw, vikor)
+  S -> A : POST /v1/rank/consensus {methods: topsis, saw, vikor}
+  A -> A : ранжирование каждым методом;\nБорда (m − rank), W Кендалла
+  A --> S : by_method, consensus, agreement
 end
-S -> D : запуск, исключения, результаты по методам, вклады
-S --> C : 201 {results по методам, сводный рейтинг,\nexplanation, explanation_mode: llm | template}
-C --> T : Рейтинг, разложение, сравнение методов, обоснование
-opt #F5DD61 Анализ чувствительности
-  T -> C : «Проверить устойчивость»
-  C -> S : POST /api/recommendations/{run_id}/sensitivity
-  S -> A : POST /v1/rank {method: sensitivity}
-  A --> S : пороги изменения весов, при которых меняется лидер
-  S --> C : диапазоны устойчивости
+S -> D : запуск, результаты TOPSIS, исключения
+group #F5DD61 Хранение результатов методов
+  S -> D : run_method_results, run_method_criteria,\nrun_consensus, run_agreement, run_matrix
 end
+S --> C : 201 {results (TOPSIS), methods, consensus,\nagreement, explanation (шаблон)}
+C --> T : вкладки TOPSIS / SAW / VIKOR / «Сводный рейтинг»,\nшаблонное обоснование
+group #F5DD61 Обоснование языковой моделью (асинхронно)
+  C -> S : POST /api/recommendations/{run_id}/explanation
+  alt есть в run_explanations
+    S --> C : сохранённый текст
+  else
+    S -> A : POST /v1/explain {top, excluded, important_criteria,\nconstraints, template, known_cities}
+    A -> O : /api/chat (qwen3:4b, промпт explain_v1)
+    A -> A : проверка фактов; при нарушении — повтор,\nзатем шаблон
+    A --> S : {text, mode: llm | template}
+    S -> D : run_explanations
+    S --> C : {text, mode}
+  end
+  C --> T : текст с бейджем «Сформировано языковой моделью»\nили «Шаблон»
+end
+group #F5DD61 Анализ чувствительности и «что если»
+  T -> C : «Анализ чувствительности»
+  C -> S : GET /api/recommendations/{run_id}/sensitivity?method=topsis
+  S -> D : run_sensitivity (кэш) или run_matrix
+  S -> A : POST /v1/sensitivity {criteria, alternatives, step 0,01}
+  A --> S : leader, границы low/high, margin, stability, curves
+  S -> D : run_sensitivity
+  S --> C : диаграмма «торнадо», индекс устойчивости
+  T -> C : изменить веса ползунками
+  C -> S : POST /api/recommendations/{run_id}/what-if {weights}
+  S -> A : POST /v1/rank по снимку run_matrix
+  A --> S : новый рейтинг
+  S --> C : {results}; БД не меняется
+end
+legend right
+  <back:#F5DD61>      </back>  Добавлено в дипломе
+endlegend
 @enduml

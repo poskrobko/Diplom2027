@@ -7,24 +7,25 @@ LAYOUT_TOP_DOWN()
 Person(user, "Пользователь", "Гость, турист, эксперт, администратор")
 
 Boundary(tp, "ТурПодбор, EDITION=diploma", "программная система") {
-  Container(spa, "Клиентская часть", "React 19, TypeScript, Vite, Mantine", "Курсовые страницы + дипломные разделы по флагам GET /api/config: МАИ, профили, маршрут, сравнение, импорт, карта")
+  Container(spa, "Клиентская часть", "React 19, TypeScript, Vite, Mantine", "Курсовые страницы + src/features/*: профили, МАИ, методы, чувствительность, маршрут, оценка и сравнение подборок, импорт, OSM, полнота; карты Leaflet")
   Container(caddy, "Обратный прокси", "Caddy 2, TLS internal", "HTTPS :8443, статика клиента, заголовки безопасности, /api/*")
-  Container(api, "Сервер", "Python 3.13, FastAPI, SQLAlchemy 2", "Курсовые роутеры + app/features/<flag>: ahp, multi_profiles, route, profile_learning, selection_compare, kb_import, osm_lookup, kb_completeness")
-  Container(ai, "Интеллектуальный сервис", "Python 3.13, FastAPI, NumPy", "TOPSIS + SAW, VIKOR, Борда, МАИ, анализ чувствительности, маршрут; обоснование LLM")
-  ContainerDb(db, "База данных", "PostgreSQL 17, :5544", "Базовая схема cw0001 + дипломная ветка миграций (профили, сравнения, оценки, импорт, маршруты)")
+  Container(api, "Сервер", "Python 3.13, FastAPI, SQLAlchemy 2", "Курсовые роутеры + app/features: methods, ahp, sensitivity, ai_explanation, route, profile_learning, multi_profiles, selection_compare, kb_import, osm_lookup, kb_completeness")
+  Container(ai, "Интеллектуальный сервис", "Python 3.13, FastAPI, NumPy", "TOPSIS + SAW, VIKOR, Борда, МАИ, чувствительность (methods/*); маршрут, обоснование, обучение весов (features/*)")
+  ContainerDb(db, "База данных", "PostgreSQL 17, :5544", "cw0001 + ветка diploma dp0002: МАИ, версии профилей, результаты методов, чувствительность, обоснования, оценки, маршруты, импорт")
 }
 System_Ext(ollama, "Ollama", "qwen3:4b, bge-m3; :11434")
-System_Ext(osm, "OpenStreetMap", "Поиск объектов, тайлы карты", $tags="new")
+System_Ext(osm, "Nominatim (OpenStreetMap)", "Поиск объектов", $tags="new")
+System_Ext(tiles, "Тайлы OpenStreetMap", "Подложка карт", $tags="new")
 
 Rel(user, caddy, "Работа в браузере", "HTTPS")
 Rel(caddy, spa, "Отдаёт статические файлы")
 Rel(spa, caddy, "Запросы /api/*", "HTTPS, JSON, Bearer JWT")
 Rel(caddy, api, "Проксирует /api/*", "HTTP, 127.0.0.1:8000")
 Rel(api, db, "Чтение и запись", "TCP, asyncpg, роль tour_app")
-Rel(api, ai, "rank (несколько методов), match, embed, profile/parse, explain, route", "HTTP, X-Service-Token")
+Rel(api, ai, "rank, rank/consensus, ahp/weights, sensitivity, route, explain, profile/learn, match, embed, profile/parse", "HTTP, X-Service-Token")
 Rel(ai, ollama, "/api/chat, /api/embed", "HTTP, 127.0.0.1:11434")
 Rel(api, osm, "Поиск объекта", "HTTPS", $tags="new")
-Rel(spa, osm, "Тайлы карты каталога", "HTTPS", $tags="new")
+Rel(spa, tiles, "Тайлы карт", "HTTPS", $tags="new")
 
 $DiplomaLegend()
 @enduml
