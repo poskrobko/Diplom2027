@@ -6,6 +6,7 @@ from sqlalchemy.orm import selectinload
 
 from app.ai_client import AIClient
 from app.errors import not_found, validation_failed
+from app.features import hooks
 from app.features.registry import method_name
 from app.models import Attraction, City, Hotel, RecommendationRun, Selection, SelectionAttraction, User
 from app.schemas.profiles import ProfileInput
@@ -35,7 +36,10 @@ async def _load_city(session: AsyncSession, city_id: int) -> City:
     return city
 
 
-async def create_selection(session: AsyncSession, ai: AIClient, user: User, data: SelectionInput) -> Selection:
+async def create_selection(
+    session: AsyncSession, ai: AIClient, user: User, data: SelectionInput, extra: dict | None = None
+) -> Selection:
+    """extra — исходное тело запроса (диплом: поле route с маршрутом по дням)."""
     details = await recommend_in_city(session, ai, user, data.run_id, data.city_id, strict=False)
     run = await session.get(RecommendationRun, data.run_id)
     assert run is not None
@@ -116,6 +120,7 @@ async def create_selection(session: AsyncSession, ai: AIClient, user: User, data
         for i, a in enumerate(attractions)
     ]
     session.add(selection)
+    await hooks.selection_created(session, selection, extra)
     await session.commit()
     return selection
 

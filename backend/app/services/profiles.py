@@ -9,6 +9,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
 from app.errors import AppError, not_found, validation_failed
+from app.features import hooks
 from app.features.flags import is_enabled
 from app.models import (
     Amenity,
@@ -147,24 +148,31 @@ def _apply(profile: PreferenceProfile, data: ProfileInput, maps: ReferenceMaps) 
     ]
 
 
-async def create_profile(session: AsyncSession, user: User, data: ProfileInput) -> PreferenceProfile:
+async def create_profile(
+    session: AsyncSession, user: User, data: ProfileInput, reason: str = "create"
+) -> PreferenceProfile:
     if not is_enabled("multi_profiles"):
         count = await session.scalar(
             select(func.count()).select_from(PreferenceProfile).where(PreferenceProfile.user_id == user.id)
         )
         if count:
             raise AppError(409, "profile_limit", "В этой версии доступен один профиль")
+    else:
+        await hooks.check_profile_limit(session, user)  # диплом: не более 5 профилей
     await _check_countries(session, data.constraints.excluded_country_ids)
     maps = await load_reference_maps(session)
     profile = PreferenceProfile(user_id=user.id)
     profile.weights = []
     _apply(profile, data, maps)
     session.add(profile)
+    await hooks.profile_saved(session, profile, data, reason)  # диплом: версия профиля
     await session.commit()
     return await get_user_profile(session, user, profile.id)
 
 
-async def update_profile(session: AsyncSession, user: User, profile_id: int, data: ProfileInput) -> PreferenceProfile:
+async def update_profile(
+    session: AsyncSession, user: User, profile_id: int, data: ProfileInput, reason: str = "edit"
+) -> PreferenceProfile:
     profile = await get_user_profile(session, user, profile_id)
     await _check_countries(session, data.constraints.excluded_country_ids)
     maps = await load_reference_maps(session)
@@ -172,6 +180,7 @@ async def update_profile(session: AsyncSession, user: User, profile_id: int, dat
     profile.weights, profile.interest_categories, profile.amenities, profile.excluded_countries = [], [], [], []
     await session.flush()
     _apply(profile, data, maps)
+    await hooks.profile_saved(session, profile, data, reason)
     await session.commit()
     session.expire(profile)
     return await get_user_profile(session, user, profile_id)

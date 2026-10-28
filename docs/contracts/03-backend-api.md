@@ -57,7 +57,7 @@
 |---|---|---|---|
 | GET | `/api/catalog/countries` | 🌐 | `[CountryShort]` — `{id, name, iso_code, visa_regime, visa_regime_label, cities_count}` |
 | GET | `/api/catalog/countries/{id}` | 🌐 | `Country` = CountryShort + `{currency_code, description, cities: [CityShort]}` |
-| GET | `/api/catalog/cities?country_id=&search=&page=` | 🌐 | `Page<CityShort>`; `CityShort` = `{id, name, country: {id, name}, description_short, avg_daily_cost_usd, flight_hours}` |
+| GET | `/api/catalog/cities?country_id=&search=&page=` | 🌐 | `Page<CityShort>`; `CityShort` = `{id, name, country: {id, name}, description_short, avg_daily_cost_usd, flight_hours, latitude, longitude}` (координаты добавлены для карты диплома; в курсовой — только лишние поля, поведение прежнее) |
 | GET | `/api/catalog/cities/{id}` | 🌐 | `CityDetail` (ниже) |
 | GET | `/api/catalog/hotels/{id}` | 🌐 | `Hotel` |
 | GET | `/api/catalog/attractions/{id}` | 🌐 | `Attraction` |

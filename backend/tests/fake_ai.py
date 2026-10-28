@@ -91,7 +91,9 @@ class FakeAIService:
         self.down: set[str] = set()  # пути (или "all"), для которых сервис «недоступен»
         self.embeddings_mode = "embeddings"  # или "fallback"
         self.calls: list[str] = []
+        self.requests: list[httpx.Request] = []
         self.parse_response: dict | None = None
+        self.explain_mode = "llm"  # режим ответа /v1/explain
 
     def transport(self) -> httpx.MockTransport:
         return httpx.MockTransport(self.handle)
@@ -99,6 +101,7 @@ class FakeAIService:
     def handle(self, request: httpx.Request) -> httpx.Response:
         path = request.url.path
         self.calls.append(path)
+        self.requests.append(request)
         if "all" in self.down or path in self.down:
             raise httpx.ConnectError("fake: сервис недоступен", request=request)
         if path == "/v1/health":
@@ -122,7 +125,12 @@ class FakeAIService:
             return httpx.Response(401, json={"detail": "Неверный токен", "code": "unauthorized"})
         body = json.loads(request.content or b"{}")
         if path == "/v1/rank":
-            return httpx.Response(200, json=topsis(body["criteria"], body["alternatives"]))
+            method = body.get("method", "topsis")
+            if method not in RANKERS:
+                return httpx.Response(400, json={"detail": "Метод недоступен", "code": "method_unavailable"})
+            return httpx.Response(200, json=RANKERS[method](body["criteria"], body["alternatives"]))
+        if path in DIPLOMA_HANDLERS:
+            return DIPLOMA_HANDLERS[path](self, body)
         if path == "/v1/embed":
             vectors = []
             for item in body["items"]:
@@ -205,3 +213,8 @@ class FakeAIService:
                 },
             )
         return httpx.Response(404, json={"detail": "Не найдено", "code": "not_found"})
+
+
+# --- дипломная редакция (контракт 08): эталонные реализации для фейка ---
+
+from tests.fake_ai_diploma import DIPLOMA_HANDLERS, RANKERS  # noqa: E402

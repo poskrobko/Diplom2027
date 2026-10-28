@@ -1,4 +1,10 @@
-"""Общие фикстуры: тестовая БД (TEST_DATABASE_URL), схема из миграций, фейковый ИИ-сервис, клиенты API."""
+"""Общие фикстуры: тестовые БД, схема из миграций, фейковый ИИ-сервис, клиенты API.
+
+Тесты обеих редакций запускаются одной командой `pytest`: тесты из каталога tests/diploma/
+выполняются с EDITION=diploma на отдельной базе TEST_DATABASE_URL_DIPLOMA (схема `alembic upgrade heads`),
+остальные — с EDITION=coursework на TEST_DATABASE_URL (схема `coursework@head`). Переключение
+редакции между тестами — фикстура `edition` (сброс настроек и пула соединений).
+"""
 
 import os
 import threading
@@ -14,6 +20,7 @@ _env = dotenv_values(ROOT / ".env")
 TEST_URL = os.environ.get("TEST_DATABASE_URL") or _env.get("TEST_DATABASE_URL")
 if not TEST_URL:
     raise RuntimeError("Не задан TEST_DATABASE_URL (корневой .env)")
+TEST_URL_DIPLOMA = os.environ.get("TEST_DATABASE_URL_DIPLOMA") or _env.get("TEST_DATABASE_URL_DIPLOMA")
 # Сервер в тестах работает только с тестовой БД.
 os.environ["DATABASE_URL"] = TEST_URL
 os.environ["AI_SERVICE_TOKEN"] = "test-service-token"
@@ -51,7 +58,7 @@ def _in_thread(fn) -> None:
         raise errors[0]
 
 
-def _reset_and_migrate() -> None:
+def _reset_and_migrate(url: str = TEST_URL, target: str = "coursework@head") -> None:
     import asyncio
 
     from alembic import command
@@ -60,7 +67,7 @@ def _reset_and_migrate() -> None:
     from app.cli import alembic_config
 
     async def drop_all() -> None:
-        engine = create_async_engine(TEST_URL)
+        engine = create_async_engine(url)
         async with engine.begin() as conn:
             names = (
                 (await conn.execute(text("SELECT tablename FROM pg_tables WHERE schemaname = 'public'")))
@@ -73,9 +80,9 @@ def _reset_and_migrate() -> None:
 
     asyncio.run(drop_all())
     cfg = alembic_config()
-    cfg.attributes["database_url"] = TEST_URL
+    cfg.attributes["database_url"] = url
     cfg.attributes["configure_logging"] = False
-    command.upgrade(cfg, "coursework@head")
+    command.upgrade(cfg, target)
 
 
 @pytest.fixture(scope="session", autouse=True)
@@ -83,8 +90,33 @@ def database() -> None:
     _in_thread(_reset_and_migrate)
 
 
+_active = {"edition": "coursework", "diploma_ready": False}
+
+
+def _edition_of(request: pytest.FixtureRequest) -> str:
+    return "diploma" if "diploma" in Path(str(request.node.path)).parts else "coursework"
+
+
 @pytest.fixture(autouse=True)
-async def clean_db(database) -> AsyncIterator[None]:
+async def edition(request: pytest.FixtureRequest, database) -> str:
+    """Редакция теста по каталогу; при смене — другая БД, EDITION и пул соединений."""
+    wanted = _edition_of(request)
+    if wanted == "diploma" and not _active["diploma_ready"]:
+        if not TEST_URL_DIPLOMA:
+            pytest.skip("Не задан TEST_DATABASE_URL_DIPLOMA — тесты дипломной редакции пропущены")
+        _in_thread(lambda: _reset_and_migrate(TEST_URL_DIPLOMA, "heads"))
+        _active["diploma_ready"] = True
+    if wanted != _active["edition"]:
+        os.environ["DATABASE_URL"] = TEST_URL_DIPLOMA if wanted == "diploma" else TEST_URL  # type: ignore[assignment]
+        os.environ["EDITION"] = wanted
+        get_settings.cache_clear()
+        await dispose_engine()
+        _active["edition"] = wanted
+    return wanted
+
+
+@pytest.fixture(autouse=True)
+async def clean_db(edition) -> AsyncIterator[None]:
     async with get_session_factory()() as session:
         names = (
             (

@@ -24,6 +24,9 @@ def create_app() -> FastAPI:
     async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         yield
         await app.state.ai_client.aclose()
+        osm = getattr(app.state, "osm_client", None)  # диплом: клиент OpenStreetMap (osm_lookup)
+        if osm is not None:
+            await osm.aclose()
         await dispose_engine()
 
     app = FastAPI(
@@ -47,9 +50,11 @@ def create_app() -> FastAPI:
     )
     install_error_handlers(app)
 
+    # Дипломные роутеры — раньше базовых: их пути (например, /selections/compare) не должны
+    # перехватываться шаблонами базовых маршрутов (/selections/{selection_id}). В курсовой их нет.
+    app.state.optional_features = include_optional_routers(app)
     for module in (system, auth, reference, catalog, kb, profiles, recommendations, selections, admin):
         app.include_router(module.router, prefix=API_PREFIX)
-    app.state.optional_features = include_optional_routers(app)
     return app
 
 

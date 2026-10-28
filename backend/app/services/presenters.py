@@ -42,6 +42,8 @@ def city_short(city: City) -> CityShort:
         description_short=short_text(city.description),
         avg_daily_cost_usd=float(city.avg_daily_cost_usd),
         flight_hours=float(city.flight_hours),
+        latitude=float(city.latitude),
+        longitude=float(city.longitude),
     )
 
 

@@ -11,6 +11,7 @@ from sqlalchemy.orm import selectinload
 from app.ai_client import AIClient, AIServiceError
 from app.config import get_settings
 from app.errors import AppError, not_found
+from app.features import hooks
 from app.features.registry import method_name
 from app.models import (
     Attraction,
@@ -42,7 +43,6 @@ from app.services.matrix import (
     city_value,
     display_value,
     normalized_weights,
-    rank_alternatives,
     strengths_weaknesses,
 )
 from app.services.profiles import (
@@ -181,7 +181,8 @@ async def run_recommendation(
     profile_row = await get_user_profile(session, user, profile_id)
     maps = await load_reference_maps(session)
     profile = profile_to_input(profile_row, maps)
-    weights = profile.city_weights()
+    # Диплом: при weight_mode = ahp — глобальные веса МАИ вместо оценок 0–5.
+    weights, ahp_snapshot = await hooks.resolve_city_weights(session, profile_row.id, profile.city_weights())
 
     cities = await load_city_data(session, profile)
     candidates: list[CityData] = []
@@ -217,14 +218,18 @@ async def run_recommendation(
     warnings += _missing_scores_warnings(candidates, specs)
 
     matrix = {c.id: {s.code: city_value(s.code, c, profile, interests) for s in specs} for c in candidates}
-    norm_weights, rows = await rank_alternatives(ai, METHOD, specs, matrix, user.id)
+    # Курсовая — TOPSIS; диплом с SAW/VIKOR — сводный рейтинг, основной рейтинг ответа — TOPSIS.
+    norm_weights, rows, ranking_extra = await hooks.rank_cities(ai, specs, matrix, user.id)
 
+    snapshot = make_snapshot(profile_row.id, profile)
+    if ahp_snapshot is not None:
+        snapshot["ahp"] = ahp_snapshot
     run = RecommendationRun(
         user_id=user.id,
         profile_id=profile_row.id,
         method=METHOD,
         edition=get_settings().edition,
-        profile_snapshot=make_snapshot(profile_row.id, profile),
+        profile_snapshot=snapshot,
         warnings=warnings,
     )
     run.exclusions = [RunExclusion(city_id=c.id, reason_code=code, reason_text=text) for c, code, text in exclusions]
@@ -243,6 +248,9 @@ async def run_recommendation(
         ]
         run.results.append(result)
     session.add(run)
+    await hooks.run_created(
+        session, run, specs, matrix, ranking_extra, {s.code: maps.criteria[s.code].id for s in specs}
+    )
     await session.commit()
     return await build_run_response(session, run.id)
 

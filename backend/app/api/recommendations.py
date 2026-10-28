@@ -7,6 +7,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.ai_client import AIClient, get_ai_client
 from app.api.common import Pagination, errors, pagination
 from app.db import get_session
+from app.features import hooks
 from app.models import User
 from app.schemas.common import Page
 from app.schemas.recommendations import (
@@ -39,8 +40,11 @@ async def create_run(
     ai: AIClient = Depends(get_ai_client),
 ):
     response = await run_recommendation(session, ai, user, body.profile_id)
+    extras = await hooks.run_response_extras(session, response.run_id)  # диплом: methods, consensus, …
     if not response.results:  # 0 кандидатов — 200 с пустым results (контракт 03 §7)
-        return JSONResponse(response.model_dump(mode="json"), status_code=200)
+        return JSONResponse({**response.model_dump(mode="json"), **extras}, status_code=200)
+    if extras:
+        return JSONResponse({**response.model_dump(mode="json"), **extras}, status_code=201)
     return response
 
 
@@ -57,8 +61,12 @@ async def history(
 @router.get("/{run_id}", response_model=RecommendationResponse, responses=errors(404), summary="Повтор ответа запуска")
 async def get_run(
     run_id: int, user: User = Depends(require_tourist), session: AsyncSession = Depends(get_session)
-) -> RecommendationResponse:
-    return await build_run_response(session, run_id, user)
+):
+    response = await build_run_response(session, run_id, user)
+    extras = await hooks.run_response_extras(session, run_id)
+    if extras:
+        return JSONResponse({**response.model_dump(mode="json"), **extras})
+    return response
 
 
 @router.post(

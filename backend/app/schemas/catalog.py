@@ -29,6 +29,9 @@ class CityShort(ApiModel):
     description_short: str
     avg_daily_cost_usd: float
     flight_hours: float
+    # Координаты для карты каталога (catalog_map); поля добавлены в обеих редакциях.
+    latitude: float
+    longitude: float
 
 
 class CityShortKB(CityShort):

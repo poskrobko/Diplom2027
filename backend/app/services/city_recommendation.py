@@ -9,6 +9,7 @@ from sqlalchemy.orm import selectinload
 from app.ai_client import AIClient, AIServiceError
 from app.config import get_settings
 from app.errors import AppError, not_found
+from app.features import hooks
 from app.models import Attraction, City, Criterion, Hotel, RecommendationRun, User
 from app.schemas.profiles import ProfileInput
 from app.schemas.recommendations import (
@@ -118,7 +119,8 @@ async def recommend_in_city(
     min_stars = profile.hotel.min_stars or 1
     hotels = [h for h in city.hotels if not h.is_archived and h.stars >= min_stars]
     desired = profile.hotel.amenities
-    weights = profile.hotel_weights()
+    # Диплом: веса отеля из МАИ, если матрица отеля была задана на момент подбора.
+    weights = hooks.hotel_weights_override(run.profile_snapshot) or profile.hotel_weights()
     specs = [
         CriterionSpec(c.code, c.name, c.direction, weights.get(c.code, 0), c.sort_order)
         for c in criteria

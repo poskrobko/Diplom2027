@@ -25,6 +25,13 @@ TIMEOUTS: dict[str, float] = {
     "interest_match": 60.0,
     "attraction_match": 45.0,
     "parse_profile": 75.0,
+    # Дипломная редакция (контракт 08).
+    "rank_consensus": 20.0,
+    "ahp_weights": 15.0,
+    "sensitivity": 60.0,
+    "route": 30.0,
+    "explain": 75.0,
+    "profile_learn": 15.0,
 }
 HEALTH_TIMEOUT = 3.0
 CONNECT_TIMEOUT = 3.0
@@ -79,9 +86,11 @@ class AIClient:
         criteria: list[dict[str, Any]],
         alternatives: list[dict[str, Any]],
         user_id: int | None = None,
+        journal: bool = True,
     ) -> dict[str, Any]:
+        """journal=False — без записи в ai_call_log (пересчёт «что если» не должен менять БД)."""
         payload = {"method": method, "criteria": criteria, "alternatives": alternatives}
-        return await self._post("/v1/rank", payload, "rank", user_id)
+        return await self._post("/v1/rank", payload, "rank", user_id, journal)
 
     async def embed(self, items: list[dict[str, str]], user_id: int | None = None) -> dict[str, Any]:
         return await self._post("/v1/embed", {"items": items}, "embed", user_id)
@@ -107,9 +116,41 @@ class AIClient:
         payload = {"text": text, "today": today, "criteria": criteria, "categories": categories, "amenities": amenities}
         return await self._post("/v1/profile/parse", payload, "parse_profile", user_id)
 
+    # --- операции дипломной редакции (контракт 08) ---
+
+    async def rank_consensus(
+        self,
+        methods: list[str],
+        criteria: list[dict[str, Any]],
+        alternatives: list[dict[str, Any]],
+        user_id: int | None = None,
+    ) -> dict[str, Any]:
+        payload = {"methods": methods, "criteria": criteria, "alternatives": alternatives}
+        return await self._post("/v1/rank/consensus", payload, "rank_consensus", user_id)
+
+    async def ahp_weights(
+        self, matrices: list[dict[str, Any]], hierarchy: dict[str, Any], user_id: int | None = None
+    ) -> dict[str, Any]:
+        payload = {"matrices": matrices, "hierarchy": hierarchy}
+        return await self._post("/v1/ahp/weights", payload, "ahp_weights", user_id)
+
+    async def sensitivity(self, payload: dict[str, Any], user_id: int | None = None) -> dict[str, Any]:
+        return await self._post("/v1/sensitivity", payload, "sensitivity", user_id)
+
+    async def route(self, payload: dict[str, Any], user_id: int | None = None) -> dict[str, Any]:
+        return await self._post("/v1/route", payload, "route", user_id)
+
+    async def explain(self, payload: dict[str, Any], user_id: int | None = None) -> dict[str, Any]:
+        return await self._post("/v1/explain", payload, "explain", user_id)
+
+    async def profile_learn(self, payload: dict[str, Any], user_id: int | None = None) -> dict[str, Any]:
+        return await self._post("/v1/profile/learn", payload, "profile_learn", user_id)
+
     # --- транспорт и журнал ---
 
-    async def _post(self, path: str, payload: dict[str, Any], operation: str, user_id: int | None) -> dict[str, Any]:
+    async def _post(
+        self, path: str, payload: dict[str, Any], operation: str, user_id: int | None, journal: bool = True
+    ) -> dict[str, Any]:
         timeout = httpx.Timeout(TIMEOUTS[operation], connect=CONNECT_TIMEOUT)
         started = time.monotonic()
         error: AIServiceError | None = None
@@ -134,12 +175,14 @@ class AIClient:
             except ValueError:
                 error = AIServiceError("ИИ-сервис вернул некорректный JSON", resp.status_code)
                 break
-            await self._log(
-                operation, data.get("meta") if isinstance(data, dict) else None, _elapsed_ms(started), user_id
-            )
+            if journal:
+                await self._log(
+                    operation, data.get("meta") if isinstance(data, dict) else None, _elapsed_ms(started), user_id
+                )
             return data
         assert error is not None
-        await self._log(operation, None, _elapsed_ms(started), user_id, error=str(error))
+        if journal:
+            await self._log(operation, None, _elapsed_ms(started), user_id, error=str(error))
         raise error
 
     async def _log(
