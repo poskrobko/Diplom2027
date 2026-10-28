@@ -161,4 +161,29 @@ def check_text(text: str, facts: Facts, min_sentences: int = 3, max_sentences: i
 
     if facts.leader_keys and not any(k in _all_windows(stripped, len(k)) for k in facts.leader_keys):
         problems.append("не назван лидер рейтинга")
+
+    # Города рейтинга уже прошли все жёсткие ограничения, поэтому утверждение
+    # «превышает бюджет / нужна виза / перелёт дольше лимита» о них заведомо ложно.
+    # Предложения про исключённые направления (со словами «исключ…», «не подошл…») допустимы.
+    for sentence in _SENTENCE_SPLIT_RE.split(stripped):
+        low = sentence.lower()
+        if _EXCLUDED_RE.search(low):
+            continue
+        if any(p.search(low) for p in _VIOLATION_RES):
+            problems.append(
+                "утверждается нарушение ограничения (бюджет, виза или перелёт) для города из рейтинга, "
+                "хотя все города рейтинга удовлетворяют ограничениям: «" + sentence.strip()[:120] + "»"
+            )
+            break
     return problems
+
+
+_SENTENCE_SPLIT_RE = re.compile(r"(?<=[.!?…])\s+")
+_EXCLUDED_RE = re.compile(r"исключ|не\s+подошл|отсеян|не\s+вошл|не\s+прошл")
+_VIOLATION_RES = (
+    re.compile(r"превыша\w*\s+(?:\w+\s+){0,3}бюджет"),
+    re.compile(r"(?:выше|больше|сверх|за\s+пределами|вне)\s+(?:\w+\s+){0,2}бюджет"),
+    re.compile(r"не\s+укладыва\w*\s+(?:\w+\s+){0,3}бюджет"),
+    re.compile(r"(?:нужн\w*|требует\w*|требуется|необходим\w*|понадобит\w*)\s+(?:\w+\s+){0,2}виз[аыу]"),
+    re.compile(r"перел[её]т\w*\s+(?:\w+\s+){0,3}(?:дольше|длиннее|превыша)"),
+)

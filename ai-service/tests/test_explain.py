@@ -221,3 +221,14 @@ def test_server_template_used_as_fallback(make_client, auth) -> None:
     c = make_client(llm=FakeLLM([answer(INVENTED_CITY), answer(INVENTED_CITY)]), features=dict(DIPLOMA_FEATURES))
     body = c.post("/v1/explain", json=SERVER_REQUEST, headers=auth).json()
     assert body["mode"] == "template" and body["text"] == SERVER_REQUEST["template"]
+
+
+def test_false_constraint_claim_rejected() -> None:
+    # Город из рейтинга уже прошёл ограничения — «превышает бюджет» о нём ложно.
+    text = GOOD.rstrip() + " Её слабая сторона — стоимость поездки, которая немного превышает ваш бюджет."
+    assert any("нарушение ограничения" in p for p in check_text(text, _facts()))
+
+
+def test_sentence_about_excluded_cities_allowed() -> None:
+    text = GOOD.rstrip() + " Направления, где стоимость превышает ваш бюджет или нужна виза, исключены."
+    assert not any("нарушение ограничения" in p for p in check_text(text, _facts()))

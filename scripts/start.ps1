@@ -5,6 +5,7 @@ param([switch]$NoBrowser, [ValidateSet('coursework', 'diploma')][string]$Edition
 . "$PSScriptRoot\lib\prereq.ps1"
 . "$PSScriptRoot\lib\db.ps1"
 . "$PSScriptRoot\lib\services.ps1"
+. "$PSScriptRoot\lib\build.ps1"
 
 try {
     $needSetup = -not (Test-Path (Join-Path $Runtime 'setup.done')) -or -not (Test-Path $EnvFile)
@@ -27,6 +28,11 @@ try {
         $running = Get-Content (Join-Path $Runtime 'edition.running') -ErrorAction SilentlyContinue
         if ($running -and $running.Trim() -ne $edition) { throw "Система уже запущена в другой редакции ($running). Сначала выполните stop.cmd." }
     }
+
+    # Обновления кода: зависимости и сборка клиента (быстро, если ничего не менялось).
+    Ensure-Venv 'backend' $null
+    Ensure-Venv 'ai-service' $null
+    Build-Frontend
 
     Start-PgCluster
 
