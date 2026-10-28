@@ -5,6 +5,7 @@
 
 from __future__ import annotations
 
+import importlib
 import logging
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
@@ -15,6 +16,7 @@ from app.config import Settings, get_settings
 from app.container import Container, build_container
 from app.embeddings import EmbeddingProvider
 from app.errors import install_error_handlers
+from app.features import enabled_feature_routers
 from app.llm import LLMProvider
 from app.routers import embed, health, match, profile, rank
 from app.security import require_service_token
@@ -42,7 +44,7 @@ def create_app(
     app = FastAPI(
         title="ТурПодбор — интеллектуальный сервис",
         version="1.0.0",
-        description="Методы МПР, семантическое сопоставление интересов, разбор текста LLM",
+        description="Методы МПР, семантическое сопоставление интересов, разбор текста LLM, маршруты",
         lifespan=lifespan,
     )
     st = app.state
@@ -56,12 +58,16 @@ def create_app(
     st.parse_service = c.parse_service
     st.embedding_service = c.embedding_service
     st.matching_service = c.matching_service
+    st.explain_service = c.explain_service
 
     install_error_handlers(app)
     app.include_router(health.router, prefix="/v1")
     protected = [Depends(require_service_token)]
     for module in (rank, embed, match, profile):
         app.include_router(module.router, prefix="/v1", dependencies=protected)
+    # Дипломные эндпоинты — только при включённых флагах редакции (иначе 404).
+    for module_name in enabled_feature_routers(c.features):
+        app.include_router(importlib.import_module(module_name).router, prefix="/v1", dependencies=protected)
     return app
 
 

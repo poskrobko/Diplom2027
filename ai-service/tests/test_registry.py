@@ -14,7 +14,8 @@ from app.methods.base import RankProblem
 
 @pytest.fixture
 def dummy_method():
-    @registry.register("dummy", name="Dummy", description="Тестовый метод", flag="saw")
+    # Флаг-заглушка (не из features.json): с появлением настоящего SAW флаг «saw» включает и его.
+    @registry.register("dummy", name="Dummy", description="Тестовый метод", flag="test_dummy")
     def _rank(problem: RankProblem) -> dict:
         return {"method": "dummy", "ranking": [{"id": i, "rank": n + 1} for n, i in enumerate(problem.ids)]}
 
@@ -42,15 +43,15 @@ def test_feature_override_env() -> None:
 
 
 def test_load_methods_tolerates_missing_diploma_modules() -> None:
-    # Флаг включён, но модуль app/methods/saw.py ещё не написан — сервис не падает.
+    # Загрузка дипломных модулей по флагам не ломает базовый реестр (модуль может и отсутствовать).
     registry.load_methods({"saw": True, "vikor": True})
     assert "topsis" in [m.code for m in registry.available_methods({})]
 
 
 def test_disabled_method_raises(dummy_method) -> None:
     with pytest.raises(MethodUnavailableError):
-        registry.get_method("dummy", {"saw": False})
-    assert registry.get_method("dummy", {"saw": True}).name == "Dummy"
+        registry.get_method("dummy", {"test_dummy": False})
+    assert registry.get_method("dummy", {"test_dummy": True}).name == "Dummy"
     with pytest.raises(MethodUnavailableError):
         registry.get_method("unknown", {})
 
@@ -70,7 +71,7 @@ def test_rank_disabled_method_400(client, auth, dummy_method) -> None:
 
 
 def test_enabled_flag_method_available(make_client, auth, dummy_method) -> None:
-    c = make_client(features={"saw": True})
+    c = make_client(features={"test_dummy": True})
     assert [m["code"] for m in c.get("/v1/methods", headers=auth).json()] == ["topsis", "dummy"]
     req = {
         "method": "dummy",

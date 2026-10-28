@@ -72,8 +72,17 @@ def is_enabled(spec: MethodSpec, features: Mapping[str, bool]) -> bool:
     return spec.flag is None or bool(features.get(spec.flag))
 
 
+def _position(spec: MethodSpec) -> tuple[int, int]:
+    # Стабильный порядок в /v1/methods: базовые методы, затем дипломные в порядке OPTIONAL_METHOD_MODULES,
+    # независимо от того, в каком порядке модули были импортированы.
+    if spec.flag is None:
+        return (0, 0)
+    flags = list(OPTIONAL_METHOD_MODULES)
+    return (1, flags.index(spec.flag) if spec.flag in flags else len(flags))
+
+
 def available_methods(features: Mapping[str, bool]) -> list[MethodSpec]:
-    return [s for s in _REGISTRY.values() if is_enabled(s, features)]
+    return sorted((s for s in _REGISTRY.values() if is_enabled(s, features)), key=_position)
 
 
 def get_method(code: str, features: Mapping[str, bool]) -> MethodSpec:

@@ -48,6 +48,8 @@ class Settings(BaseSettings):
     embed_cache_size: int = 10_000
     parse_cache_size: int = 1_000
     parse_cache_ttl_s: float = 3600.0
+    explain_cache_size: int = 500
+    explain_cache_ttl_s: float = 3600.0
 
     shared_dir: Path = DEFAULT_SHARED_DIR
 

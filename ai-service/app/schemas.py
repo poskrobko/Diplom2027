@@ -176,3 +176,41 @@ class ParseResponse(BaseModel):
     recognized: list[str]
     notes: list[str]
     meta: Meta
+
+
+# ---------- диплом: сводный рейтинг, МАИ, чувствительность ----------
+
+
+class ConsensusRequest(_Strict):
+    methods: list[str] | None = Field(default=None, min_length=1, max_length=10)
+    criteria: list[CriterionIn] = Field(min_length=1, max_length=50)
+    alternatives: list[AlternativeIn] = Field(min_length=1, max_length=2000)
+
+
+class SensitivityRequest(_Strict):
+    method: str = Field(default="topsis", min_length=1, max_length=32)
+    criteria: list[CriterionIn] = Field(min_length=1, max_length=50)
+    alternatives: list[AlternativeIn] = Field(min_length=1, max_length=2000)
+    step: float = Field(default=0.01, gt=0, le=0.5)
+
+
+class AhpMatrixIn(_Strict):
+    code: Code = Field(min_length=1, max_length=64)
+    items: list[Code] = Field(min_length=1, max_length=9)
+    upper: list[list[float]] = Field(default_factory=list, max_length=9)
+
+    @field_validator("items")
+    @classmethod
+    def _unique(cls, v: list[str]) -> list[str]:
+        if len(set(v)) != len(v):
+            raise ValueError("элементы матрицы не должны повторяться")
+        return v
+
+
+class AhpHierarchyIn(_Strict):
+    groups: dict[Code, list[Code]] = Field(default_factory=dict, max_length=9)  # пусто — без иерархии
+
+
+class AhpRequest(_Strict):
+    matrices: list[AhpMatrixIn] = Field(min_length=1, max_length=20)
+    hierarchy: AhpHierarchyIn | None = None

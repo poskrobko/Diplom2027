@@ -11,6 +11,7 @@ import numpy as np
 
 from app.config import Settings, resolve_features
 from app.embeddings import EmbeddingProvider, build_embedding_provider
+from app.features.explain.service import ExplainOutcome, ExplainService
 from app.llm import LLMProvider, build_llm_provider
 from app.methods.registry import load_methods
 from app.reference import Reference, load_reference
@@ -33,6 +34,7 @@ class Container:
     parse_service: ParseProfileService
     embedding_service: EmbeddingService
     matching_service: MatchingService
+    explain_service: ExplainService
 
     async def aclose(self) -> None:
         await self.llm.aclose()
@@ -55,11 +57,13 @@ def build_container(
     embed_breaker = CircuitBreaker(
         "embeddings", settings.breaker_failure_threshold, settings.breaker_recovery_s, clock
     )
+    # Один семафор на все обращения к LLM (разбор текста и обоснование): не более N запросов одновременно.
+    llm_semaphore = asyncio.Semaphore(settings.llm_max_concurrency)
     parse_service = ParseProfileService(
         llm=llm,
         breaker=llm_breaker,
         cache=LRUCache[ParseOutcome](settings.parse_cache_size, settings.parse_cache_ttl_s, clock),
-        semaphore=asyncio.Semaphore(settings.llm_max_concurrency),
+        semaphore=llm_semaphore,
         reference=reference,
         timeout_s=settings.llm_timeout_s,
         hybrid=settings.parse_hybrid,
@@ -81,4 +85,11 @@ def build_container(
         parse_service=parse_service,
         embedding_service=embedding_service,
         matching_service=MatchingService(embedding_service),
+        explain_service=ExplainService(
+            llm=llm,
+            breaker=llm_breaker,
+            cache=LRUCache[ExplainOutcome](settings.explain_cache_size, settings.explain_cache_ttl_s, clock),
+            semaphore=llm_semaphore,
+            timeout_s=settings.llm_timeout_s,
+        ),
     )

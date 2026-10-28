@@ -1,0 +1,1272 @@
+{
+  "date": "2026-10-28",
+  "data": "seed/ — 33 города; значения критериев рассчитаны упрощённо (app/eval/demo_data.py)",
+  "summary": {
+    "mean_kendall_w": 0.9412,
+    "mean_spearman": {
+      "topsis-saw": 0.9434,
+      "topsis-vikor": 0.8955,
+      "saw-vikor": 0.8964
+    },
+    "same_leader_all_methods": 2,
+    "scenarios": 4,
+    "median_ms_33x11": {
+      "topsis": 0.0657,
+      "saw": 0.0397,
+      "vikor": 0.0624
+    }
+  },
+  "scenarios": [
+    {
+      "scenario": "beach_july",
+      "title": "Пляжный отдых вдвоём в июле",
+      "alternatives": 33,
+      "criteria": [
+        "trip_cost",
+        "climate_comfort",
+        "beach",
+        "culture",
+        "nature",
+        "gastronomy",
+        "nightlife",
+        "safety",
+        "interests_match",
+        "flight_time"
+      ],
+      "weights": {
+        "trip_cost": 0.1429,
+        "climate_comfort": 0.1429,
+        "beach": 0.1786,
+        "culture": 0.0357,
+        "nature": 0.0714,
+        "gastronomy": 0.0714,
+        "nightlife": 0.0714,
+        "safety": 0.1071,
+        "interests_match": 0.1071,
+        "flight_time": 0.0714
+      },
+      "leaders": {
+        "topsis": "Улцинь",
+        "saw": "Улцинь",
+        "vikor": "Анталья"
+      },
+      "top5": {
+        "topsis": [
+          "Улцинь",
+          "Анталья",
+          "Бодрум",
+          "Будва",
+          "Хургада"
+        ],
+        "saw": [
+          "Улцинь",
+          "Бодрум",
+          "Пальма-де-Майорка",
+          "Анталья",
+          "Аланья"
+        ],
+        "vikor": [
+          "Анталья",
+          "Улцинь",
+          "Бодрум",
+          "Будва",
+          "Аланья"
+        ]
+      },
+      "consensus_top5": [
+        "Улцинь",
+        "Анталья",
+        "Бодрум",
+        "Будва",
+        "Аланья"
+      ],
+      "kendall_w": 0.9652,
+      "pairs": {
+        "topsis-saw": {
+          "spearman_rho": 0.9378,
+          "kendall_tau": 0.8182,
+          "top5_overlap": 3,
+          "same_leader": true
+        },
+        "topsis-vikor": {
+          "spearman_rho": 0.9569,
+          "kendall_tau": 0.8258,
+          "top5_overlap": 4,
+          "same_leader": false
+        },
+        "saw-vikor": {
+          "spearman_rho": 0.9485,
+          "kendall_tau": 0.8106,
+          "top5_overlap": 4,
+          "same_leader": false
+        }
+      },
+      "vikor": {
+        "c1": false,
+        "c2": false,
+        "dq": 0.0312,
+        "compromise_set": [
+          "Анталья",
+          "Улцинь"
+        ]
+      },
+      "sensitivity_topsis": {
+        "leader": "Улцинь",
+        "stability": 0.6,
+        "least_stable": [
+          {
+            "code": "interests_match",
+            "margin": 0.0154
+          },
+          {
+            "code": "flight_time",
+            "margin": 0.016
+          },
+          {
+            "code": "nightlife",
+            "margin": 0.0446
+          }
+        ],
+        "time_ms": 45.38
+      },
+      "timings": {
+        "topsis": {
+          "mean_ms": 0.0683,
+          "median_ms": 0.0669,
+          "max_ms": 0.1616,
+          "repeats": 200
+        },
+        "saw": {
+          "mean_ms": 0.0406,
+          "median_ms": 0.04,
+          "max_ms": 0.0876,
+          "repeats": 200
+        },
+        "vikor": {
+          "mean_ms": 0.0681,
+          "median_ms": 0.0674,
+          "max_ms": 0.1099,
+          "repeats": 200
+        },
+        "consensus_all": {
+          "mean_ms": 1.4838,
+          "median_ms": 1.4454,
+          "max_ms": 1.6603,
+          "repeats": 20
+        }
+      },
+      "ranks": {
+        "Москва": {
+          "topsis": 26,
+          "saw": 24,
+          "vikor": 29
+        },
+        "Санкт-Петербург": {
+          "topsis": 27,
+          "saw": 25,
+          "vikor": 27
+        },
+        "Сочи": {
+          "topsis": 9,
+          "saw": 10,
+          "vikor": 6
+        },
+        "Казань": {
+          "topsis": 24,
+          "saw": 22,
+          "vikor": 21
+        },
+        "Тбилиси": {
+          "topsis": 23,
+          "saw": 19,
+          "vikor": 23
+        },
+        "Батуми": {
+          "topsis": 11,
+          "saw": 13,
+          "vikor": 7
+        },
+        "Кутаиси": {
+          "topsis": 25,
+          "saw": 23,
+          "vikor": 25
+        },
+        "Степанцминда (Казбеги)": {
+          "topsis": 33,
+          "saw": 33,
+          "vikor": 32
+        },
+        "Ереван": {
+          "topsis": 22,
+          "saw": 20,
+          "vikor": 22
+        },
+        "Дилижан": {
+          "topsis": 19,
+          "saw": 21,
+          "vikor": 17
+        },
+        "Стамбул": {
+          "topsis": 20,
+          "saw": 16,
+          "vikor": 16
+        },
+        "Анталья": {
+          "topsis": 2,
+          "saw": 4,
+          "vikor": 1
+        },
+        "Аланья": {
+          "topsis": 8,
+          "saw": 5,
+          "vikor": 5
+        },
+        "Бодрум": {
+          "topsis": 3,
+          "saw": 2,
+          "vikor": 3
+        },
+        "Гёреме (Каппадокия)": {
+          "topsis": 28,
+          "saw": 28,
+          "vikor": 28
+        },
+        "Хургада": {
+          "topsis": 5,
+          "saw": 12,
+          "vikor": 11
+        },
+        "Шарм-эль-Шейх": {
+          "topsis": 6,
+          "saw": 9,
+          "vikor": 8
+        },
+        "Каир": {
+          "topsis": 31,
+          "saw": 32,
+          "vikor": 33
+        },
+        "Дубай": {
+          "topsis": 15,
+          "saw": 17,
+          "vikor": 19
+        },
+        "Абу-Даби": {
+          "topsis": 13,
+          "saw": 18,
+          "vikor": 18
+        },
+        "Рас-эль-Хайма": {
+          "topsis": 16,
+          "saw": 26,
+          "vikor": 20
+        },
+        "Будва": {
+          "topsis": 4,
+          "saw": 6,
+          "vikor": 4
+        },
+        "Котор": {
+          "topsis": 18,
+          "saw": 15,
+          "vikor": 12
+        },
+        "Улцинь": {
+          "topsis": 1,
+          "saw": 1,
+          "vikor": 2
+        },
+        "Рим": {
+          "topsis": 29,
+          "saw": 29,
+          "vikor": 26
+        },
+        "Флоренция": {
+          "topsis": 32,
+          "saw": 31,
+          "vikor": 30
+        },
+        "Венеция": {
+          "topsis": 21,
+          "saw": 27,
+          "vikor": 24
+        },
+        "Неаполь": {
+          "topsis": 17,
+          "saw": 14,
+          "vikor": 14
+        },
+        "Барселона": {
+          "topsis": 12,
+          "saw": 8,
+          "vikor": 15
+        },
+        "Мадрид": {
+          "topsis": 30,
+          "saw": 30,
+          "vikor": 31
+        },
+        "Малага": {
+          "topsis": 10,
+          "saw": 7,
+          "vikor": 10
+        },
+        "Пальма-де-Майорка": {
+          "topsis": 7,
+          "saw": 3,
+          "vikor": 9
+        },
+        "Санта-Крус-де-Тенерифе": {
+          "topsis": 14,
+          "saw": 11,
+          "vikor": 13
+        }
+      }
+    },
+    {
+      "scenario": "culture_may",
+      "title": "Культурная поездка в мае",
+      "alternatives": 33,
+      "criteria": [
+        "trip_cost",
+        "climate_comfort",
+        "culture",
+        "nature",
+        "gastronomy",
+        "nightlife",
+        "safety",
+        "interests_match",
+        "flight_time"
+      ],
+      "weights": {
+        "trip_cost": 0.1111,
+        "climate_comfort": 0.1111,
+        "culture": 0.1852,
+        "nature": 0.0741,
+        "gastronomy": 0.1481,
+        "nightlife": 0.037,
+        "safety": 0.1111,
+        "interests_match": 0.1481,
+        "flight_time": 0.0741
+      },
+      "leaders": {
+        "topsis": "Москва",
+        "saw": "Москва",
+        "vikor": "Ереван"
+      },
+      "top5": {
+        "topsis": [
+          "Москва",
+          "Рим",
+          "Ереван",
+          "Флоренция",
+          "Неаполь"
+        ],
+        "saw": [
+          "Москва",
+          "Рим",
+          "Флоренция",
+          "Ереван",
+          "Стамбул"
+        ],
+        "vikor": [
+          "Ереван",
+          "Москва",
+          "Тбилиси",
+          "Рим",
+          "Флоренция"
+        ]
+      },
+      "consensus_top5": [
+        "Москва",
+        "Рим",
+        "Ереван",
+        "Флоренция",
+        "Тбилиси"
+      ],
+      "kendall_w": 0.9615,
+      "pairs": {
+        "topsis-saw": {
+          "spearman_rho": 0.9612,
+          "kendall_tau": 0.8523,
+          "top5_overlap": 4,
+          "same_leader": true
+        },
+        "topsis-vikor": {
+          "spearman_rho": 0.9228,
+          "kendall_tau": 0.7727,
+          "top5_overlap": 4,
+          "same_leader": false
+        },
+        "saw-vikor": {
+          "spearman_rho": 0.9425,
+          "kendall_tau": 0.8068,
+          "top5_overlap": 4,
+          "same_leader": false
+        }
+      },
+      "vikor": {
+        "c1": true,
+        "c2": true,
+        "dq": 0.0312,
+        "compromise_set": [
+          "Ереван"
+        ]
+      },
+      "sensitivity_topsis": {
+        "leader": "Москва",
+        "stability": 0.5556,
+        "least_stable": [
+          {
+            "code": "flight_time",
+            "margin": 0.0143
+          },
+          {
+            "code": "interests_match",
+            "margin": 0.0178
+          },
+          {
+            "code": "trip_cost",
+            "margin": 0.0292
+          }
+        ],
+        "time_ms": 44.52
+      },
+      "timings": {
+        "topsis": {
+          "mean_ms": 0.0655,
+          "median_ms": 0.0641,
+          "max_ms": 0.1008,
+          "repeats": 200
+        },
+        "saw": {
+          "mean_ms": 0.0399,
+          "median_ms": 0.0391,
+          "max_ms": 0.0935,
+          "repeats": 200
+        },
+        "vikor": {
+          "mean_ms": 0.0612,
+          "median_ms": 0.0606,
+          "max_ms": 0.0868,
+          "repeats": 200
+        },
+        "consensus_all": {
+          "mean_ms": 1.3587,
+          "median_ms": 1.3528,
+          "max_ms": 1.4312,
+          "repeats": 20
+        }
+      },
+      "ranks": {
+        "Москва": {
+          "topsis": 1,
+          "saw": 1,
+          "vikor": 2
+        },
+        "Санкт-Петербург": {
+          "topsis": 9,
+          "saw": 8,
+          "vikor": 7
+        },
+        "Сочи": {
+          "topsis": 26,
+          "saw": 25,
+          "vikor": 28
+        },
+        "Казань": {
+          "topsis": 10,
+          "saw": 10,
+          "vikor": 6
+        },
+        "Тбилиси": {
+          "topsis": 8,
+          "saw": 7,
+          "vikor": 3
+        },
+        "Батуми": {
+          "topsis": 21,
+          "saw": 21,
+          "vikor": 26
+        },
+        "Кутаиси": {
+          "topsis": 19,
+          "saw": 15,
+          "vikor": 17
+        },
+        "Степанцминда (Казбеги)": {
+          "topsis": 25,
+          "saw": 29,
+          "vikor": 27
+        },
+        "Ереван": {
+          "topsis": 3,
+          "saw": 4,
+          "vikor": 1
+        },
+        "Дилижан": {
+          "topsis": 24,
+          "saw": 23,
+          "vikor": 25
+        },
+        "Стамбул": {
+          "topsis": 11,
+          "saw": 5,
+          "vikor": 8
+        },
+        "Анталья": {
+          "topsis": 7,
+          "saw": 11,
+          "vikor": 10
+        },
+        "Аланья": {
+          "topsis": 20,
+          "saw": 19,
+          "vikor": 19
+        },
+        "Бодрум": {
+          "topsis": 18,
+          "saw": 18,
+          "vikor": 15
+        },
+        "Гёреме (Каппадокия)": {
+          "topsis": 12,
+          "saw": 12,
+          "vikor": 9
+        },
+        "Хургада": {
+          "topsis": 32,
+          "saw": 32,
+          "vikor": 32
+        },
+        "Шарм-эль-Шейх": {
+          "topsis": 33,
+          "saw": 33,
+          "vikor": 33
+        },
+        "Каир": {
+          "topsis": 13,
+          "saw": 20,
+          "vikor": 21
+        },
+        "Дубай": {
+          "topsis": 29,
+          "saw": 30,
+          "vikor": 23
+        },
+        "Абу-Даби": {
+          "topsis": 22,
+          "saw": 28,
+          "vikor": 22
+        },
+        "Рас-эль-Хайма": {
+          "topsis": 31,
+          "saw": 31,
+          "vikor": 31
+        },
+        "Будва": {
+          "topsis": 28,
+          "saw": 26,
+          "vikor": 24
+        },
+        "Котор": {
+          "topsis": 17,
+          "saw": 16,
+          "vikor": 13
+        },
+        "Улцинь": {
+          "topsis": 23,
+          "saw": 24,
+          "vikor": 29
+        },
+        "Рим": {
+          "topsis": 2,
+          "saw": 2,
+          "vikor": 4
+        },
+        "Флоренция": {
+          "topsis": 4,
+          "saw": 3,
+          "vikor": 5
+        },
+        "Венеция": {
+          "topsis": 16,
+          "saw": 17,
+          "vikor": 18
+        },
+        "Неаполь": {
+          "topsis": 5,
+          "saw": 6,
+          "vikor": 14
+        },
+        "Барселона": {
+          "topsis": 15,
+          "saw": 13,
+          "vikor": 16
+        },
+        "Мадрид": {
+          "topsis": 6,
+          "saw": 9,
+          "vikor": 11
+        },
+        "Малага": {
+          "topsis": 14,
+          "saw": 14,
+          "vikor": 12
+        },
+        "Пальма-де-Майорка": {
+          "topsis": 27,
+          "saw": 22,
+          "vikor": 20
+        },
+        "Санта-Крус-де-Тенерифе": {
+          "topsis": 30,
+          "saw": 27,
+          "vikor": 30
+        }
+      }
+    },
+    {
+      "scenario": "family_august",
+      "title": "Семейный недорогой отдых в августе (2 взрослых + ребёнок)",
+      "alternatives": 33,
+      "criteria": [
+        "trip_cost",
+        "climate_comfort",
+        "beach",
+        "culture",
+        "nature",
+        "gastronomy",
+        "safety",
+        "family_friendly",
+        "interests_match",
+        "flight_time"
+      ],
+      "weights": {
+        "trip_cost": 0.1562,
+        "climate_comfort": 0.0938,
+        "beach": 0.125,
+        "culture": 0.0625,
+        "nature": 0.0625,
+        "gastronomy": 0.0312,
+        "safety": 0.125,
+        "family_friendly": 0.1562,
+        "interests_match": 0.0938,
+        "flight_time": 0.0938
+      },
+      "leaders": {
+        "topsis": "Аланья",
+        "saw": "Аланья",
+        "vikor": "Аланья"
+      },
+      "top5": {
+        "topsis": [
+          "Аланья",
+          "Анталья",
+          "Хургада",
+          "Сочи",
+          "Шарм-эль-Шейх"
+        ],
+        "saw": [
+          "Аланья",
+          "Анталья",
+          "Пальма-де-Майорка",
+          "Улцинь",
+          "Сочи"
+        ],
+        "vikor": [
+          "Аланья",
+          "Анталья",
+          "Улцинь",
+          "Сочи",
+          "Шарм-эль-Шейх"
+        ]
+      },
+      "consensus_top5": [
+        "Аланья",
+        "Анталья",
+        "Сочи",
+        "Улцинь",
+        "Хургада"
+      ],
+      "kendall_w": 0.9566,
+      "pairs": {
+        "topsis-saw": {
+          "spearman_rho": 0.9472,
+          "kendall_tau": 0.8182,
+          "top5_overlap": 3,
+          "same_leader": true
+        },
+        "topsis-vikor": {
+          "spearman_rho": 0.9428,
+          "kendall_tau": 0.7955,
+          "top5_overlap": 4,
+          "same_leader": true
+        },
+        "saw-vikor": {
+          "spearman_rho": 0.9144,
+          "kendall_tau": 0.7576,
+          "top5_overlap": 4,
+          "same_leader": true
+        }
+      },
+      "vikor": {
+        "c1": true,
+        "c2": true,
+        "dq": 0.0312,
+        "compromise_set": [
+          "Аланья"
+        ]
+      },
+      "sensitivity_topsis": {
+        "leader": "Аланья",
+        "stability": 0.3,
+        "least_stable": [
+          {
+            "code": "interests_match",
+            "margin": 0.0098
+          },
+          {
+            "code": "flight_time",
+            "margin": 0.0166
+          },
+          {
+            "code": "trip_cost",
+            "margin": 0.0173
+          }
+        ],
+        "time_ms": 45.23
+      },
+      "timings": {
+        "topsis": {
+          "mean_ms": 0.0653,
+          "median_ms": 0.0648,
+          "max_ms": 0.0771,
+          "repeats": 200
+        },
+        "saw": {
+          "mean_ms": 0.0416,
+          "median_ms": 0.0397,
+          "max_ms": 0.1575,
+          "repeats": 200
+        },
+        "vikor": {
+          "mean_ms": 0.0625,
+          "median_ms": 0.0605,
+          "max_ms": 0.2012,
+          "repeats": 200
+        },
+        "consensus_all": {
+          "mean_ms": 1.4479,
+          "median_ms": 1.449,
+          "max_ms": 1.4815,
+          "repeats": 20
+        }
+      },
+      "ranks": {
+        "Москва": {
+          "topsis": 24,
+          "saw": 22,
+          "vikor": 25
+        },
+        "Санкт-Петербург": {
+          "topsis": 21,
+          "saw": 25,
+          "vikor": 23
+        },
+        "Сочи": {
+          "topsis": 4,
+          "saw": 5,
+          "vikor": 4
+        },
+        "Казань": {
+          "topsis": 20,
+          "saw": 19,
+          "vikor": 19
+        },
+        "Тбилиси": {
+          "topsis": 22,
+          "saw": 21,
+          "vikor": 21
+        },
+        "Батуми": {
+          "topsis": 6,
+          "saw": 12,
+          "vikor": 6
+        },
+        "Кутаиси": {
+          "topsis": 23,
+          "saw": 23,
+          "vikor": 24
+        },
+        "Степанцминда (Казбеги)": {
+          "topsis": 28,
+          "saw": 32,
+          "vikor": 31
+        },
+        "Ереван": {
+          "topsis": 25,
+          "saw": 24,
+          "vikor": 20
+        },
+        "Дилижан": {
+          "topsis": 15,
+          "saw": 15,
+          "vikor": 12
+        },
+        "Стамбул": {
+          "topsis": 19,
+          "saw": 18,
+          "vikor": 17
+        },
+        "Анталья": {
+          "topsis": 2,
+          "saw": 2,
+          "vikor": 2
+        },
+        "Аланья": {
+          "topsis": 1,
+          "saw": 1,
+          "vikor": 1
+        },
+        "Бодрум": {
+          "topsis": 7,
+          "saw": 8,
+          "vikor": 7
+        },
+        "Гёреме (Каппадокия)": {
+          "topsis": 27,
+          "saw": 26,
+          "vikor": 22
+        },
+        "Хургада": {
+          "topsis": 3,
+          "saw": 7,
+          "vikor": 8
+        },
+        "Шарм-эль-Шейх": {
+          "topsis": 5,
+          "saw": 10,
+          "vikor": 5
+        },
+        "Каир": {
+          "topsis": 29,
+          "saw": 33,
+          "vikor": 33
+        },
+        "Дубай": {
+          "topsis": 12,
+          "saw": 13,
+          "vikor": 18
+        },
+        "Абу-Даби": {
+          "topsis": 11,
+          "saw": 11,
+          "vikor": 10
+        },
+        "Рас-эль-Хайма": {
+          "topsis": 14,
+          "saw": 20,
+          "vikor": 14
+        },
+        "Будва": {
+          "topsis": 9,
+          "saw": 9,
+          "vikor": 9
+        },
+        "Котор": {
+          "topsis": 16,
+          "saw": 16,
+          "vikor": 11
+        },
+        "Улцинь": {
+          "topsis": 8,
+          "saw": 4,
+          "vikor": 3
+        },
+        "Рим": {
+          "topsis": 32,
+          "saw": 31,
+          "vikor": 27
+        },
+        "Флоренция": {
+          "topsis": 33,
+          "saw": 30,
+          "vikor": 30
+        },
+        "Венеция": {
+          "topsis": 30,
+          "saw": 28,
+          "vikor": 32
+        },
+        "Неаполь": {
+          "topsis": 26,
+          "saw": 27,
+          "vikor": 29
+        },
+        "Барселона": {
+          "topsis": 18,
+          "saw": 17,
+          "vikor": 26
+        },
+        "Мадрид": {
+          "topsis": 31,
+          "saw": 29,
+          "vikor": 28
+        },
+        "Малага": {
+          "topsis": 17,
+          "saw": 14,
+          "vikor": 16
+        },
+        "Пальма-де-Майорка": {
+          "topsis": 10,
+          "saw": 3,
+          "vikor": 13
+        },
+        "Санта-Крус-де-Тенерифе": {
+          "topsis": 13,
+          "saw": 6,
+          "vikor": 15
+        }
+      }
+    },
+    {
+      "scenario": "equal_october",
+      "title": "Равные веса, октябрь",
+      "alternatives": 33,
+      "criteria": [
+        "trip_cost",
+        "climate_comfort",
+        "beach",
+        "culture",
+        "nature",
+        "gastronomy",
+        "nightlife",
+        "safety",
+        "family_friendly",
+        "flight_time"
+      ],
+      "weights": {
+        "trip_cost": 0.1,
+        "climate_comfort": 0.1,
+        "beach": 0.1,
+        "culture": 0.1,
+        "nature": 0.1,
+        "gastronomy": 0.1,
+        "nightlife": 0.1,
+        "safety": 0.1,
+        "family_friendly": 0.1,
+        "flight_time": 0.1
+      },
+      "leaders": {
+        "topsis": "Анталья",
+        "saw": "Анталья",
+        "vikor": "Анталья"
+      },
+      "top5": {
+        "topsis": [
+          "Анталья",
+          "Бодрум",
+          "Аланья",
+          "Шарм-эль-Шейх",
+          "Хургада"
+        ],
+        "saw": [
+          "Анталья",
+          "Аланья",
+          "Бодрум",
+          "Дубай",
+          "Пальма-де-Майорка"
+        ],
+        "vikor": [
+          "Анталья",
+          "Бодрум",
+          "Аланья",
+          "Абу-Даби",
+          "Дубай"
+        ]
+      },
+      "consensus_top5": [
+        "Анталья",
+        "Бодрум",
+        "Аланья",
+        "Дубай",
+        "Пальма-де-Майорка"
+      ],
+      "kendall_w": 0.8815,
+      "pairs": {
+        "topsis-saw": {
+          "spearman_rho": 0.9275,
+          "kendall_tau": 0.7841,
+          "top5_overlap": 3,
+          "same_leader": true
+        },
+        "topsis-vikor": {
+          "spearman_rho": 0.7594,
+          "kendall_tau": 0.6098,
+          "top5_overlap": 3,
+          "same_leader": true
+        },
+        "saw-vikor": {
+          "spearman_rho": 0.7801,
+          "kendall_tau": 0.6212,
+          "top5_overlap": 4,
+          "same_leader": true
+        }
+      },
+      "vikor": {
+        "c1": true,
+        "c2": true,
+        "dq": 0.0312,
+        "compromise_set": [
+          "Анталья"
+        ]
+      },
+      "sensitivity_topsis": {
+        "leader": "Анталья",
+        "stability": 0.9,
+        "least_stable": [
+          {
+            "code": "nightlife",
+            "margin": 0.0307
+          },
+          {
+            "code": "trip_cost",
+            "margin": 0.0668
+          },
+          {
+            "code": "gastronomy",
+            "margin": 0.0702
+          }
+        ],
+        "time_ms": 44.19
+      },
+      "timings": {
+        "topsis": {
+          "mean_ms": 0.0696,
+          "median_ms": 0.067,
+          "max_ms": 0.2223,
+          "repeats": 200
+        },
+        "saw": {
+          "mean_ms": 0.0408,
+          "median_ms": 0.0401,
+          "max_ms": 0.0553,
+          "repeats": 200
+        },
+        "vikor": {
+          "mean_ms": 0.0648,
+          "median_ms": 0.0609,
+          "max_ms": 0.2563,
+          "repeats": 200
+        },
+        "consensus_all": {
+          "mean_ms": 1.4346,
+          "median_ms": 1.4208,
+          "max_ms": 1.5844,
+          "repeats": 20
+        }
+      },
+      "ranks": {
+        "Москва": {
+          "topsis": 18,
+          "saw": 9,
+          "vikor": 18
+        },
+        "Санкт-Петербург": {
+          "topsis": 20,
+          "saw": 15,
+          "vikor": 22
+        },
+        "Сочи": {
+          "topsis": 16,
+          "saw": 20,
+          "vikor": 14
+        },
+        "Казань": {
+          "topsis": 24,
+          "saw": 22,
+          "vikor": 23
+        },
+        "Тбилиси": {
+          "topsis": 17,
+          "saw": 16,
+          "vikor": 17
+        },
+        "Батуми": {
+          "topsis": 14,
+          "saw": 18,
+          "vikor": 8
+        },
+        "Кутаиси": {
+          "topsis": 23,
+          "saw": 24,
+          "vikor": 26
+        },
+        "Степанцминда (Казбеги)": {
+          "topsis": 32,
+          "saw": 33,
+          "vikor": 32
+        },
+        "Ереван": {
+          "topsis": 22,
+          "saw": 19,
+          "vikor": 21
+        },
+        "Дилижан": {
+          "topsis": 28,
+          "saw": 31,
+          "vikor": 30
+        },
+        "Стамбул": {
+          "topsis": 12,
+          "saw": 11,
+          "vikor": 10
+        },
+        "Анталья": {
+          "topsis": 1,
+          "saw": 1,
+          "vikor": 1
+        },
+        "Аланья": {
+          "topsis": 3,
+          "saw": 2,
+          "vikor": 3
+        },
+        "Бодрум": {
+          "topsis": 2,
+          "saw": 3,
+          "vikor": 2
+        },
+        "Гёреме (Каппадокия)": {
+          "topsis": 31,
+          "saw": 29,
+          "vikor": 29
+        },
+        "Хургада": {
+          "topsis": 5,
+          "saw": 10,
+          "vikor": 20
+        },
+        "Шарм-эль-Шейх": {
+          "topsis": 4,
+          "saw": 7,
+          "vikor": 16
+        },
+        "Каир": {
+          "topsis": 21,
+          "saw": 30,
+          "vikor": 31
+        },
+        "Дубай": {
+          "topsis": 6,
+          "saw": 4,
+          "vikor": 5
+        },
+        "Абу-Даби": {
+          "topsis": 8,
+          "saw": 6,
+          "vikor": 4
+        },
+        "Рас-эль-Хайма": {
+          "topsis": 9,
+          "saw": 17,
+          "vikor": 15
+        },
+        "Будва": {
+          "topsis": 19,
+          "saw": 23,
+          "vikor": 7
+        },
+        "Котор": {
+          "topsis": 25,
+          "saw": 21,
+          "vikor": 11
+        },
+        "Улцинь": {
+          "topsis": 26,
+          "saw": 27,
+          "vikor": 12
+        },
+        "Рим": {
+          "topsis": 27,
+          "saw": 25,
+          "vikor": 24
+        },
+        "Флоренция": {
+          "topsis": 29,
+          "saw": 26,
+          "vikor": 27
+        },
+        "Венеция": {
+          "topsis": 33,
+          "saw": 32,
+          "vikor": 33
+        },
+        "Неаполь": {
+          "topsis": 11,
+          "saw": 14,
+          "vikor": 25
+        },
+        "Барселона": {
+          "topsis": 15,
+          "saw": 12,
+          "vikor": 13
+        },
+        "Мадрид": {
+          "topsis": 30,
+          "saw": 28,
+          "vikor": 28
+        },
+        "Малага": {
+          "topsis": 13,
+          "saw": 13,
+          "vikor": 9
+        },
+        "Пальма-де-Майорка": {
+          "topsis": 7,
+          "saw": 5,
+          "vikor": 6
+        },
+        "Санта-Крус-де-Тенерифе": {
+          "topsis": 10,
+          "saw": 8,
+          "vikor": 19
+        }
+      }
+    }
+  ],
+  "scaling_median_ms": [
+    {
+      "alternatives": 33,
+      "topsis": 0.0693,
+      "saw": 0.0402,
+      "vikor": 0.0628
+    },
+    {
+      "alternatives": 100,
+      "topsis": 0.116,
+      "saw": 0.0777,
+      "vikor": 0.104
+    },
+    {
+      "alternatives": 500,
+      "topsis": 0.4216,
+      "saw": 0.3217,
+      "vikor": 0.3916
+    },
+    {
+      "alternatives": 1000,
+      "topsis": 0.8424,
+      "saw": 0.6275,
+      "vikor": 0.7609
+    },
+    {
+      "alternatives": 2000,
+      "topsis": 2.0137,
+      "saw": 1.365,
+      "vikor": 1.5657
+    }
+  ]
+}

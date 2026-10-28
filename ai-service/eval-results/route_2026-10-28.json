@@ -1,0 +1,971 @@
+{
+  "date": "2026-10-28",
+  "algorithm": "greedy+2opt",
+  "params": {
+    "day_start": "09:30",
+    "day_minutes": 480,
+    "speed_kmh": 12,
+    "max_per_day": 5,
+    "date_from": "2027-07-05"
+  },
+  "synthetic_7x20": {
+    "instances": 100,
+    "days": 7,
+    "items": 20,
+    "time": {
+      "mean_ms": 1.146,
+      "median_ms": 1.141,
+      "p95_ms": 1.273,
+      "max_ms": 1.415
+    },
+    "mean_scheduled_share": 0.998,
+    "mean_travel_min": 296.5,
+    "mean_two_opt_gain_min": 2.33,
+    "instances_improved_by_2opt": 50,
+    "unscheduled_reasons": {
+      "no_time": 1,
+      "closed": 3
+    }
+  },
+  "synthetic_14x60": {
+    "instances": 20,
+    "days": 14,
+    "items": 60,
+    "time": {
+      "mean_ms": 13.385,
+      "median_ms": 12.884,
+      "p95_ms": 18.082,
+      "max_ms": 18.082
+    },
+    "mean_scheduled_share": 0.9433,
+    "mean_travel_min": 658.0,
+    "mean_two_opt_gain_min": 10.45,
+    "instances_improved_by_2opt": 20,
+    "unscheduled_reasons": {
+      "no_time": 66,
+      "closed": 2
+    }
+  },
+  "seed_cities_3_days": {
+    "days": 3,
+    "cities": 33,
+    "time": {
+      "mean_ms": 0.617,
+      "median_ms": 0.629,
+      "p95_ms": 0.728,
+      "max_ms": 0.746
+    },
+    "mean_scheduled_share": 0.75,
+    "mean_travel_min": 164.4,
+    "per_city": [
+      {
+        "city": "Москва",
+        "items": 12,
+        "scheduled": 9,
+        "scheduled_share": 0.75,
+        "unscheduled": {
+          "no_time": 3
+        },
+        "travel_min": 107,
+        "travel_before_2opt": 107,
+        "two_opt_gain_min": 0,
+        "wait_min": 105,
+        "total_score": 7.6
+      },
+      {
+        "city": "Санкт-Петербург",
+        "items": 12,
+        "scheduled": 10,
+        "scheduled_share": 0.8333,
+        "unscheduled": {
+          "no_time": 2
+        },
+        "travel_min": 105,
+        "travel_before_2opt": 138,
+        "two_opt_gain_min": 33,
+        "wait_min": 76,
+        "total_score": 7.9
+      },
+      {
+        "city": "Сочи",
+        "items": 12,
+        "scheduled": 8,
+        "scheduled_share": 0.6667,
+        "unscheduled": {
+          "no_time": 4
+        },
+        "travel_min": 181,
+        "travel_before_2opt": 185,
+        "two_opt_gain_min": 4,
+        "wait_min": 29,
+        "total_score": 5.2
+      },
+      {
+        "city": "Казань",
+        "items": 12,
+        "scheduled": 12,
+        "scheduled_share": 1.0,
+        "unscheduled": {},
+        "travel_min": 150,
+        "travel_before_2opt": 152,
+        "two_opt_gain_min": 2,
+        "wait_min": 29,
+        "total_score": 8.3
+      },
+      {
+        "city": "Тбилиси",
+        "items": 12,
+        "scheduled": 11,
+        "scheduled_share": 0.9167,
+        "unscheduled": {
+          "no_time": 1
+        },
+        "travel_min": 75,
+        "travel_before_2opt": 76,
+        "two_opt_gain_min": 1,
+        "wait_min": 28,
+        "total_score": 8.3
+      },
+      {
+        "city": "Батуми",
+        "items": 12,
+        "scheduled": 11,
+        "scheduled_share": 0.9167,
+        "unscheduled": {
+          "no_time": 1
+        },
+        "travel_min": 159,
+        "travel_before_2opt": 165,
+        "two_opt_gain_min": 6,
+        "wait_min": 161,
+        "total_score": 7.9
+      },
+      {
+        "city": "Кутаиси",
+        "items": 12,
+        "scheduled": 9,
+        "scheduled_share": 0.75,
+        "unscheduled": {
+          "no_time": 3
+        },
+        "travel_min": 238,
+        "travel_before_2opt": 238,
+        "two_opt_gain_min": 0,
+        "wait_min": 23,
+        "total_score": 6.1
+      },
+      {
+        "city": "Степанцминда (Казбеги)",
+        "items": 12,
+        "scheduled": 6,
+        "scheduled_share": 0.5,
+        "unscheduled": {
+          "no_time": 6
+        },
+        "travel_min": 354,
+        "travel_before_2opt": 354,
+        "two_opt_gain_min": 0,
+        "wait_min": 29,
+        "total_score": 3.8
+      },
+      {
+        "city": "Ереван",
+        "items": 12,
+        "scheduled": 10,
+        "scheduled_share": 0.8333,
+        "unscheduled": {
+          "no_time": 2
+        },
+        "travel_min": 236,
+        "travel_before_2opt": 236,
+        "two_opt_gain_min": 0,
+        "wait_min": 81,
+        "total_score": 7.7
+      },
+      {
+        "city": "Дилижан",
+        "items": 12,
+        "scheduled": 10,
+        "scheduled_share": 0.8333,
+        "unscheduled": {
+          "no_time": 2
+        },
+        "travel_min": 320,
+        "travel_before_2opt": 320,
+        "two_opt_gain_min": 0,
+        "wait_min": 29,
+        "total_score": 6.5
+      },
+      {
+        "city": "Стамбул",
+        "items": 12,
+        "scheduled": 11,
+        "scheduled_share": 0.9167,
+        "unscheduled": {
+          "no_time": 1
+        },
+        "travel_min": 84,
+        "travel_before_2opt": 84,
+        "two_opt_gain_min": 0,
+        "wait_min": 0,
+        "total_score": 9.3
+      },
+      {
+        "city": "Анталья",
+        "items": 12,
+        "scheduled": 8,
+        "scheduled_share": 0.6667,
+        "unscheduled": {
+          "no_time": 4
+        },
+        "travel_min": 301,
+        "travel_before_2opt": 301,
+        "two_opt_gain_min": 0,
+        "wait_min": 0,
+        "total_score": 5.8
+      },
+      {
+        "city": "Аланья",
+        "items": 12,
+        "scheduled": 9,
+        "scheduled_share": 0.75,
+        "unscheduled": {
+          "no_time": 3
+        },
+        "travel_min": 121,
+        "travel_before_2opt": 121,
+        "two_opt_gain_min": 0,
+        "wait_min": 26,
+        "total_score": 6.5
+      },
+      {
+        "city": "Бодрум",
+        "items": 12,
+        "scheduled": 9,
+        "scheduled_share": 0.75,
+        "unscheduled": {
+          "no_time": 3
+        },
+        "travel_min": 53,
+        "travel_before_2opt": 53,
+        "two_opt_gain_min": 0,
+        "wait_min": 0,
+        "total_score": 6.1
+      },
+      {
+        "city": "Гёреме (Каппадокия)",
+        "items": 12,
+        "scheduled": 9,
+        "scheduled_share": 0.75,
+        "unscheduled": {
+          "no_time": 3
+        },
+        "travel_min": 184,
+        "travel_before_2opt": 184,
+        "two_opt_gain_min": 0,
+        "wait_min": 0,
+        "total_score": 6.9
+      },
+      {
+        "city": "Хургада",
+        "items": 12,
+        "scheduled": 6,
+        "scheduled_share": 0.5,
+        "unscheduled": {
+          "no_time": 6
+        },
+        "travel_min": 193,
+        "travel_before_2opt": 193,
+        "two_opt_gain_min": 0,
+        "wait_min": 0,
+        "total_score": 3.6
+      },
+      {
+        "city": "Шарм-эль-Шейх",
+        "items": 12,
+        "scheduled": 7,
+        "scheduled_share": 0.5833,
+        "unscheduled": {
+          "no_time": 5
+        },
+        "travel_min": 160,
+        "travel_before_2opt": 160,
+        "two_opt_gain_min": 0,
+        "wait_min": 0,
+        "total_score": 4.8
+      },
+      {
+        "city": "Каир",
+        "items": 12,
+        "scheduled": 9,
+        "scheduled_share": 0.75,
+        "unscheduled": {
+          "no_time": 3
+        },
+        "travel_min": 114,
+        "travel_before_2opt": 114,
+        "two_opt_gain_min": 0,
+        "wait_min": 0,
+        "total_score": 6.3
+      },
+      {
+        "city": "Дубай",
+        "items": 12,
+        "scheduled": 8,
+        "scheduled_share": 0.6667,
+        "unscheduled": {
+          "no_time": 4
+        },
+        "travel_min": 188,
+        "travel_before_2opt": 198,
+        "two_opt_gain_min": 10,
+        "wait_min": 54,
+        "total_score": 6.2
+      },
+      {
+        "city": "Абу-Даби",
+        "items": 12,
+        "scheduled": 8,
+        "scheduled_share": 0.6667,
+        "unscheduled": {
+          "no_time": 4
+        },
+        "travel_min": 203,
+        "travel_before_2opt": 203,
+        "two_opt_gain_min": 0,
+        "wait_min": 0,
+        "total_score": 5.6
+      },
+      {
+        "city": "Рас-эль-Хайма",
+        "items": 12,
+        "scheduled": 8,
+        "scheduled_share": 0.6667,
+        "unscheduled": {
+          "no_time": 4
+        },
+        "travel_min": 380,
+        "travel_before_2opt": 380,
+        "two_opt_gain_min": 0,
+        "wait_min": 0,
+        "total_score": 4.4
+      },
+      {
+        "city": "Будва",
+        "items": 12,
+        "scheduled": 9,
+        "scheduled_share": 0.75,
+        "unscheduled": {
+          "no_time": 3
+        },
+        "travel_min": 188,
+        "travel_before_2opt": 188,
+        "two_opt_gain_min": 0,
+        "wait_min": 0,
+        "total_score": 6.0
+      },
+      {
+        "city": "Котор",
+        "items": 12,
+        "scheduled": 10,
+        "scheduled_share": 0.8333,
+        "unscheduled": {
+          "no_time": 2
+        },
+        "travel_min": 196,
+        "travel_before_2opt": 197,
+        "two_opt_gain_min": 1,
+        "wait_min": 29,
+        "total_score": 7.0
+      },
+      {
+        "city": "Улцинь",
+        "items": 12,
+        "scheduled": 7,
+        "scheduled_share": 0.5833,
+        "unscheduled": {
+          "no_time": 5
+        },
+        "travel_min": 157,
+        "travel_before_2opt": 157,
+        "two_opt_gain_min": 0,
+        "wait_min": 0,
+        "total_score": 4.1
+      },
+      {
+        "city": "Рим",
+        "items": 12,
+        "scheduled": 11,
+        "scheduled_share": 0.9167,
+        "unscheduled": {
+          "no_time": 1
+        },
+        "travel_min": 108,
+        "travel_before_2opt": 108,
+        "two_opt_gain_min": 0,
+        "wait_min": 0,
+        "total_score": 9.2
+      },
+      {
+        "city": "Флоренция",
+        "items": 12,
+        "scheduled": 11,
+        "scheduled_share": 0.9167,
+        "unscheduled": {
+          "no_time": 1
+        },
+        "travel_min": 47,
+        "travel_before_2opt": 48,
+        "two_opt_gain_min": 1,
+        "wait_min": 0,
+        "total_score": 8.8
+      },
+      {
+        "city": "Венеция",
+        "items": 12,
+        "scheduled": 10,
+        "scheduled_share": 0.8333,
+        "unscheduled": {
+          "no_time": 2
+        },
+        "travel_min": 74,
+        "travel_before_2opt": 78,
+        "two_opt_gain_min": 4,
+        "wait_min": 163,
+        "total_score": 7.8
+      },
+      {
+        "city": "Неаполь",
+        "items": 12,
+        "scheduled": 8,
+        "scheduled_share": 0.6667,
+        "unscheduled": {
+          "no_time": 4
+        },
+        "travel_min": 55,
+        "travel_before_2opt": 55,
+        "two_opt_gain_min": 0,
+        "wait_min": 23,
+        "total_score": 5.9
+      },
+      {
+        "city": "Барселона",
+        "items": 12,
+        "scheduled": 11,
+        "scheduled_share": 0.9167,
+        "unscheduled": {
+          "no_time": 1
+        },
+        "travel_min": 126,
+        "travel_before_2opt": 127,
+        "two_opt_gain_min": 1,
+        "wait_min": 0,
+        "total_score": 8.7
+      },
+      {
+        "city": "Мадрид",
+        "items": 12,
+        "scheduled": 10,
+        "scheduled_share": 0.8333,
+        "unscheduled": {
+          "no_time": 2
+        },
+        "travel_min": 74,
+        "travel_before_2opt": 74,
+        "two_opt_gain_min": 0,
+        "wait_min": 69,
+        "total_score": 8.0
+      },
+      {
+        "city": "Малага",
+        "items": 12,
+        "scheduled": 10,
+        "scheduled_share": 0.8333,
+        "unscheduled": {
+          "no_time": 2
+        },
+        "travel_min": 57,
+        "travel_before_2opt": 57,
+        "two_opt_gain_min": 0,
+        "wait_min": 56,
+        "total_score": 7.0
+      },
+      {
+        "city": "Пальма-де-Майорка",
+        "items": 12,
+        "scheduled": 7,
+        "scheduled_share": 0.5833,
+        "unscheduled": {
+          "no_time": 5
+        },
+        "travel_min": 152,
+        "travel_before_2opt": 152,
+        "two_opt_gain_min": 0,
+        "wait_min": 40,
+        "total_score": 5.3
+      },
+      {
+        "city": "Санта-Крус-де-Тенерифе",
+        "items": 12,
+        "scheduled": 5,
+        "scheduled_share": 0.4167,
+        "unscheduled": {
+          "no_time": 7
+        },
+        "travel_min": 285,
+        "travel_before_2opt": 285,
+        "two_opt_gain_min": 0,
+        "wait_min": 0,
+        "total_score": 3.3
+      }
+    ]
+  },
+  "seed_cities_7_days": {
+    "days": 7,
+    "cities": 33,
+    "time": {
+      "mean_ms": 0.469,
+      "median_ms": 0.463,
+      "p95_ms": 0.574,
+      "max_ms": 0.588
+    },
+    "mean_scheduled_share": 0.8914,
+    "mean_travel_min": 367.7,
+    "per_city": [
+      {
+        "city": "Москва",
+        "items": 12,
+        "scheduled": 12,
+        "scheduled_share": 1.0,
+        "unscheduled": {},
+        "travel_min": 241,
+        "travel_before_2opt": 241,
+        "two_opt_gain_min": 0,
+        "wait_min": 167,
+        "total_score": 9.8
+      },
+      {
+        "city": "Санкт-Петербург",
+        "items": 12,
+        "scheduled": 11,
+        "scheduled_share": 0.9167,
+        "unscheduled": {
+          "no_time": 1
+        },
+        "travel_min": 114,
+        "travel_before_2opt": 114,
+        "two_opt_gain_min": 0,
+        "wait_min": 134,
+        "total_score": 8.9
+      },
+      {
+        "city": "Сочи",
+        "items": 12,
+        "scheduled": 10,
+        "scheduled_share": 0.8333,
+        "unscheduled": {
+          "no_time": 2
+        },
+        "travel_min": 588,
+        "travel_before_2opt": 588,
+        "two_opt_gain_min": 0,
+        "wait_min": 29,
+        "total_score": 6.7
+      },
+      {
+        "city": "Казань",
+        "items": 12,
+        "scheduled": 12,
+        "scheduled_share": 1.0,
+        "unscheduled": {},
+        "travel_min": 153,
+        "travel_before_2opt": 153,
+        "two_opt_gain_min": 0,
+        "wait_min": 29,
+        "total_score": 8.3
+      },
+      {
+        "city": "Тбилиси",
+        "items": 12,
+        "scheduled": 12,
+        "scheduled_share": 1.0,
+        "unscheduled": {},
+        "travel_min": 211,
+        "travel_before_2opt": 211,
+        "two_opt_gain_min": 0,
+        "wait_min": 45,
+        "total_score": 9.1
+      },
+      {
+        "city": "Батуми",
+        "items": 12,
+        "scheduled": 12,
+        "scheduled_share": 1.0,
+        "unscheduled": {},
+        "travel_min": 457,
+        "travel_before_2opt": 457,
+        "two_opt_gain_min": 0,
+        "wait_min": 82,
+        "total_score": 8.5
+      },
+      {
+        "city": "Кутаиси",
+        "items": 12,
+        "scheduled": 12,
+        "scheduled_share": 1.0,
+        "unscheduled": {},
+        "travel_min": 800,
+        "travel_before_2opt": 800,
+        "two_opt_gain_min": 0,
+        "wait_min": 23,
+        "total_score": 8.2
+      },
+      {
+        "city": "Степанцминда (Казбеги)",
+        "items": 12,
+        "scheduled": 9,
+        "scheduled_share": 0.75,
+        "unscheduled": {
+          "no_time": 3
+        },
+        "travel_min": 938,
+        "travel_before_2opt": 938,
+        "two_opt_gain_min": 0,
+        "wait_min": 29,
+        "total_score": 5.9
+      },
+      {
+        "city": "Ереван",
+        "items": 12,
+        "scheduled": 12,
+        "scheduled_share": 1.0,
+        "unscheduled": {},
+        "travel_min": 724,
+        "travel_before_2opt": 724,
+        "two_opt_gain_min": 0,
+        "wait_min": 114,
+        "total_score": 9.3
+      },
+      {
+        "city": "Дилижан",
+        "items": 12,
+        "scheduled": 12,
+        "scheduled_share": 1.0,
+        "unscheduled": {},
+        "travel_min": 678,
+        "travel_before_2opt": 678,
+        "two_opt_gain_min": 0,
+        "wait_min": 29,
+        "total_score": 7.5
+      },
+      {
+        "city": "Стамбул",
+        "items": 12,
+        "scheduled": 11,
+        "scheduled_share": 0.9167,
+        "unscheduled": {
+          "no_time": 1
+        },
+        "travel_min": 99,
+        "travel_before_2opt": 99,
+        "two_opt_gain_min": 0,
+        "wait_min": 0,
+        "total_score": 9.3
+      },
+      {
+        "city": "Анталья",
+        "items": 12,
+        "scheduled": 11,
+        "scheduled_share": 0.9167,
+        "unscheduled": {
+          "no_time": 1
+        },
+        "travel_min": 578,
+        "travel_before_2opt": 578,
+        "two_opt_gain_min": 0,
+        "wait_min": 0,
+        "total_score": 8.1
+      },
+      {
+        "city": "Аланья",
+        "items": 12,
+        "scheduled": 12,
+        "scheduled_share": 1.0,
+        "unscheduled": {},
+        "travel_min": 358,
+        "travel_before_2opt": 358,
+        "two_opt_gain_min": 0,
+        "wait_min": 26,
+        "total_score": 8.6
+      },
+      {
+        "city": "Бодрум",
+        "items": 12,
+        "scheduled": 11,
+        "scheduled_share": 0.9167,
+        "unscheduled": {
+          "no_time": 1
+        },
+        "travel_min": 180,
+        "travel_before_2opt": 180,
+        "two_opt_gain_min": 0,
+        "wait_min": 0,
+        "total_score": 7.4
+      },
+      {
+        "city": "Гёреме (Каппадокия)",
+        "items": 12,
+        "scheduled": 11,
+        "scheduled_share": 0.9167,
+        "unscheduled": {
+          "no_time": 1
+        },
+        "travel_min": 648,
+        "travel_before_2opt": 648,
+        "two_opt_gain_min": 0,
+        "wait_min": 0,
+        "total_score": 8.3
+      },
+      {
+        "city": "Хургада",
+        "items": 12,
+        "scheduled": 8,
+        "scheduled_share": 0.6667,
+        "unscheduled": {
+          "no_time": 4
+        },
+        "travel_min": 497,
+        "travel_before_2opt": 497,
+        "two_opt_gain_min": 0,
+        "wait_min": 0,
+        "total_score": 5.0
+      },
+      {
+        "city": "Шарм-эль-Шейх",
+        "items": 12,
+        "scheduled": 8,
+        "scheduled_share": 0.6667,
+        "unscheduled": {
+          "no_time": 4
+        },
+        "travel_min": 375,
+        "travel_before_2opt": 375,
+        "two_opt_gain_min": 0,
+        "wait_min": 0,
+        "total_score": 5.5
+      },
+      {
+        "city": "Каир",
+        "items": 12,
+        "scheduled": 12,
+        "scheduled_share": 1.0,
+        "unscheduled": {},
+        "travel_min": 397,
+        "travel_before_2opt": 397,
+        "two_opt_gain_min": 0,
+        "wait_min": 0,
+        "total_score": 9.0
+      },
+      {
+        "city": "Дубай",
+        "items": 12,
+        "scheduled": 9,
+        "scheduled_share": 0.75,
+        "unscheduled": {
+          "no_time": 3
+        },
+        "travel_min": 296,
+        "travel_before_2opt": 296,
+        "two_opt_gain_min": 0,
+        "wait_min": 93,
+        "total_score": 7.0
+      },
+      {
+        "city": "Абу-Даби",
+        "items": 12,
+        "scheduled": 9,
+        "scheduled_share": 0.75,
+        "unscheduled": {
+          "no_time": 3
+        },
+        "travel_min": 360,
+        "travel_before_2opt": 360,
+        "two_opt_gain_min": 0,
+        "wait_min": 0,
+        "total_score": 6.2
+      },
+      {
+        "city": "Рас-эль-Хайма",
+        "items": 12,
+        "scheduled": 11,
+        "scheduled_share": 0.9167,
+        "unscheduled": {
+          "no_time": 1
+        },
+        "travel_min": 790,
+        "travel_before_2opt": 790,
+        "two_opt_gain_min": 0,
+        "wait_min": 7,
+        "total_score": 6.7
+      },
+      {
+        "city": "Будва",
+        "items": 12,
+        "scheduled": 11,
+        "scheduled_share": 0.9167,
+        "unscheduled": {
+          "no_time": 1
+        },
+        "travel_min": 217,
+        "travel_before_2opt": 217,
+        "two_opt_gain_min": 0,
+        "wait_min": 0,
+        "total_score": 7.3
+      },
+      {
+        "city": "Котор",
+        "items": 12,
+        "scheduled": 12,
+        "scheduled_share": 1.0,
+        "unscheduled": {},
+        "travel_min": 368,
+        "travel_before_2opt": 368,
+        "two_opt_gain_min": 0,
+        "wait_min": 29,
+        "total_score": 8.4
+      },
+      {
+        "city": "Улцинь",
+        "items": 12,
+        "scheduled": 11,
+        "scheduled_share": 0.9167,
+        "unscheduled": {
+          "no_time": 1
+        },
+        "travel_min": 543,
+        "travel_before_2opt": 543,
+        "two_opt_gain_min": 0,
+        "wait_min": 0,
+        "total_score": 7.1
+      },
+      {
+        "city": "Рим",
+        "items": 12,
+        "scheduled": 12,
+        "scheduled_share": 1.0,
+        "unscheduled": {},
+        "travel_min": 140,
+        "travel_before_2opt": 140,
+        "two_opt_gain_min": 0,
+        "wait_min": 0,
+        "total_score": 10.2
+      },
+      {
+        "city": "Флоренция",
+        "items": 12,
+        "scheduled": 12,
+        "scheduled_share": 1.0,
+        "unscheduled": {},
+        "travel_min": 87,
+        "travel_before_2opt": 87,
+        "two_opt_gain_min": 0,
+        "wait_min": 19,
+        "total_score": 9.4
+      },
+      {
+        "city": "Венеция",
+        "items": 12,
+        "scheduled": 12,
+        "scheduled_share": 1.0,
+        "unscheduled": {},
+        "travel_min": 189,
+        "travel_before_2opt": 189,
+        "two_opt_gain_min": 0,
+        "wait_min": 214,
+        "total_score": 9.1
+      },
+      {
+        "city": "Неаполь",
+        "items": 12,
+        "scheduled": 9,
+        "scheduled_share": 0.75,
+        "unscheduled": {
+          "no_time": 3
+        },
+        "travel_min": 176,
+        "travel_before_2opt": 176,
+        "two_opt_gain_min": 0,
+        "wait_min": 23,
+        "total_score": 6.8
+      },
+      {
+        "city": "Барселона",
+        "items": 12,
+        "scheduled": 12,
+        "scheduled_share": 1.0,
+        "unscheduled": {},
+        "travel_min": 137,
+        "travel_before_2opt": 137,
+        "two_opt_gain_min": 0,
+        "wait_min": 23,
+        "total_score": 9.5
+      },
+      {
+        "city": "Мадрид",
+        "items": 12,
+        "scheduled": 11,
+        "scheduled_share": 0.9167,
+        "unscheduled": {
+          "no_time": 1
+        },
+        "travel_min": 101,
+        "travel_before_2opt": 101,
+        "two_opt_gain_min": 0,
+        "wait_min": 95,
+        "total_score": 8.7
+      },
+      {
+        "city": "Малага",
+        "items": 12,
+        "scheduled": 10,
+        "scheduled_share": 0.8333,
+        "unscheduled": {
+          "no_time": 2
+        },
+        "travel_min": 65,
+        "travel_before_2opt": 65,
+        "two_opt_gain_min": 0,
+        "wait_min": 56,
+        "total_score": 7.0
+      },
+      {
+        "city": "Пальма-де-Майорка",
+        "items": 12,
+        "scheduled": 8,
+        "scheduled_share": 0.6667,
+        "unscheduled": {
+          "no_time": 4
+        },
+        "travel_min": 143,
+        "travel_before_2opt": 143,
+        "two_opt_gain_min": 0,
+        "wait_min": 67,
+        "total_score": 6.0
+      },
+      {
+        "city": "Санта-Крус-де-Тенерифе",
+        "items": 12,
+        "scheduled": 6,
+        "scheduled_share": 0.5,
+        "unscheduled": {
+          "no_time": 6
+        },
+        "travel_min": 485,
+        "travel_before_2opt": 485,
+        "two_opt_gain_min": 0,
+        "wait_min": 0,
+        "total_score": 3.9
+      }
+    ]
+  }
+}

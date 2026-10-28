@@ -11,7 +11,7 @@ import pytest
 from fastapi.testclient import TestClient
 from pydantic import SecretStr
 
-from app.config import Settings
+from app.config import DEFAULT_SHARED_DIR, Settings, resolve_features
 from app.llm.base import ProviderError
 from app.main import create_app
 
@@ -126,3 +126,13 @@ def make_client() -> Iterator[Callable[..., TestClient]]:
 @pytest.fixture
 def client(make_client: Callable[..., TestClient]) -> TestClient:
     return make_client()
+
+
+# Набор флагов редакции diploma из shared/features.json (без переопределений окружения).
+DIPLOMA_FEATURES = resolve_features("diploma", DEFAULT_SHARED_DIR, overrides={})
+
+
+@pytest.fixture
+def diploma_client(make_client: Callable[..., TestClient]) -> TestClient:
+    """Приложение редакции diploma (все дипломные флаги включены), модели — фейки."""
+    return make_client(features=dict(DIPLOMA_FEATURES), edition="diploma")
