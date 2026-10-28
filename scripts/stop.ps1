@@ -22,6 +22,7 @@ try {
 
     if (-not $KeepOllama) { Stop-SavedProcess 'ollama' }
     Stop-PgCluster
+    Remove-Item (Join-Path $Runtime 'edition.running') -ErrorAction SilentlyContinue
     Write-Host ''
     Write-Ok 'Все узлы остановлены'
     exit 0

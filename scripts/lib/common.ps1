@@ -74,6 +74,15 @@ function Import-DotEnv([switch]$ToProcess) {
     return $vars
 }
 
+# Записывает (или заменяет) значение в .env, сохраняя остальные строки.
+function Set-EnvValue([string]$Key, [string]$Value) {
+    $lines = Get-Content -Path $EnvFile -Encoding UTF8
+    $found = $false
+    $out = @(foreach ($l in $lines) { if ($l -match "^$Key=") { $found = $true; "$Key=$Value" } else { $l } })
+    if (-not $found) { $out += "$Key=$Value" }
+    [System.IO.File]::WriteAllLines($EnvFile, $out, (New-Object System.Text.UTF8Encoding($false)))
+}
+
 function Find-PgBin {
     $candidates = @()
     if ($env:PG_BIN) { $candidates += $env:PG_BIN }

@@ -1,6 +1,6 @@
 ﻿# Запуск всех узлов «ТурПодбор». При первом запуске автоматически выполняет setup.ps1.
-# Использование: .\scripts\start.ps1 [-NoBrowser]
-param([switch]$NoBrowser)
+# Использование: .\scripts\start.ps1 [-NoBrowser] [-Edition coursework|diploma]
+param([switch]$NoBrowser, [ValidateSet('coursework', 'diploma')][string]$Edition)
 . "$PSScriptRoot\lib\common.ps1"
 . "$PSScriptRoot\lib\prereq.ps1"
 . "$PSScriptRoot\lib\db.ps1"
@@ -17,10 +17,30 @@ try {
     Write-Host ''
     Write-Host 'ТурПодбор — запуск' -ForegroundColor White
     Write-Host '------------------'
+    if ($Edition) { Set-EnvValue 'EDITION' $Edition }
     $vars = Import-DotEnv -ToProcess
     Refresh-Path
+    $edition = $vars['EDITION']
+    if (-not $edition) { $edition = 'coursework' }
+    if ($edition -eq 'diploma') { Write-Ok 'Редакция: дипломный проект' } else { Write-Ok 'Редакция: курсовой проект' }
+    if ((Test-ProcessAlive 'backend') -or (Test-ProcessAlive 'ai-service')) {
+        $running = Get-Content (Join-Path $Runtime 'edition.running') -ErrorAction SilentlyContinue
+        if ($running -and $running.Trim() -ne $edition) { throw "Система уже запущена в другой редакции ($running). Сначала выполните stop.cmd." }
+    }
 
     Start-PgCluster
+
+    # При смене редакции применяем её миграции (дипломная ветка добавляет таблицы поверх курсовой).
+    $appliedFile = Join-Path $Runtime 'edition.applied'
+    $applied = Get-Content $appliedFile -ErrorAction SilentlyContinue
+    if (-not $applied -or $applied.Trim() -ne $edition) {
+        Write-Step "Миграции базы данных для редакции $edition"
+        Push-Location (Join-Path $Root 'backend')
+        try {
+            if ((Invoke-Native (Get-VenvPython 'backend') @('-m', 'app.cli', 'migrate')) -ne 0) { throw 'Миграции не применены' }
+        } finally { Pop-Location }
+        Set-Content -Path $appliedFile -Value $edition -Encoding ASCII
+    }
     Start-OllamaIfNeeded
     Start-PythonService 'ai-service' 'ai-service' ([int]$vars['AI_SERVICE_PORT']) "http://127.0.0.1:$($vars['AI_SERVICE_PORT'])/v1/health"
     Start-PythonService 'backend' 'backend' ([int]$vars['BACKEND_PORT']) "http://127.0.0.1:$($vars['BACKEND_PORT'])/api/health"
@@ -42,6 +62,7 @@ try {
         if ((Invoke-Native (Find-Caddy) @('trust', '--address', '127.0.0.1:2019')) -eq 0) { Set-Content -Path $trusted -Value '1' -Encoding ASCII; Write-Ok 'Сертификат установлен' }
     }
 
+    Set-Content -Path (Join-Path $Runtime 'edition.running') -Value $edition -Encoding ASCII
     $url = "https://localhost:$($vars['CADDY_PORT'])"
     Write-Host ''
     Write-Ok "Система запущена: $url"
