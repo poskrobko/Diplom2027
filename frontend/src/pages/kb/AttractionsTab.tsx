@@ -3,7 +3,7 @@ import { Badge, Box, Button, Group, Modal, NumberInput, Pagination, Select, Simp
 import { useDebouncedValue } from '@mantine/hooks';
 import { notifications } from '@mantine/notifications';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Controller, useForm } from 'react-hook-form';
+import { Controller, useForm, useWatch } from 'react-hook-form';
 import { z } from 'zod';
 import { useKbAttractions, useSaveAttraction } from '../../api/queries/kb';
 import type { Attraction } from '../../api/types';
@@ -12,6 +12,7 @@ import { ATTRACTION_CATEGORIES } from '../../data/reference';
 import { formatDuration, formatMoney } from '../../utils/format';
 import { applyServerErrors } from '../../utils/forms';
 import { CitySelect, KbToolbar, RowActions, StatusBadge } from './common';
+import { OsmLookupSlot } from '../../features/slots';
 
 const PAGE_SIZE = 20;
 const n = (msg: string) => z.number({ error: msg });
@@ -50,6 +51,7 @@ function AttractionForm({ item, onClose }: { item: Attraction | null; onClose: (
         }
       : { name: '', description: '', latitude: null, longitude: null, price_usd: 0, popularity: 5, visit_duration_min: 60, opening_hours: null },
   });
+  const [watchName, watchCity] = useWatch({ control: form.control, name: ['name', 'city_id'] });
   const onSubmit = form.handleSubmit(async (values) => {
     try {
       await save.mutateAsync({ id: item?.id ?? null, input: { ...values, opening_hours: values.opening_hours?.trim() || null } });
@@ -123,6 +125,17 @@ function AttractionForm({ item, onClose }: { item: Attraction | null; onClose: (
           {numberField('latitude', 'Широта', { decimalScale: 6 }, false)}
           {numberField('longitude', 'Долгота', { decimalScale: 6 }, false)}
         </SimpleGrid>
+        <OsmLookupSlot
+          query={watchName ?? ''}
+          cityId={watchCity ?? null}
+          fills="координаты и часы работы (если они есть в OpenStreetMap)"
+          onPick={(c) => {
+            if (!form.getValues('name')?.trim()) form.setValue('name', c.name, { shouldDirty: true });
+            form.setValue('latitude', c.lat, { shouldDirty: true, shouldValidate: true });
+            form.setValue('longitude', c.lon, { shouldDirty: true, shouldValidate: true });
+            if (c.opening_hours) form.setValue('opening_hours', c.opening_hours, { shouldDirty: true });
+          }}
+        />
         <Controller
           control={form.control}
           name="opening_hours"

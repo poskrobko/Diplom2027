@@ -7,6 +7,7 @@ import {
   IconChartBar,
   IconCloudRain,
   IconInfoCircle,
+  IconMap,
   IconMapPin,
   IconPlaneDeparture,
   IconTicket,
@@ -23,6 +24,8 @@ import { ClimateChart } from '../../components/charts/ClimateChart';
 import { EmptyState, ErrorState, LoadingState } from '../../components/states';
 import { criterionInfo } from '../../data/criteria';
 import { formatHours, formatMoney, formatNumber } from '../../utils/format';
+import { useAppConfig } from '../../config/ConfigContext';
+import { CityMapPanel } from '../../features/slots';
 
 function Fact({ icon: Icon, label, value }: { icon: typeof IconWallet; label: string; value: string }) {
   return (
@@ -47,6 +50,8 @@ export function CityPage() {
   const city = useCity(id);
   const { user } = useAuth();
   const [category, setCategory] = useState<string>('all');
+  // Дипломная редакция (флаг catalog_map): вкладка с картой отелей и достопримечательностей.
+  const mapEnabled = useAppConfig().isEnabled('catalog_map');
 
   if (city.isPending) return <LoadingState />;
   if (city.isError) return <ErrorState error={city.error} onRetry={() => void city.refetch()} />;
@@ -99,6 +104,11 @@ export function CityPage() {
           <Tabs.Tab value="attractions" leftSection={<IconBuildingMonument size={18} />}>
             Достопримечательности ({c.attractions.length})
           </Tabs.Tab>
+          {mapEnabled && (
+            <Tabs.Tab value="map" leftSection={<IconMap size={18} />}>
+              На карте
+            </Tabs.Tab>
+          )}
         </Tabs.List>
 
         <Tabs.Panel value="about">
@@ -196,6 +206,12 @@ export function CityPage() {
             </Stack>
           )}
         </Tabs.Panel>
+
+        {mapEnabled && (
+          <Tabs.Panel value="map">
+            <CityMapPanel city={c} />
+          </Tabs.Panel>
+        )}
       </Tabs>
     </>
   );

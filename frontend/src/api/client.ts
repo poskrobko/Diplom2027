@@ -150,6 +150,8 @@ export type Query = Record<string, string | number | boolean | null | undefined>
 export interface RequestOptions {
   method?: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
   body?: unknown;
+  /** Тело как есть (FormData для загрузки файла) — Content-Type выставляет браузер. */
+  formData?: FormData;
   query?: Query;
   signal?: AbortSignal;
   /** false — не подставлять токен и не пытаться обновить его (вход, регистрация). */
@@ -170,13 +172,13 @@ export function buildUrl(path: string, query?: Query): string {
 
 async function send(path: string, options: RequestOptions): Promise<Response> {
   const headers: Record<string, string> = { Accept: 'application/json' };
-  if (options.body !== undefined) headers['Content-Type'] = 'application/json';
+  if (options.body !== undefined && !options.formData) headers['Content-Type'] = 'application/json';
   if (options.auth !== false && accessToken) headers.Authorization = `Bearer ${accessToken}`;
   try {
     return await fetch(buildUrl(path, options.query), {
       method: options.method ?? 'GET',
       headers,
-      body: options.body !== undefined ? JSON.stringify(options.body) : undefined,
+      body: options.formData ?? (options.body !== undefined ? JSON.stringify(options.body) : undefined),
       signal: options.signal,
     });
   } catch (e) {
@@ -185,19 +187,40 @@ async function send(path: string, options: RequestOptions): Promise<Response> {
   }
 }
 
-export async function apiRequest<T>(path: string, options: RequestOptions = {}): Promise<T> {
+/** Запрос с повтором после обновления токенов; ошибки разбираются в ApiError. */
+async function sendChecked(path: string, options: RequestOptions): Promise<Response> {
   let response = await send(path, options);
-
   if (response.status === 401 && options.auth !== false && readRefresh()) {
     const refreshed = await refreshTokens();
     if (refreshed) response = await send(path, options);
   }
-
   if (!response.ok) {
     const error = await parseError(response);
     if (response.status === 401 && options.auth !== false) session.clear();
     throw error;
   }
+  return response;
+}
+
+/** Скачать файл с авторизацией (шаблоны импорта): имя берётся из Content-Disposition. */
+export async function apiDownload(path: string, query: Query | undefined, fallbackName: string): Promise<void> {
+  const response = await sendChecked(path, { query });
+  const blob = await response.blob();
+  const disposition = response.headers.get('Content-Disposition') ?? '';
+  const match = /filename\*?=(?:UTF-8'')?"?([^";]+)"?/i.exec(disposition);
+  const name = match ? decodeURIComponent(match[1]) : fallbackName;
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = name;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+export async function apiRequest<T>(path: string, options: RequestOptions = {}): Promise<T> {
+  const response = await sendChecked(path, options);
   if (response.status === 204) return undefined as T;
   const text = await response.text();
   return (text ? JSON.parse(text) : undefined) as T;
@@ -205,8 +228,9 @@ export async function apiRequest<T>(path: string, options: RequestOptions = {}):
 
 export const api = {
   get: <T>(path: string, query?: Query, signal?: AbortSignal) => apiRequest<T>(path, { query, signal }),
-  post: <T>(path: string, body?: unknown) => apiRequest<T>(path, { method: 'POST', body: body ?? {} }),
+  post: <T>(path: string, body?: unknown, signal?: AbortSignal) => apiRequest<T>(path, { method: 'POST', body: body ?? {}, signal }),
   put: <T>(path: string, body: unknown) => apiRequest<T>(path, { method: 'PUT', body }),
   patch: <T>(path: string, body: unknown) => apiRequest<T>(path, { method: 'PATCH', body }),
   del: <T = void>(path: string) => apiRequest<T>(path, { method: 'DELETE' }),
+  upload: <T>(path: string, formData: FormData, query?: Query) => apiRequest<T>(path, { method: 'POST', formData, body: {}, query }),
 };

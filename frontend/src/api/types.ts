@@ -371,6 +371,8 @@ export interface SelectionInput {
   hotel_id: number | null;
   attraction_ids: number[];
   title?: string;
+  /** Дипломная редакция (флаг route): маршрут по дням, сохраняемый вместе с подборкой. */
+  route?: unknown;
 }
 export interface SelectionShort {
   id: number;
@@ -437,4 +439,298 @@ export interface SystemInfo {
     [key: string]: unknown;
   };
   [key: string]: unknown;
+}
+
+// =====================================================================================
+// Дипломная редакция — типы по docs/contracts/08-diploma.md. Поля, форма которых в контракте
+// описана не полностью, помечены необязательными; клиент разбирает их защитно (features/*/normalize).
+// =====================================================================================
+
+export type WeightMode = 'direct' | 'ahp';
+
+/** Профиль дипломной редакции может содержать способ задания весов (08 §2). */
+export interface ProfileDiploma extends Profile {
+  weight_mode?: WeightMode;
+}
+
+// ---------- SAW, VIKOR, сводный рейтинг (08 §1) ----------
+export interface MethodRankItem {
+  city_id: number;
+  rank: number;
+  score: number;
+}
+export interface VikorInfo {
+  S?: Record<string, number>;
+  R?: Record<string, number>;
+  Q?: Record<string, number>;
+  dq?: number;
+  c1: boolean;
+  c2: boolean;
+  compromise_set: number[];
+}
+export interface RunMethod {
+  code: string;
+  name: string;
+  results: MethodRankItem[];
+  vikor?: VikorInfo;
+}
+export interface ConsensusItem {
+  city_id: number;
+  rank: number;
+  borda: number;
+  ranks: Record<string, number>;
+}
+export interface Agreement {
+  same_leader: boolean;
+  kendall_w: number;
+}
+export interface RunDiplomaExtras {
+  methods?: RunMethod[];
+  consensus?: ConsensusItem[];
+  agreement?: Agreement;
+}
+/** GET /api/recommendations/{id}/methods/{code} — полный рейтинг метода. */
+export interface MethodRunResponse {
+  code?: string;
+  method?: string;
+  name?: string;
+  method_name?: string;
+  criteria?: RunCriterion[];
+  results: RecommendationResult[];
+  vikor?: VikorInfo;
+}
+
+// ---------- МАИ (08 §2) ----------
+export interface AhpMatrixInput {
+  code: string;
+  items: string[];
+  /** Построчно элементы над диагональю: строка i — a[i][i+1] … a[i][n−1]. */
+  upper: number[][];
+}
+export interface AhpSuggestion {
+  row: string;
+  col: string;
+  current: number;
+  recommended: number;
+}
+export interface AhpMatrixResult {
+  code: string;
+  weights: Record<string, number>;
+  lambda_max: number;
+  ci: number;
+  cr: number;
+  consistent: boolean;
+  suggestion: AhpSuggestion | null;
+}
+export interface AhpResult {
+  matrices: AhpMatrixResult[];
+  global_weights: Record<string, number>;
+  consistent: boolean;
+  names?: Record<string, string>;
+}
+
+// ---------- Анализ чувствительности (08 §3) ----------
+export interface SensitivityCriterion {
+  code: string;
+  name?: string;
+  weight: number;
+  low: number;
+  high: number;
+  leader_below: number | null;
+  leader_above: number | null;
+  margin: number;
+}
+export interface SensitivityPoint {
+  w: number;
+  scores: Record<string, number>;
+}
+export interface SensitivityResult {
+  method: string;
+  leader: number;
+  criteria: SensitivityCriterion[];
+  stability: number;
+  curves: Record<string, SensitivityPoint[]>;
+  /** Названия (форма в контракте не уточнена): словарь id → имя или список городов. */
+  cities?: Record<string, string> | { id: number; name: string }[];
+  city_names?: Record<string, string>;
+}
+export interface WhatIfInput {
+  weights?: Record<string, number>;
+  weights_normalized?: Record<string, number>;
+  method: string;
+}
+export interface WhatIfResponse {
+  results: RecommendationResult[];
+}
+
+// ---------- Маршрут (08 §4) ----------
+export type UnscheduledReason = 'closed' | 'no_time' | 'no_coordinates';
+export interface RouteStop {
+  id: number;
+  name?: string;
+  lat?: number | null;
+  lon?: number | null;
+  /** Начало посещения (с учётом ожидания открытия). */
+  arrive: string;
+  depart: string;
+  travel_min: number;
+  /** Ожидание открытия перед посещением, мин (сервер дипломной редакции). */
+  wait_min?: number;
+  duration_min?: number;
+  category?: CodeName | string;
+}
+export interface RouteDay {
+  day: number;
+  date?: string | null;
+  weekday?: string | null;
+  items: RouteStop[];
+  travel_min: number;
+  visit_min: number;
+  free_min: number;
+}
+export interface RouteUnscheduled {
+  id: number;
+  name?: string;
+  reason: UnscheduledReason | string;
+  reason_text?: string;
+}
+export interface RoutePlan {
+  start?: { lat: number; lon: number; name?: string } | null;
+  days: RouteDay[];
+  unscheduled: RouteUnscheduled[];
+  total_score?: number;
+  algorithm?: string;
+}
+export interface RouteRequest {
+  hotel_id: number | null;
+  attraction_ids: number[] | null;
+  date_from: string | null;
+}
+
+// ---------- Обоснование LLM (08 §5) ----------
+export interface RunExplanation {
+  text: string;
+  mode: 'llm' | 'template';
+  generated_at: string;
+}
+
+// ---------- Оценка подборки (08 §6) ----------
+export interface RatingInput {
+  rating: number;
+  liked: string[];
+  disliked: string[];
+  comment: string;
+}
+export interface WeightChange {
+  code: string;
+  name: string;
+  from: number;
+  to: number;
+  reason: string;
+}
+export interface WeightSuggestion {
+  weights_before: Record<string, number>;
+  weights_after: Record<string, number>;
+  changes: WeightChange[];
+  profile_id?: number;
+}
+export interface RatingResponse {
+  suggestion: WeightSuggestion | null;
+  profile_id?: number | null;
+  /** Почему предложение не сформировано (например, ИИ-сервис недоступен). */
+  warning?: string | null;
+}
+/** Подборка дипломной редакции: маршрут, оценка, ссылка на профиль (поля необязательные). */
+export interface SelectionDiploma extends Selection {
+  route?: RoutePlan | null;
+  rating?: (Partial<RatingInput> & { rating: number }) | number | null;
+  profile_id?: number | null;
+}
+
+// ---------- Несколько профилей (08 §7) ----------
+export type VersionReason = 'create' | 'edit' | 'learning' | 'restore';
+export interface ProfileVersionShort {
+  version_no: number;
+  reason: VersionReason | string;
+  created_at: string;
+  summary: string;
+}
+export interface ProfileVersion extends ProfileVersionShort {
+  /** Снимок профиля (в контракте — snapshot; сервер может назвать поле profile). */
+  snapshot?: ProfileInput;
+  profile?: ProfileInput;
+}
+
+// ---------- Сравнение подборок (08 §8) ----------
+export interface CompareValue {
+  raw: number | null;
+  display: string;
+  normalized: number | null;
+}
+export interface CompareCriterion {
+  code: string;
+  name: string;
+  values: Record<string, CompareValue>;
+  best: string | null;
+}
+export interface CompareResponse {
+  selections: Selection[];
+  criteria: CompareCriterion[];
+}
+
+// ---------- База знаний: импорт, OSM, полнота (08 §9) ----------
+export type ImportEntity = 'cities' | 'hotels' | 'attractions' | 'climate';
+export interface ImportRowError {
+  row: number;
+  field: string | null;
+  message: string;
+}
+export interface ImportJob {
+  job_id: number;
+  status: 'validated' | 'imported' | 'failed';
+  total: number;
+  created: number;
+  updated: number;
+  skipped: number;
+  errors: ImportRowError[];
+}
+export interface ImportJobShort {
+  id?: number;
+  job_id?: number;
+  entity: ImportEntity | string;
+  file_name: string | null;
+  status: 'validated' | 'imported' | 'failed' | string;
+  total: number;
+  created: number;
+  updated: number;
+  skipped: number;
+  created_at: string;
+  committed_at?: string | null;
+  created_by_email?: string | null;
+  errors_count?: number;
+}
+export interface OsmCandidate {
+  name: string;
+  display_name: string;
+  lat: number;
+  lon: number;
+  osm_type: string;
+  osm_id: number;
+  category: string | null;
+  opening_hours: string | null;
+}
+export interface CompletenessIssue {
+  code: string;
+  text: string;
+}
+export interface CompletenessCity {
+  city: (IdName & { country?: IdName | string }) | string;
+  city_id?: number;
+  percent: number;
+  issues: CompletenessIssue[];
+}
+export interface CompletenessReport {
+  items?: CompletenessCity[];
+  cities?: CompletenessCity[];
+  summary?: Record<string, unknown>;
 }

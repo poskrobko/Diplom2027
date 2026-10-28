@@ -6,10 +6,13 @@ import { useSelections } from '../../api/queries/selections';
 import { PageHeader } from '../../components/PageHeader';
 import { EmptyState, ErrorState, LoadingState } from '../../components/states';
 import { formatDate, formatNights, monthName } from '../../utils/format';
+import { useCompareSelection } from '../../features/selection_compare/useCompareSelection';
 
 export function SelectionsPage() {
   const [page, setPage] = useState(1);
   const selections = useSelections(page);
+  // Дипломная редакция (флаг selection_compare): отметки «Сравнить» на карточках и панель сравнения.
+  const compare = useCompareSelection();
 
   return (
     <>
@@ -39,8 +42,9 @@ export function SelectionsPage() {
         />
       ) : (
         <Stack gap="lg">
+          {compare.hint}
           <SimpleGrid cols={{ base: 1, sm: 2, lg: 3 }} spacing="lg">
-            {selections.data.items.map((s) => (
+            {selections.data.items.map((s) => compare.wrap(s.id,
               <Card key={s.id} component={Link} to={`/selections/${s.id}`} style={{ textDecoration: 'none', color: 'inherit' }}>
                 <Stack gap="sm">
                   <Text fz="xs" fw={700} tt="uppercase" c="var(--c-primary-strong)" style={{ letterSpacing: '.06em' }}>
@@ -69,7 +73,7 @@ export function SelectionsPage() {
                     <IconArrowRight size={18} color="var(--c-primary-strong)" />
                   </Group>
                 </Stack>
-              </Card>
+              </Card>,
             ))}
           </SimpleGrid>
           {selections.data.total > selections.data.page_size && (
@@ -79,6 +83,7 @@ export function SelectionsPage() {
           )}
         </Stack>
       )}
+      {compare.bar}
     </>
   );
 }

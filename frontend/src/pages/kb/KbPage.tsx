@@ -1,9 +1,11 @@
+import { Suspense } from 'react';
 import { Alert, Button, Card, Group, Progress, Stack, Tabs, Text, ThemeIcon, Tooltip } from '@mantine/core';
 import { notifications } from '@mantine/notifications';
 import { IconBed, IconBuildingCommunity, IconBuildingMonument, IconRefresh, IconVectorTriangle, IconWorld } from '@tabler/icons-react';
 import { errorText } from '../../api/client';
 import { useEmbeddingsStatus, useRebuildEmbeddings } from '../../api/queries/kb';
 import { PageHeader } from '../../components/PageHeader';
+import { LoadingState } from '../../components/states';
 import { useAppConfig } from '../../config/ConfigContext';
 import { FEATURE_MODULES } from '../../features/registry';
 import { AttractionsTab } from './AttractionsTab';
@@ -92,7 +94,9 @@ function EmbeddingsCard() {
 export function KbPage() {
   const { isEnabled } = useAppConfig();
   // Место для дипломных разделов базы знаний (импорт, OSM, полнота) — подключаются по флагам.
-  const extra = FEATURE_MODULES.filter((m) => isEnabled(m.flag)).flatMap((m) => (m.nav ?? []).filter((n) => n.placement === 'kb'));
+  const enabledModules = FEATURE_MODULES.filter((m) => isEnabled(m.flag));
+  const extra = enabledModules.flatMap((m) => (m.nav ?? []).filter((n) => n.placement === 'kb'));
+  const extraTabs = enabledModules.flatMap((m) => m.kbTabs ?? []);
 
   return (
     <>
@@ -120,6 +124,11 @@ export function KbPage() {
           <Tabs.Tab value="attractions" leftSection={<IconBuildingMonument size={18} />}>
             Достопримечательности
           </Tabs.Tab>
+          {extraTabs.map((t) => (
+            <Tabs.Tab key={t.value} value={t.value} leftSection={<t.icon size={18} />}>
+              {t.label}
+            </Tabs.Tab>
+          ))}
         </Tabs.List>
         <Card>
           <Tabs.Panel value="countries">
@@ -134,6 +143,11 @@ export function KbPage() {
           <Tabs.Panel value="attractions">
             <AttractionsTab />
           </Tabs.Panel>
+          {extraTabs.map((t) => (
+            <Tabs.Panel key={t.value} value={t.value}>
+              <Suspense fallback={<LoadingState variant="table" />}>{t.element}</Suspense>
+            </Tabs.Panel>
+          ))}
         </Card>
       </Tabs>
     </>

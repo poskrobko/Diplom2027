@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { Alert, Badge, Button, Card, Group, List, Progress, SimpleGrid, Stack, Text, ThemeIcon, Title } from '@mantine/core';
 import {
   IconAdjustmentsHorizontal,
@@ -15,7 +15,7 @@ import {
 } from '@tabler/icons-react';
 import { Link, useParams } from 'react-router';
 import { useRun } from '../../api/queries/recommendations';
-import type { RecommendationResult } from '../../api/types';
+import type { RecommendationResult, RecommendationRun, RunCriterion, RunDiplomaExtras } from '../../api/types';
 import { PageHeader } from '../../components/PageHeader';
 import { ScoreValue } from '../../components/badges';
 import { ContributionChart } from '../../components/charts/ContributionChart';
@@ -23,6 +23,9 @@ import { EmptyState, ErrorState, LoadingState } from '../../components/states';
 import { ValuesTable } from '../../components/ValuesTable';
 import { formatDateTime, scoreToPercent } from '../../utils/format';
 import { profileSummary } from '../../utils/summary';
+import { ExplanationSlot, MethodTabsSlot, SensitivityButton } from '../../features/slots';
+import { useMethodTabsActive } from '../../features/methods/useMethodTabsActive';
+import { methodName } from '../../features/methods/agreement';
 import { TopsisHelp } from './TopsisHelp';
 
 const INITIAL_CARDS = 6;
@@ -117,18 +120,90 @@ function ResultCard({ r, runId, best }: { r: RecommendationResult; runId: number
   );
 }
 
+/** Рейтинг, справка о методе, разложение балла и таблица значений (TOPSIS; в дипломной редакции — и SAW/VIKOR). */
+export function RankingSection({
+  results,
+  criteria,
+  runId,
+  help,
+}: {
+  results: RecommendationResult[];
+  criteria: RunCriterion[];
+  runId: number;
+  help: ReactNode;
+}) {
+  const [showAll, setShowAll] = useState(false);
+  const visible = showAll ? results : results.slice(0, INITIAL_CARDS);
+  const chartItems = results.slice(0, 10).map((r) => ({ key: r.city.id, label: r.city.name, values: r.values }));
+  return (
+    <>
+      <Stack gap="md">
+        <Group justify="space-between" align="flex-end">
+          <Title order={2}>Рейтинг направлений</Title>
+          <Text c="dimmed" fz="sm">
+            Подошло городов: {results.length}
+          </Text>
+        </Group>
+        <SimpleGrid cols={{ base: 1, sm: 2, lg: 3 }} spacing="lg">
+          {visible.map((r) => (
+            <ResultCard key={r.city.id} r={r} runId={runId} best={r.rank === 1} />
+          ))}
+        </SimpleGrid>
+        {results.length > INITIAL_CARDS && (
+          <Group justify="center">
+            <Button variant="subtle" onClick={() => setShowAll((v) => !v)}>
+              {showAll ? 'Показать только лучшие' : `Показать все (${results.length})`}
+            </Button>
+          </Group>
+        )}
+      </Stack>
+
+      {help}
+
+      <Card>
+        <Stack gap="sm">
+          <Group gap="sm">
+            <IconChartBar size={22} color="var(--c-primary-strong)" />
+            <Title order={2} fz={22}>
+              Из чего складывается балл
+            </Title>
+          </Group>
+          <Text c="dimmed" fz="sm">
+            {results.length > 10 ? 'Десять лучших городов. ' : ''}Наведите на полосу, чтобы увидеть вклад каждого критерия.
+          </Text>
+          <ContributionChart items={chartItems} criteria={criteria} />
+        </Stack>
+      </Card>
+
+      <Card>
+        <Stack gap="sm">
+          <Group gap="sm">
+            <IconTable size={22} color="var(--c-primary-strong)" />
+            <Title order={2} fz={22}>
+              Значения критериев
+            </Title>
+          </Group>
+          <ValuesTable
+            rows={results.map((r) => ({ key: r.city.id, rank: r.rank, label: r.city.name, values: r.values }))}
+            criteria={criteria}
+          />
+        </Stack>
+      </Card>
+    </>
+  );
+}
+
 export function ResultsPage() {
   const runId = Number(useParams().runId);
   const run = useRun(runId);
-  const [showAll, setShowAll] = useState(false);
+  // Дипломная редакция: при вкладках методов строка перечисляет все методы запуска.
+  const methodCodes = useMethodTabsActive((run.data ?? { methods: [] }) as RecommendationRun & RunDiplomaExtras);
 
   if (run.isPending) return <LoadingState />;
   if (run.isError) return <ErrorState error={run.error} onRetry={() => void run.refetch()} />;
   const data = run.data;
   const results = [...data.results].sort((a, b) => a.rank - b.rank);
   const excluded = data.excluded.filter((e) => e.reason_code !== 'archived');
-  const visible = showAll ? results : results.slice(0, INITIAL_CARDS);
-  const chartItems = results.slice(0, 10).map((r) => ({ key: r.city.id, label: r.city.name, values: r.values }));
 
   return (
     <>
@@ -137,9 +212,12 @@ export function ResultsPage() {
         title="Результаты подбора"
         subtitle={profileSummary(data.profile)}
         actions={
-          <Button component={Link} to="/preferences" variant="outline" leftSection={<IconAdjustmentsHorizontal size={18} />}>
-            Изменить предпочтения
-          </Button>
+          <>
+            <SensitivityButton runId={data.run_id} disabled={results.length < 2} />
+            <Button component={Link} to="/preferences" variant="outline" leftSection={<IconAdjustmentsHorizontal size={18} />}>
+              Изменить предпочтения
+            </Button>
+          </>
         }
       />
       <Stack gap="xl">
@@ -148,7 +226,9 @@ export function ResultsPage() {
             <IconChartBar size={16} />
           </ThemeIcon>
           <Text fw={600}>
-            Метод ранжирования: {data.method_name || 'TOPSIS'} (близость к идеальному варианту){' '}
+            {methodCodes
+              ? `Методы ранжирования: ${methodCodes.map((c) => methodName(c)).join(', ')} — сравните их на вкладках ниже`
+              : `Метод ранжирования: ${data.method_name || 'TOPSIS'} (близость к идеальному варианту)`}{' '}
             <Text span c="dimmed" fz="sm" fw={400} style={{ whiteSpace: 'nowrap' }}>
               · {formatDateTime(data.created_at)}
             </Text>
@@ -174,72 +254,31 @@ export function ResultsPage() {
           />
         ) : (
           <>
-            {data.explanation && (
-              <Card style={{ background: 'linear-gradient(135deg, #FFF8E1 0%, #FFFBF2 70%)' }}>
-                <Group gap="sm" mb="xs" wrap="nowrap">
-                  <ThemeIcon color="amber" variant="filled" radius="xl" size={36}>
-                    <IconBulb size={20} />
-                  </ThemeIcon>
-                  <Title order={2} fz={22}>
-                    Почему мы это советуем
-                  </Title>
-                </Group>
-                <Text style={{ whiteSpace: 'pre-line' }}>{data.explanation}</Text>
-              </Card>
-            )}
+            <ExplanationSlot
+              runId={data.run_id}
+              template={data.explanation}
+              fallback={
+                data.explanation && (
+                  <Card style={{ background: 'linear-gradient(135deg, #FFF8E1 0%, #FFFBF2 70%)' }}>
+                    <Group gap="sm" mb="xs" wrap="nowrap">
+                      <ThemeIcon color="amber" variant="filled" radius="xl" size={36}>
+                        <IconBulb size={20} />
+                      </ThemeIcon>
+                      <Title order={2} fz={22}>
+                        Почему мы это советуем
+                      </Title>
+                    </Group>
+                    <Text style={{ whiteSpace: 'pre-line' }}>{data.explanation}</Text>
+                  </Card>
+                )
+              }
+            />
 
-            <Stack gap="md">
-              <Group justify="space-between" align="flex-end">
-                <Title order={2}>Рейтинг направлений</Title>
-                <Text c="dimmed" fz="sm">
-                  Подошло городов: {results.length}
-                </Text>
-              </Group>
-              <SimpleGrid cols={{ base: 1, sm: 2, lg: 3 }} spacing="lg">
-                {visible.map((r) => (
-                  <ResultCard key={r.city.id} r={r} runId={data.run_id} best={r.rank === 1} />
-                ))}
-              </SimpleGrid>
-              {results.length > INITIAL_CARDS && (
-                <Group justify="center">
-                  <Button variant="subtle" onClick={() => setShowAll((v) => !v)}>
-                    {showAll ? 'Показать только лучшие' : `Показать все (${results.length})`}
-                  </Button>
-                </Group>
-              )}
-            </Stack>
-
-            <TopsisHelp />
-
-            <Card>
-              <Stack gap="sm">
-                <Group gap="sm">
-                  <IconChartBar size={22} color="var(--c-primary-strong)" />
-                  <Title order={2} fz={22}>
-                    Из чего складывается балл
-                  </Title>
-                </Group>
-                <Text c="dimmed" fz="sm">
-                  {results.length > 10 ? 'Десять лучших городов. ' : ''}Наведите на полосу, чтобы увидеть вклад каждого критерия.
-                </Text>
-                <ContributionChart items={chartItems} criteria={data.criteria} />
-              </Stack>
-            </Card>
-
-            <Card>
-              <Stack gap="sm">
-                <Group gap="sm">
-                  <IconTable size={22} color="var(--c-primary-strong)" />
-                  <Title order={2} fz={22}>
-                    Значения критериев
-                  </Title>
-                </Group>
-                <ValuesTable
-                  rows={results.map((r) => ({ key: r.city.id, rank: r.rank, label: r.city.name, values: r.values }))}
-                  criteria={data.criteria}
-                />
-              </Stack>
-            </Card>
+            <MethodTabsSlot
+              run={data as RecommendationRun & RunDiplomaExtras}
+              topsis={<RankingSection results={results} criteria={data.criteria} runId={data.run_id} help={<TopsisHelp />} />}
+              renderRanking={(res, crit, help) => <RankingSection results={res} criteria={crit} runId={data.run_id} help={help} />}
+            />
           </>
         )}
 

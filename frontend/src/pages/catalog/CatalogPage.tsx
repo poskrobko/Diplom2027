@@ -9,6 +9,7 @@ import { PageHeader } from '../../components/PageHeader';
 import { VisaBadge } from '../../components/badges';
 import { EmptyState, ErrorState, LoadingState } from '../../components/states';
 import { plural } from '../../utils/format';
+import { CatalogMapSlot } from '../../features/slots';
 
 const PAGE_SIZE = 12;
 
@@ -99,6 +100,7 @@ export function CatalogPage() {
             ))}
           </SimpleGrid>
         )}
+        {debounced.length < 2 && <CatalogMapSlot />}
       </Stack>
     </>
   );

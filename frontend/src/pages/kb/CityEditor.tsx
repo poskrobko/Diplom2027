@@ -3,7 +3,7 @@ import { Alert, Box, Button, Group, NumberInput, Select, SimpleGrid, Slider, Sta
 import { notifications } from '@mantine/notifications';
 import { IconChartBar, IconCloudRain, IconInfoCircle, IconListDetails } from '@tabler/icons-react';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Controller, useForm } from 'react-hook-form';
+import { Controller, useForm, useWatch } from 'react-hook-form';
 import { z } from 'zod';
 import { useKbCity, useKbCountries, useSaveCity, useSaveClimate, useSaveScores } from '../../api/queries/kb';
 import type { CityDetail, ClimateMonth } from '../../api/types';
@@ -11,6 +11,7 @@ import { ActionError, ErrorState, LoadingState } from '../../components/states';
 import { EXPERT_CRITERIA } from '../../data/criteria';
 import { monthName } from '../../utils/format';
 import { applyServerErrors } from '../../utils/forms';
+import { OsmLookupSlot } from '../../features/slots';
 
 const num = (msg: string) => z.number({ error: msg });
 
@@ -46,6 +47,8 @@ function MainForm({ city, onSaved }: { city: CityDetail | null; onSaved: (id: nu
         }
       : { name: '', description: '' },
   });
+  const [watchName, watchCountry] = useWatch({ control: form.control, name: ['name', 'country_id'] });
+  const countryName = (countries.data ?? []).find((c) => c.id === watchCountry)?.name;
   const onSubmit = form.handleSubmit(async (values) => {
     try {
       const saved = await save.mutateAsync({ id: city?.id ?? null, input: values });
@@ -101,6 +104,14 @@ function MainForm({ city, onSaved }: { city: CityDetail | null; onSaved: (id: nu
           {numberField('flight_price_usd', 'Перелёт туда-обратно на взрослого, $', { decimalScale: 2, min: 0 })}
           {numberField('flight_hours', 'Время перелёта из Минска, ч', { decimalScale: 1, min: 0, step: 0.5 })}
         </SimpleGrid>
+        <OsmLookupSlot
+          query={[watchName, countryName].filter(Boolean).join(', ')}
+          onPick={(c) => {
+            if (!form.getValues('name')?.trim()) form.setValue('name', c.name, { shouldDirty: true });
+            form.setValue('latitude', c.lat, { shouldDirty: true, shouldValidate: true });
+            form.setValue('longitude', c.lon, { shouldDirty: true, shouldValidate: true });
+          }}
+        />
         <Textarea label="Описание" autosize minRows={4} maxRows={12} {...form.register('description')} error={form.formState.errors.description?.message} />
         <ActionError error={save.error} />
         <Group justify="flex-end">

@@ -3,7 +3,7 @@ import { Box, Button, Chip, Group, Modal, NumberInput, Pagination, SimpleGrid, S
 import { useDebouncedValue } from '@mantine/hooks';
 import { notifications } from '@mantine/notifications';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Controller, useForm } from 'react-hook-form';
+import { Controller, useForm, useWatch } from 'react-hook-form';
 import { z } from 'zod';
 import { useKbHotels, useSaveHotel } from '../../api/queries/kb';
 import type { Hotel } from '../../api/types';
@@ -13,6 +13,7 @@ import { AMENITIES } from '../../data/reference';
 import { formatKm, formatMoney, formatNumber } from '../../utils/format';
 import { applyServerErrors } from '../../utils/forms';
 import { CitySelect, KbToolbar, RowActions, StatusBadge } from './common';
+import { OsmLookupSlot } from '../../features/slots';
 
 const PAGE_SIZE = 20;
 const n = (msg: string) => z.number({ error: msg });
@@ -51,6 +52,7 @@ function HotelForm({ hotel, onClose }: { hotel: Hotel | null; onClose: () => voi
         }
       : { name: '', description: '', latitude: null, longitude: null, amenity_codes: [], stars: 3 },
   });
+  const [watchName, watchCity] = useWatch({ control: form.control, name: ['name', 'city_id'] });
   const onSubmit = form.handleSubmit(async (values) => {
     try {
       await save.mutateAsync({ id: hotel?.id ?? null, input: values });
@@ -96,6 +98,15 @@ function HotelForm({ hotel, onClose }: { hotel: Hotel | null; onClose: () => voi
           {numberField('latitude', 'Широта', { decimalScale: 6 }, false)}
           {numberField('longitude', 'Долгота', { decimalScale: 6 }, false)}
         </SimpleGrid>
+        <OsmLookupSlot
+          query={watchName ?? ''}
+          cityId={watchCity ?? null}
+          onPick={(c) => {
+            if (!form.getValues('name')?.trim()) form.setValue('name', c.name, { shouldDirty: true });
+            form.setValue('latitude', c.lat, { shouldDirty: true, shouldValidate: true });
+            form.setValue('longitude', c.lon, { shouldDirty: true, shouldValidate: true });
+          }}
+        />
         <Controller
           control={form.control}
           name="amenity_codes"

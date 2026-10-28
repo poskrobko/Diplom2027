@@ -20,6 +20,7 @@ import { PageHeader } from '../../components/PageHeader';
 import { ScoreValue } from '../../components/badges';
 import { ActionError, EmptyState, ErrorState, LoadingState } from '../../components/states';
 import { formatDateTime, formatNights, formatPeople, monthName, scoreToPercent } from '../../utils/format';
+import { SelectionExtrasSlot } from '../../features/slots';
 
 export function SelectionPage() {
   const id = Number(useParams().id);
@@ -184,6 +185,8 @@ export function SelectionPage() {
             </SimpleGrid>
           )}
         </Stack>
+
+        <SelectionExtrasSlot selection={s} />
       </Stack>
 
       <Modal opened={confirmOpen} onClose={confirm.close} title={<Text fw={700}>Удалить подборку?</Text>} centered>
