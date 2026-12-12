@@ -22,7 +22,7 @@ export function CityObjectsMap({ city }: { city: CityDetail }) {
             <Stack gap={2} miw={180}>
               <Text fw={700}>{h.name}</Text>
               <Text fz="xs">
-                {h.stars}★ · рейтинг {formatNumber(h.rating, 1)} · {formatMoney(h.price_per_night_usd)} за ночь
+                {h.stars}★ · рейтинг {formatNumber(h.rating, 1)} · {formatMoney(h.price_per_night_byn)} за ночь
               </Text>
             </Stack>
           ),

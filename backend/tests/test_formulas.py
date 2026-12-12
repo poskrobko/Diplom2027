@@ -23,8 +23,8 @@ from tests.fake_ai import topsis
 def test_trip_cost_example() -> None:
     # 2 взрослых + 1 ребёнок, 7 ночей; медиана цен отелей (60, 90, 150) = 90.
     cost = trip_cost(
-        flight_price_usd=420,
-        avg_daily_cost_usd=45,
+        flight_price_byn=420,
+        avg_daily_cost_byn=45,
         hotel_price=median_price([60, 90, 150]),
         adults=2,
         children=1,
@@ -80,8 +80,8 @@ def test_category_share_amenities_and_attraction_score() -> None:
 
 
 def test_formatting() -> None:
-    assert fmt_money(1850) == "1 850 $"
-    assert fmt_money(2.5) == "3 $"
+    assert fmt_money(1850) == "1 850 \ue000"
+    assert fmt_money(2.5) == "3 \ue000"
     assert round_half_up(2.45, 1) == 2.5
     assert [plural(n, "ночь", "ночи", "ночей") for n in (1, 3, 5, 11, 21, 22)] == [
         "ночь",
@@ -102,8 +102,8 @@ def _city(**kw) -> CityData:
         visa_regime="none",
         is_archived=False,
         flight_hours=3.5,
-        flight_price_usd=420,
-        avg_daily_cost_usd=45,
+        flight_price_byn=420,
+        avg_daily_cost_byn=45,
         avg_temp_c=28,
         precipitation_mm=5,
         sea_temp_c=27,
@@ -130,12 +130,12 @@ def test_exclusions_in_contract_order() -> None:
     assert find_exclusion(_city(), _cons(max_flight_hours=4.5)) is None
     assert find_exclusion(_city(), _cons(excluded_country_ids=[10])).code == "country_excluded"
     assert find_exclusion(_city(hotel_prices=[]), _cons()).text == "Нет отелей нужной звёздности"
-    budget = find_exclusion(_city(), _cons(budget_usd=3000))
+    budget = find_exclusion(_city(), _cons(budget_byn=3000))
     assert budget.code == "budget"
-    assert budget.text == "Оценочная стоимость 3 315 $ превышает бюджет 3 000 $"
-    assert find_exclusion(_city(), _cons(budget_usd=3315)) is None
+    assert budget.text == "Оценочная стоимость 3 315 \ue000 превышает бюджет 3 000 \ue000"
+    assert find_exclusion(_city(), _cons(budget_byn=3315)) is None
     # Порядок: виза проверяется раньше бюджета.
-    assert find_exclusion(_city(visa_regime="required"), _cons(visa_free_only=True, budget_usd=100)).code == "visa"
+    assert find_exclusion(_city(visa_regime="required"), _cons(visa_free_only=True, budget_byn=300)).code == "visa"
 
 
 def test_topsis_reference_example() -> None:

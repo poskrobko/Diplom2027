@@ -13,8 +13,8 @@
     "danger": "#B3261E"
   },
   "font": {
-    "heading": "Unbounded, system-ui, sans-serif",
-    "body": "Nunito, system-ui, sans-serif"
+    "heading": "'BYN Sign', Unbounded, system-ui, sans-serif",
+    "body": "'BYN Sign', Nunito, system-ui, sans-serif"
   },
   "radius": { "card": 12, "control": 10, "pill": 999 },
   "space": [4, 8, 12, 16, 24, 32, 48],

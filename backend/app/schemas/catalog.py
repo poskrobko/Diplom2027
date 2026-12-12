@@ -27,7 +27,7 @@ class CityShort(ApiModel):
     name: str
     country: CountryRef
     description_short: str
-    avg_daily_cost_usd: float
+    avg_daily_cost_byn: float
     flight_hours: float
     # Координаты для карты каталога (catalog_map); поля добавлены в обеих редакциях.
     latitude: float
@@ -83,7 +83,7 @@ class HotelOut(ApiModel):
     name: str
     stars: int
     rating: float
-    price_per_night_usd: float
+    price_per_night_byn: float
     distance_center_km: float
     latitude: float | None
     longitude: float | None
@@ -105,7 +105,7 @@ class AttractionOut(ApiModel):
     latitude: float | None
     longitude: float | None
     visit_duration_min: int
-    price_usd: float
+    price_byn: float
     popularity: int
     opening_hours: str | None
 
@@ -121,8 +121,8 @@ class CityDetail(ApiModel):
     latitude: float
     longitude: float
     description: str
-    avg_daily_cost_usd: float
-    flight_price_usd: float
+    avg_daily_cost_byn: float
+    flight_price_byn: float
     flight_hours: float
     climate: list[ClimateMonth]
     scores: list[ScoreOut]

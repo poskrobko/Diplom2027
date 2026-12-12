@@ -30,8 +30,8 @@ class CityData:
     visa_regime: str
     is_archived: bool
     flight_hours: float
-    flight_price_usd: float
-    avg_daily_cost_usd: float
+    flight_price_byn: float
+    avg_daily_cost_byn: float
     avg_temp_c: float | None = None  # климат выбранного месяца; None — данных нет
     precipitation_mm: float | None = None
     sea_temp_c: float | None = None
@@ -52,8 +52,8 @@ class Exclusion:
 
 def estimate_trip_cost(city: CityData, constraints: Constraints) -> TripCost:
     return trip_cost(
-        city.flight_price_usd,
-        city.avg_daily_cost_usd,
+        city.flight_price_byn,
+        city.avg_daily_cost_byn,
         median_price(city.hotel_prices),
         constraints.adults,
         constraints.children,
@@ -75,11 +75,11 @@ def find_exclusion(city: CityData, constraints: Constraints) -> Exclusion | None
         return Exclusion("country_excluded", "Страна исключена вами")
     if not city.hotel_prices:
         return Exclusion("no_hotel", "Нет отелей нужной звёздности")
-    if constraints.budget_usd is not None:
+    if constraints.budget_byn is not None:
         cost = estimate_trip_cost(city, constraints).total
-        if cost > constraints.budget_usd:
+        if cost > constraints.budget_byn:
             return Exclusion(
                 "budget",
-                f"Оценочная стоимость {fmt_money(cost)} превышает бюджет {fmt_money(constraints.budget_usd)}",
+                f"Оценочная стоимость {fmt_money(cost)} превышает бюджет {fmt_money(constraints.budget_byn)}",
             )
     return None

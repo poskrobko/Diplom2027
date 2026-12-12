@@ -107,7 +107,7 @@ export interface CityShort {
   name: string;
   country: IdName;
   description_short: string;
-  avg_daily_cost_usd: number;
+  avg_daily_cost_byn: number;
   flight_hours: number;
   is_archived?: boolean;
 }
@@ -133,7 +133,7 @@ export interface Hotel {
   name: string;
   stars: number;
   rating: number;
-  price_per_night_usd: number;
+  price_per_night_byn: number;
   distance_center_km: number;
   latitude: number | null;
   longitude: number | null;
@@ -151,7 +151,7 @@ export interface Attraction {
   latitude: number | null;
   longitude: number | null;
   visit_duration_min: number;
-  price_usd: number;
+  price_byn: number;
   popularity: number;
   opening_hours: string | null;
   is_archived?: boolean;
@@ -163,8 +163,8 @@ export interface CityDetail {
   latitude: number;
   longitude: number;
   description: string;
-  avg_daily_cost_usd: number;
-  flight_price_usd: number;
+  avg_daily_cost_byn: number;
+  flight_price_byn: number;
   flight_hours: number;
   climate: ClimateMonth[];
   scores: CityScore[];
@@ -187,8 +187,8 @@ export interface CityInput {
   latitude: number;
   longitude: number;
   description: string;
-  avg_daily_cost_usd: number;
-  flight_price_usd: number;
+  avg_daily_cost_byn: number;
+  flight_price_byn: number;
   flight_hours: number;
 }
 export interface HotelInput {
@@ -196,7 +196,7 @@ export interface HotelInput {
   name: string;
   stars: number;
   rating: number;
-  price_per_night_usd: number;
+  price_per_night_byn: number;
   distance_center_km: number;
   latitude: number | null;
   longitude: number | null;
@@ -211,7 +211,7 @@ export interface AttractionInput {
   latitude: number | null;
   longitude: number | null;
   visit_duration_min: number;
-  price_usd: number;
+  price_byn: number;
   popularity: number;
   opening_hours: string | null;
 }
@@ -238,7 +238,7 @@ export interface ProfileConstraints {
   nights: number;
   adults: number;
   children: number;
-  budget_usd: number | null;
+  budget_byn: number | null;
   visa_free_only: boolean;
   max_flight_hours: number | null;
   preferred_climate: ClimateCode | null;

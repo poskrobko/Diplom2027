@@ -145,14 +145,14 @@ export function ConstraintsStep({ marked }: { marked: (path: string) => boolean 
       <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="md">
         <Controller
           control={control}
-          name="constraints.budget_usd"
+          name="constraints.budget_byn"
           render={({ field, fieldState }) => (
             <NumberInput
-              label={<LabelWithMark mark={marked('constraints.budget_usd')}>Бюджет на всю группу, $</LabelWithMark>}
+              label={<LabelWithMark mark={marked('constraints.budget_byn')}>Бюджет на всю группу, {'\uE000'}</LabelWithMark>}
               description="Перелёт, проживание и расходы на месте. Пусто — без ограничения"
               placeholder="Не ограничен"
-              min={100}
-              max={100000}
+              min={300}
+              max={300000}
               step={100}
               thousandSeparator=" "
               allowDecimal={false}

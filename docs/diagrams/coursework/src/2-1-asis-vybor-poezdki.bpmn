@@ -27,7 +27,7 @@
       <bpmn:incoming>Flow_G1_T2</bpmn:incoming>
       <bpmn:outgoing>Flow_T2_T3</bpmn:outgoing>
     </bpmn:userTask>
-    <bpmn:userTask id="T3" name="Проверить визовый режим и перелёт из Минска">
+    <bpmn:userTask id="T3" name="Проверить визовый режим и наличие перелёта">
       <bpmn:incoming>Flow_T2_T3</bpmn:incoming>
       <bpmn:outgoing>Flow_T3_G1</bpmn:outgoing>
     </bpmn:userTask>

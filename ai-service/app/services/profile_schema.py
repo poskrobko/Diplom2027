@@ -27,7 +27,7 @@ RANGES: dict[str, tuple[float, float]] = {
     "nights": (1, 30),
     "adults": (1, 10),
     "children": (0, 10),
-    "budget_usd": (100, 100_000),
+    "budget_byn": (300, 300_000),
     "max_flight_hours": (1, 24),
     "min_stars": (1, 5),
     "weight": (0, 5),
@@ -42,7 +42,7 @@ class DraftConstraints(BaseModel):
     nights: int | None = Field(default=None, ge=1, le=30)
     adults: int | None = Field(default=None, ge=1, le=10)
     children: int | None = Field(default=None, ge=0, le=10)
-    budget_usd: int | None = Field(default=None, ge=100, le=100_000)
+    budget_byn: int | None = Field(default=None, ge=300, le=300_000)
     visa_free_only: bool | None = None
     max_flight_hours: float | None = Field(default=None, ge=1, le=24)
     preferred_climate: Climate | None = None
@@ -84,7 +84,7 @@ class LLMRawProfile(BaseModel):
     nights: Scalar = None
     adults: Scalar = None
     children: Scalar = None
-    budget_usd: Scalar = None
+    budget_byn: Scalar = None
     visa_free_only: Scalar = None
     max_flight_hours: Scalar = None
     preferred_climate: Scalar = None
@@ -140,7 +140,7 @@ def build_llm_schema(
         "nights": nullable({"type": "integer"}),
         "adults": nullable({"type": "integer"}),
         "children": nullable({"type": "integer"}),
-        "budget_usd": nullable({"type": "number"}),
+        "budget_byn": nullable({"type": "number"}),
         "visa_free_only": nullable({"type": "boolean"}),
         "max_flight_hours": nullable({"type": "number"}),
         "preferred_climate": {"enum": ["hot", "warm", "mild", "cool", None]},
@@ -199,7 +199,7 @@ def _to_bool(value: Any) -> bool | None:
 # Проверка обоснованности: числовые/категориальные значения LLM, для которых в тексте нет опоры,
 # отбрасываются (защита от «выдумывания»).
 _GROUNDING: dict[str, re.Pattern[str]] = {
-    "budget_usd": re.compile(r"\d|тысяч|тыщ|сот(?:ен|ня|ни)|долл|бакс|евро|\$|€|usd|eur", re.IGNORECASE),
+    "budget_byn": re.compile(r"\d|тысяч|тыщ|сот(?:ен|ня|ни)|руб|\bbr\b|byn|долл|бакс|евро|\$|€|usd|eur", re.IGNORECASE),
     "max_flight_hours": re.compile(r"час|\bч\b", re.IGNORECASE),
     "children": re.compile(r"дет|реб[её]н|сын|доч|малыш|младен|школьн|подрост|детск|семь", re.IGNORECASE),
     "visa_free_only": re.compile(r"виз|шенген", re.IGNORECASE),
@@ -241,7 +241,7 @@ def finalize(raw: LLMRawProfile, allowed: Allowed, source_text: str, *, groundin
     c["nights"] = clamp_int("nights", "Ночей")
     c["adults"] = clamp_int("adults", "Взрослых")
     c["children"] = clamp_int("children", "Детей")
-    c["budget_usd"] = clamp_int("budget_usd", "Бюджет")
+    c["budget_byn"] = clamp_int("budget_byn", "Бюджет")
     flight = _to_number(raw.max_flight_hours)
     if flight is not None:
         lo, hi = RANGES["max_flight_hours"]
@@ -348,8 +348,8 @@ def summary_notes(draft: ProfileDraft, allowed: Allowed) -> list[str]:
         notes.append(f"Взрослых: {c.adults}")
     if c.children is not None:
         notes.append(f"Детей: {c.children}")
-    if c.budget_usd:
-        notes.append(f"Бюджет: до {c.budget_usd} $")
+    if c.budget_byn:
+        notes.append(f"Бюджет: до {c.budget_byn} руб.")
     if c.visa_free_only is True:
         notes.append("Только страны без визы")
     if c.max_flight_hours:
@@ -362,6 +362,6 @@ def summary_notes(draft: ProfileDraft, allowed: Allowed) -> list[str]:
     if draft.interest_categories:
         names = allowed.category_names
         notes.append("Интересы: " + ", ".join(names.get(k, k) for k in draft.interest_categories))
-    if not c.budget_usd:
+    if not c.budget_byn:
         notes.append("Бюджет не указан")
     return notes

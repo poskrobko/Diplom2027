@@ -42,14 +42,14 @@ describe('formatNights', () => {
 });
 
 describe('formatMoney', () => {
-  it('разделяет разряды и ставит знак доллара после числа', () => {
-    expect(s(formatMoney(1850))).toBe('1 850 $');
-    expect(s(formatMoney(990))).toBe('990 $');
-    expect(s(formatMoney(100000))).toBe('100 000 $');
-    expect(s(formatMoney(1234567))).toBe('1 234 567 $');
+  it('разделяет разряды и ставит знак рубля после числа', () => {
+    expect(s(formatMoney(1850))).toBe('1 850 \uE000');
+    expect(s(formatMoney(990))).toBe('990 \uE000');
+    expect(s(formatMoney(100000))).toBe('100 000 \uE000');
+    expect(s(formatMoney(1234567))).toBe('1 234 567 \uE000');
   });
   it('округляет до целых', () => {
-    expect(s(formatMoney(1949.6))).toBe('1 950 $');
+    expect(s(formatMoney(1949.6))).toBe('1 950 \uE000');
   });
   it('пустые значения — прочерк', () => {
     expect(formatMoney(null)).toBe('—');

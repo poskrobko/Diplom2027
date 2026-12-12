@@ -29,7 +29,7 @@ export function CityCard({ city }: { city: CityShort }) {
             </Group>
             <Group gap={4} wrap="nowrap">
               <IconWallet size={16} color="var(--c-ink-muted)" />
-              <Text fz="sm">{formatMoney(city.avg_daily_cost_usd)} / день</Text>
+              <Text fz="sm">{formatMoney(city.avg_daily_cost_byn)} / день</Text>
             </Group>
           </Group>
           <IconArrowRight size={18} color="var(--c-primary-strong)" />

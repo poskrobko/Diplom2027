@@ -13,7 +13,7 @@ from app.container import build_container
 from app.services.profile_schema import ProfileDraft
 
 SCALAR_FIELDS = [
-    "month", "nights", "adults", "children", "budget_usd", "visa_free_only",
+    "month", "nights", "adults", "children", "budget_byn", "visa_free_only",
     "max_flight_hours", "preferred_climate", "min_stars",
 ]
 SET_FIELDS = ["categories", "amenities", "weights_high"]
@@ -27,7 +27,7 @@ def extract(draft: ProfileDraft) -> dict[str, Any]:
         "nights": c.nights,
         "adults": c.adults,
         "children": c.children,
-        "budget_usd": c.budget_usd,
+        "budget_byn": c.budget_byn,
         "visa_free_only": c.visa_free_only,
         "max_flight_hours": c.max_flight_hours,
         "preferred_climate": c.preferred_climate,

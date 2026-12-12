@@ -1,4 +1,20 @@
 /* Глобальные стили «ТурПодбор». Цвета — CSS-переменные из src/theme/theme.ts (cssVariablesResolver). */
+/* Знак белорусского рубля (U+E000): его нет в Unicode и обычных шрифтах, сборка — docs/tools/build_byn_font.py. */
+@font-face {
+  font-family: 'BYN Sign';
+  src: url('../assets/fonts/byn-sign-400.woff') format('woff');
+  font-weight: 100 600;
+  font-display: block;
+  unicode-range: U+E000;
+}
+@font-face {
+  font-family: 'BYN Sign';
+  src: url('../assets/fonts/byn-sign-700.woff') format('woff');
+  font-weight: 700 900;
+  font-display: block;
+  unicode-range: U+E000;
+}
+.leaflet-container { font-family: var(--mantine-font-family); }
 html, body { min-width: 360px; }
 body {
   background: var(--c-cream);

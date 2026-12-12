@@ -36,7 +36,7 @@ async function api(method, url, token, body) {
 const DEMO_PROFILE = {
   name: 'Летний отпуск',
   source: 'form',
-  constraints: { month: 6, nights: 7, adults: 2, children: 0, budget_usd: 4000, visa_free_only: false,
+  constraints: { month: 6, nights: 7, adults: 2, children: 0, budget_byn: 12000, visa_free_only: false,
     max_flight_hours: 8, preferred_climate: 'warm', excluded_country_ids: [] },
   weights: { trip_cost: 4, climate_comfort: 4, beach: 4, culture: 5, nature: 2, gastronomy: 4, nightlife: 1,
     safety: 4, family_friendly: 0, interests_match: 4, flight_time: 2 },
@@ -116,7 +116,7 @@ async function clickText(page, text) {
         await clickText(p, 'Своими словами');
         const ta = await p.waitForSelector('textarea');
         await ta.click({ clickCount: 3 });
-        await ta.type('Хотим в июне вдвоём к тёплому морю на неделю, бюджет до 4000 долларов, любим старинные города, музеи и местную кухню');
+        await ta.type('Хотим в июне вдвоём к тёплому морю на неделю, бюджет до 12000 рублей, любим старинные города, музеи и местную кухню');
         await clickText(p, 'Разобрать');
         await p.waitForSelector('::-p-text(Применить к анкете)', { timeout: 90000 });
       },

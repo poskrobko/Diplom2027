@@ -45,7 +45,7 @@ def _payload(run_view, profile, criteria_names: dict[str, str]) -> dict[str, Any
             "nights": c.nights,
             "adults": c.adults,
             "children": c.children,
-            "budget_usd": c.budget_usd,
+            "budget_byn": c.budget_byn,
             "visa_free_only": c.visa_free_only,
             "max_flight_hours": c.max_flight_hours,
             "preferred_climate": c.preferred_climate,

@@ -48,7 +48,7 @@ async def test_seed_errors_roll_back(session: AsyncSession, tmp_path: Path) -> N
                     "name": "X",
                     "stars": 3,
                     "rating": 8,
-                    "price_per_night_usd": 50,
+                    "price_per_night_byn": 50,
                     "distance_center_km": 1,
                     "amenities": [],
                 }

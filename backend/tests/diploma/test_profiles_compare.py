@@ -23,12 +23,13 @@ async def test_profile_limit(client: httpx.AsyncClient, tourist: dict) -> None:
 
 async def test_versions_and_restore(client: httpx.AsyncClient, tourist: dict) -> None:
     pid = await make_profile(client, tourist)
-    changed = profile_payload(constraints={"month": 8, "budget_usd": 3000}, weights={"beach": 2})
+    changed = profile_payload(constraints={"month": 8, "budget_byn": 3000}, weights={"beach": 2})
     assert (await client.put(f"/api/profiles/{pid}", json=changed, headers=tourist)).status_code == 200
     versions = (await client.get(f"/api/profiles/{pid}/versions", headers=tourist)).json()
     assert [(v["version_no"], v["reason"]) for v in versions] == [(2, "edit"), (1, "create")]
     assert versions[1]["summary"].startswith("Создание: «Отпуск летом», июль")
-    assert "месяц: июль → август" in versions[0]["summary"] and "бюджет: 4 000 $ → 3 000 $" in versions[0]["summary"]
+    assert "месяц: июль → август" in versions[0]["summary"]
+    assert "бюджет: 4 000 \ue000 → 3 000 \ue000" in versions[0]["summary"]
     assert "Пляжный отдых 5 → 2" in versions[0]["summary"]
 
     v1 = (await client.get(f"/api/profiles/{pid}/versions/1", headers=tourist)).json()
@@ -88,7 +89,7 @@ async def test_compare(client: httpx.AsyncClient, tourist: dict, seeded) -> None
     cost = rows["trip_cost"]
     assert cost["values"][str(ids[0])] == {
         "raw": 3315,
-        "display": "3 315 $",
+        "display": "3 315 \ue000",
         "normalized": cost["values"][str(ids[0])]["normalized"],
     }
     assert cost["best"] == str(ids[0])  # min-критерий: Анталья дешевле Стамбула

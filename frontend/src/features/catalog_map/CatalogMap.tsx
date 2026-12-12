@@ -55,7 +55,7 @@ export function CatalogMap() {
               {city.country.name}
             </Text>
             <Text fz="xs">
-              Перелёт {formatHours(city.flight_hours)} · расходы {formatMoney(city.avg_daily_cost_usd)} в день
+              Перелёт {formatHours(city.flight_hours)} · расходы {formatMoney(city.avg_daily_cost_byn)} в день
             </Text>
             <Anchor component={Link} to={`/catalog/cities/${city.id}`} fz="sm" fw={700}>
               Открыть город

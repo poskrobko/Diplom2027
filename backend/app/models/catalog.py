@@ -47,8 +47,8 @@ class City(Base):
     __tablename__ = "cities"
     __table_args__ = (
         UniqueConstraint("country_id", "name"),
-        CheckConstraint("avg_daily_cost_usd > 0", name="avg_daily_cost_positive"),
-        CheckConstraint("flight_price_usd >= 0", name="flight_price_nonnegative"),
+        CheckConstraint("avg_daily_cost_byn > 0", name="avg_daily_cost_positive"),
+        CheckConstraint("flight_price_byn >= 0", name="flight_price_nonnegative"),
         CheckConstraint("flight_hours > 0", name="flight_hours_positive"),
     )
 
@@ -59,9 +59,9 @@ class City(Base):
     longitude: Mapped[Decimal] = mapped_column(Numeric(9, 6))
     description: Mapped[str] = mapped_column(Text, server_default=text("''"), default="")
     # Питание, транспорт, развлечения на 1 взрослого в день.
-    avg_daily_cost_usd: Mapped[Decimal] = mapped_column(Numeric(8, 2))
+    avg_daily_cost_byn: Mapped[Decimal] = mapped_column(Numeric(8, 2))
     # Перелёт туда-обратно из Минска на 1 взрослого.
-    flight_price_usd: Mapped[Decimal] = mapped_column(Numeric(8, 2))
+    flight_price_byn: Mapped[Decimal] = mapped_column(Numeric(8, 2))
     # Время перелёта в одну сторону с учётом пересадок.
     flight_hours: Mapped[Decimal] = mapped_column(Numeric(4, 1))
     is_archived: Mapped[bool] = mapped_column(Boolean, server_default=text("false"), default=False)
@@ -137,7 +137,7 @@ class Hotel(Base):
         UniqueConstraint("city_id", "name"),
         CheckConstraint("stars BETWEEN 1 AND 5", name="stars_range"),
         CheckConstraint("rating BETWEEN 0 AND 10", name="rating_range"),
-        CheckConstraint("price_per_night_usd > 0", name="price_positive"),
+        CheckConstraint("price_per_night_byn > 0", name="price_positive"),
         CheckConstraint("distance_center_km >= 0", name="distance_nonnegative"),
     )
 
@@ -146,7 +146,7 @@ class Hotel(Base):
     name: Mapped[str] = mapped_column(Text)
     stars: Mapped[int] = mapped_column(SmallInteger)
     rating: Mapped[Decimal] = mapped_column(Numeric(3, 1))
-    price_per_night_usd: Mapped[Decimal] = mapped_column(Numeric(8, 2))  # за номер
+    price_per_night_byn: Mapped[Decimal] = mapped_column(Numeric(8, 2))  # за номер
     distance_center_km: Mapped[Decimal] = mapped_column(Numeric(5, 2))
     latitude: Mapped[Decimal | None] = mapped_column(Numeric(9, 6))
     longitude: Mapped[Decimal | None] = mapped_column(Numeric(9, 6))
@@ -180,7 +180,7 @@ class Attraction(Base):
     __table_args__ = (
         UniqueConstraint("city_id", "name"),
         CheckConstraint("visit_duration_min > 0", name="visit_duration_positive"),
-        CheckConstraint("price_usd >= 0", name="price_nonnegative"),
+        CheckConstraint("price_byn >= 0", name="price_nonnegative"),
         CheckConstraint("popularity BETWEEN 1 AND 10", name="popularity_range"),
     )
 
@@ -192,7 +192,7 @@ class Attraction(Base):
     latitude: Mapped[Decimal | None] = mapped_column(Numeric(9, 6))
     longitude: Mapped[Decimal | None] = mapped_column(Numeric(9, 6))
     visit_duration_min: Mapped[int] = mapped_column(SmallInteger)
-    price_usd: Mapped[Decimal] = mapped_column(Numeric(7, 2), server_default=text("0"), default=0)
+    price_byn: Mapped[Decimal] = mapped_column(Numeric(7, 2), server_default=text("0"), default=0)
     popularity: Mapped[int] = mapped_column(SmallInteger, server_default=text("5"), default=5)
     opening_hours: Mapped[str | None] = mapped_column(Text)  # формат OSM, используется в дипломе
     is_archived: Mapped[bool] = mapped_column(Boolean, server_default=text("false"), default=False)

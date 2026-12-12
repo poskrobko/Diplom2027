@@ -20,8 +20,8 @@ entity cities {
   * name : text, UQ (country_id, name)
   * latitude, longitude : numeric(9,6)
   * description : text
-  * avg_daily_cost_usd : numeric(8,2) > 0
-  * flight_price_usd : numeric(8,2) ≥ 0
+  * avg_daily_cost_byn : numeric(8,2) > 0
+  * flight_price_byn : numeric(8,2) ≥ 0
   * flight_hours : numeric(4,1) > 0
   * is_archived : boolean
   * created_at, updated_at : timestamptz
@@ -60,7 +60,7 @@ entity hotels {
   * name : text, UQ (city_id, name)
   * stars : smallint 1–5
   * rating : numeric(3,1) 0–10
-  * price_per_night_usd : numeric(8,2) > 0
+  * price_per_night_byn : numeric(8,2) > 0
   * distance_center_km : numeric(5,2) ≥ 0
   latitude, longitude : numeric(9,6)
   * description : text
@@ -92,7 +92,7 @@ entity attractions {
   * description : text
   latitude, longitude : numeric(9,6)
   * visit_duration_min : smallint > 0
-  * price_usd : numeric(7,2) ≥ 0
+  * price_byn : numeric(7,2) ≥ 0
   * popularity : smallint 1–10
   opening_hours : text
   * is_archived : boolean

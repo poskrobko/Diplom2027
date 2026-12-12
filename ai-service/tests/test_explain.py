@@ -18,7 +18,7 @@ REQUEST = {
     "cities": [
         {"id": 12, "name": "Анталья", "country": "Турция", "rank": 1, "score": 0.61,
          "strengths": [{"code": "beach", "name": "Пляжный отдых", "value": 10},
-                       {"code": "trip_cost", "name": "Стоимость поездки", "display": "1 450 $"}],
+                       {"code": "trip_cost", "name": "Стоимость поездки", "display": "1 450 \ue000"}],
          "weaknesses": [{"code": "culture", "name": "Культура и история", "value": 5}]},
         {"id": 29, "name": "Барселона", "country": "Испания", "rank": 2, "score": 0.57,
          "strengths": [{"code": "culture", "name": "Культура и история", "value": 9}]},
@@ -26,14 +26,14 @@ REQUEST = {
          "strengths": [{"code": "gastronomy", "name": "Гастрономия", "value": 9}]},
     ],
     "excluded": [{"reason": "Нужна виза", "count": 4, "cities": ["Лондон"]}],
-    "profile": {"month": 7, "nights": 7, "adults": 2, "children": 1, "budget_usd": 2000, "visa_free_only": True,
+    "profile": {"month": 7, "nights": 7, "adults": 2, "children": 1, "budget_byn": 2000, "visa_free_only": True,
                 "important": [{"code": "beach", "name": "Пляжный отдых", "weight": 5},
                               {"code": "trip_cost", "name": "Стоимость поездки", "weight": 5}]},
 }
 
 GOOD = (
     "Лучше всего вашему профилю подходит Анталья: здесь отличный пляжный отдых и невысокая стоимость поездки "
-    "— около 1 450 $, а именно это для вас важнее всего. Балл Антальи — 0,61, это первое место рейтинга TOPSIS. "
+    "— около 1 450 руб., а именно это для вас важнее всего. Балл Антальи — 0,61, это первое место рейтинга TOPSIS. "
     "Слабее у этого направления культурная программа. На втором месте Барселона с сильной культурой и историей, "
     "на третьем — Рим с хорошей гастрономией. Направления, для которых нужна виза, например Лондон, исключены."
 )
@@ -79,10 +79,10 @@ def test_invented_number_rejected() -> None:
 
 def test_numbers_from_input_allowed_in_any_format() -> None:
     facts = _facts()
-    for fragment in ("бюджет до 2000 долларов", "бюджет до 2 000 долларов", "балл 0.61", "4 направления", "7 ночей"):
+    for fragment in ("бюджет до 2000 рублей", "бюджет до 2 000 рублей", "балл 0.61", "4 направления", "7 ночей"):
         nums = extract_numbers(fragment)
         assert nums and all(any(abs(x - a) < 1e-9 for a in facts.numbers) for x in nums), fragment
-    assert extract_numbers("1 450 $ и 0,57") == [1450.0, 0.57]
+    assert extract_numbers("1 450 руб. и 0,57") == [1450.0, 0.57]
 
 
 def test_leader_must_be_mentioned_and_sentences_counted() -> None:
@@ -119,7 +119,8 @@ def test_template_passes_own_check() -> None:
 
 def test_facts_text_has_only_input() -> None:
     text = facts_text(_req())
-    assert "поездка в июле" in text and "бюджет — до 2000 долларов" in text and "только страны без визы" in text
+    assert "поездка в июле" in text and "бюджет — до 2000 белорусских рублей" in text
+    assert "только страны без визы" in text
     assert "1. Анталья (Турция) — балл 0,61." in text
     assert "Нужна виза — 4 (Лондон)" in text
 
@@ -200,7 +201,7 @@ SERVER_REQUEST = {
          "strengths": ["Культура и история"], "weaknesses": []},
     ],
     "excluded": [{"reason": "Нужна виза", "count": 4}],
-    "profile": {"month": 7, "nights": 7, "adults": 2, "children": 0, "budget_usd": 2000, "visa_free_only": True,
+    "profile": {"month": 7, "nights": 7, "adults": 2, "children": 0, "budget_byn": 2000, "visa_free_only": True,
                 "max_flight_hours": None, "preferred_climate": "warm",
                 "important_criteria": ["Пляжный отдых", "Стоимость поездки"]},
     "template": "Шаблон сервера: лучше всего подходит Анталья.",

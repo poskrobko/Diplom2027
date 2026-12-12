@@ -44,7 +44,7 @@ async def test_full_scenario(client: httpx.AsyncClient, tourist: dict, seeded, f
     by_city = {r["city"]["name"]: {v["criterion_code"]: v for v in r["values"]} for r in run["results"]}
     antalya = by_city["Анталья"]
     # Стоимость: 420 × 2,75 + медиана(60, 90, 150) × 7 × 2 + 45 × 8 × 2,5 = 3315.
-    assert antalya["trip_cost"]["raw_value"] == 3315 and antalya["trip_cost"]["display_value"] == "3 315 $"
+    assert antalya["trip_cost"]["raw_value"] == 3315 and antalya["trip_cost"]["display_value"] == "3 315 \ue000"
     # Июль: 28 °C при «тепло» (21…27) → 9; осадки 5 мм → штраф 0,1.
     assert antalya["climate_comfort"]["raw_value"] == 8.9
     assert antalya["beach"]["raw_value"] == 9  # море 27 °C → k = 1
@@ -113,7 +113,7 @@ async def test_full_scenario(client: httpx.AsyncClient, tourist: dict, seeded, f
     assert [a["position"] for a in selection["attractions"]] == [1, 2]
     assert selection["attractions"][0]["match_score"] == attractions[0]["score"]
     assert "Анталья (Турция)" in selection["explanation"] and "Оценочная стоимость поездки" in selection["explanation"]
-    hotel_price = city["hotels"][0]["hotel"]["price_per_night_usd"]
+    hotel_price = city["hotels"][0]["hotel"]["price_per_night_byn"]
     assert selection["estimated_cost"]["lodging"] == round(hotel_price * 7 * 2)
 
     listed = (await client.get("/api/selections", headers=tourist)).json()
@@ -136,7 +136,7 @@ async def test_full_scenario(client: httpx.AsyncClient, tourist: dict, seeded, f
 
 
 async def test_zero_candidates(client: httpx.AsyncClient, tourist: dict, seeded, fake_ai: FakeAIService) -> None:
-    profile_id = await _profile(client, tourist, constraints={"budget_usd": 100, "visa_free_only": False})
+    profile_id = await _profile(client, tourist, constraints={"budget_byn": 300, "visa_free_only": False})
     resp = await client.post("/api/recommendations", json={"profile_id": profile_id}, headers=tourist)
     assert resp.status_code == 200
     body = resp.json()

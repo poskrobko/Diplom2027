@@ -93,7 +93,7 @@ def build_matrix(sc: Scenario, seed: dict[str, list[dict]] | None = None) -> tup
     climate = {(c["city_key"], c["month"]): c for c in seed["climate"]}
     hotels: dict[str, list[float]] = {}
     for h in seed["hotels"]:
-        hotels.setdefault(h["city_key"], []).append(float(h["price_per_night_usd"]))
+        hotels.setdefault(h["city_key"], []).append(float(h["price_per_night_byn"]))
     attractions: dict[str, list[str]] = {}
     for a in seed["attractions"]:
         attractions.setdefault(a["city_key"], []).append(a["category"])
@@ -104,9 +104,9 @@ def build_matrix(sc: Scenario, seed: dict[str, list[dict]] | None = None) -> tup
     for city in seed["cities"]:
         key = city["key"]
         cl = climate[(key, sc.month)]
-        flight = city["flight_price_usd"] * (sc.adults + 0.75 * sc.children)
+        flight = city["flight_price_byn"] * (sc.adults + 0.75 * sc.children)
         lodging = statistics.median(hotels[key]) * sc.nights * rooms
-        daily = city["avg_daily_cost_usd"] * (sc.nights + 1) * (sc.adults + 0.5 * sc.children)
+        daily = city["avg_daily_cost_byn"] * (sc.nights + 1) * (sc.adults + 0.5 * sc.children)
         cats = attractions.get(key, [])
         values = {
             "trip_cost": round(flight + lodging + daily),

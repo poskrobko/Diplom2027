@@ -40,7 +40,7 @@ def city_short(city: City) -> CityShort:
         name=city.name,
         country=country_ref(city.country),
         description_short=short_text(city.description),
-        avg_daily_cost_usd=float(city.avg_daily_cost_usd),
+        avg_daily_cost_byn=float(city.avg_daily_cost_byn),
         flight_hours=float(city.flight_hours),
         latitude=float(city.latitude),
         longitude=float(city.longitude),
@@ -83,7 +83,7 @@ def hotel_out(hotel: Hotel) -> HotelOut:
         name=hotel.name,
         stars=hotel.stars,
         rating=float(hotel.rating),
-        price_per_night_usd=float(hotel.price_per_night_usd),
+        price_per_night_byn=float(hotel.price_per_night_byn),
         distance_center_km=float(hotel.distance_center_km),
         latitude=_f(hotel.latitude),
         longitude=_f(hotel.longitude),
@@ -107,7 +107,7 @@ def attraction_out(attraction: Attraction) -> AttractionOut:
         latitude=_f(attraction.latitude),
         longitude=_f(attraction.longitude),
         visit_duration_min=attraction.visit_duration_min,
-        price_usd=float(attraction.price_usd),
+        price_byn=float(attraction.price_byn),
         popularity=attraction.popularity,
         opening_hours=attraction.opening_hours,
     )
@@ -132,8 +132,8 @@ def _detail_fields(city: City) -> dict:
         "latitude": float(city.latitude),
         "longitude": float(city.longitude),
         "description": city.description,
-        "avg_daily_cost_usd": float(city.avg_daily_cost_usd),
-        "flight_price_usd": float(city.flight_price_usd),
+        "avg_daily_cost_byn": float(city.avg_daily_cost_byn),
+        "flight_price_byn": float(city.flight_price_byn),
         "flight_hours": float(city.flight_hours),
         "climate": [
             ClimateMonth(

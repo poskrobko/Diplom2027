@@ -10,7 +10,7 @@
   {"code": "family_friendly", "name": "Отдых с детьми", "description": "Насколько город удобен для отдыха с детьми (0–10)", "level": "city", "direction": "max", "value_source": "expert", "sort_order": 9},
   {"code": "interests_match", "name": "Соответствие интересам", "description": "Смысловая близость достопримечательностей города к вашим интересам, рассчитанная интеллектуальным сервисом (0–10)", "level": "city", "direction": "max", "value_source": "ai", "sort_order": 10},
   {"code": "flight_time", "name": "Время перелёта", "description": "Время в пути из Минска в одну сторону, часы", "level": "city", "direction": "min", "value_source": "catalog", "sort_order": 11},
-  {"code": "price_per_night", "name": "Цена за ночь", "description": "Стоимость номера за ночь, USD", "level": "hotel", "direction": "min", "value_source": "catalog", "sort_order": 21},
+  {"code": "price_per_night", "name": "Цена за ночь", "description": "Стоимость номера за ночь, \ue000", "level": "hotel", "direction": "min", "value_source": "catalog", "sort_order": 21},
   {"code": "stars", "name": "Звёздность", "description": "Категория отеля, 1–5 звёзд", "level": "hotel", "direction": "max", "value_source": "catalog", "sort_order": 22},
   {"code": "rating", "name": "Рейтинг гостей", "description": "Средняя оценка гостей, 0–10", "level": "hotel", "direction": "max", "value_source": "catalog", "sort_order": 23},
   {"code": "distance_center", "name": "Расстояние до центра", "description": "Расстояние до центра города, км", "level": "hotel", "direction": "min", "value_source": "catalog", "sort_order": 24},

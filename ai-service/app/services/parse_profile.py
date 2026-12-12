@@ -16,6 +16,7 @@ from datetime import date
 
 from pydantic import ValidationError
 
+from app.fallback.keyword_parser import has_foreign_budget
 from app.fallback.keyword_parser import parse_text as keyword_parse
 from app.llm.base import LLMProvider, ProviderError
 from app.prompts import Prompt, load_prompt
@@ -232,7 +233,11 @@ class ParseProfileService:
                     continue
                 supplemented: list[str] = []
                 if hybrid:
-                    raw, supplemented = supplement_with_rules(raw, keyword_parse(text, today).raw)
+                    rules = keyword_parse(text, today).raw
+                    raw, supplemented = supplement_with_rules(raw, rules)
+                    # Модель ошибается в умножении на курс, поэтому суммы в $ и € пересчитывают правила.
+                    if rules.get("budget_byn") is not None and has_foreign_budget(text.lower()):
+                        raw = raw.model_copy(update={"budget_byn": rules["budget_byn"]})
                 result = finalize(raw, allowed, text, grounding=True)
                 notes = summary_notes(result.draft, allowed) + result.notes
                 if supplemented:
@@ -258,7 +263,7 @@ class ParseProfileService:
         parsed = keyword_parse(text, today)
         raw = LLMRawProfile.model_validate(parsed.raw)
         result = finalize(raw, allowed, text, grounding=False)
-        if not result.draft.constraints.budget_usd:
+        if not result.draft.constraints.budget_byn:
             parsed.notes.append("Бюджет не указан")
         meta = Meta(
             operation="parse_profile",
@@ -273,7 +278,7 @@ class ParseProfileService:
 
 
 _SCALARS = (
-    "month", "nights", "adults", "children", "budget_usd", "visa_free_only",
+    "month", "nights", "adults", "children", "budget_byn", "visa_free_only",
     "max_flight_hours", "preferred_climate", "min_stars",
 )
 
@@ -281,7 +286,7 @@ _SCALARS = (
 # Подписи полей для заметок пользователю (вместо технических путей вида «interest_categories.museum»).
 _FIELD_LABELS = {
     "month": "месяц поездки", "nights": "количество ночей", "adults": "взрослые", "children": "дети",
-    "budget_usd": "бюджет", "visa_free_only": "без визы", "max_flight_hours": "длительность перелёта",
+    "budget_byn": "бюджет", "visa_free_only": "без визы", "max_flight_hours": "длительность перелёта",
     "preferred_climate": "климат", "min_stars": "звёздность отеля", "interests_text": "интересы",
 }
 

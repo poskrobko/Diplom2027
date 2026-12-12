@@ -84,7 +84,7 @@ def profile_to_input(profile: PreferenceProfile, maps: ReferenceMaps) -> Profile
                 "nights": profile.nights,
                 "adults": profile.adults,
                 "children": profile.children,
-                "budget_usd": None if profile.budget_usd is None else float(profile.budget_usd),
+                "budget_byn": None if profile.budget_byn is None else float(profile.budget_byn),
                 "visa_free_only": profile.visa_free_only,
                 "max_flight_hours": None if profile.max_flight_hours is None else float(profile.max_flight_hours),
                 "preferred_climate": profile.preferred_climate,
@@ -126,7 +126,7 @@ def _apply(profile: PreferenceProfile, data: ProfileInput, maps: ReferenceMaps) 
     profile.nights = c.nights
     profile.adults = c.adults
     profile.children = c.children
-    profile.budget_usd = c.budget_usd  # type: ignore[assignment]
+    profile.budget_byn = c.budget_byn  # type: ignore[assignment]
     profile.visa_free_only = c.visa_free_only
     profile.max_flight_hours = c.max_flight_hours  # type: ignore[assignment]
     profile.preferred_climate = c.preferred_climate

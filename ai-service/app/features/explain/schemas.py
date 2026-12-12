@@ -19,7 +19,7 @@ class ExplainFactor(_In):
     code: str = Field(min_length=1, max_length=64)
     name: str = Field(min_length=1, max_length=200)
     value: float | None = Field(default=None, allow_inf_nan=False)
-    display: str | None = Field(default=None, max_length=100)  # например «1 450 $» или «9 из 10»
+    display: str | None = Field(default=None, max_length=100)  # например «1 450 ⟨знак рубля⟩» или «9 из 10»
 
 
 class ExplainCity(_In):
@@ -57,7 +57,7 @@ class ExplainProfile(_In):
     nights: int | None = Field(default=None, ge=1, le=60)
     adults: int | None = Field(default=None, ge=0, le=20)
     children: int | None = Field(default=None, ge=0, le=20)
-    budget_usd: float | None = Field(default=None, ge=0, allow_inf_nan=False)
+    budget_byn: float | None = Field(default=None, ge=0, allow_inf_nan=False)
     visa_free_only: bool | None = None
     max_flight_hours: float | None = Field(default=None, ge=0, allow_inf_nan=False)
     preferred_climate: str | None = Field(default=None, max_length=20)

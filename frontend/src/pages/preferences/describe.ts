@@ -26,7 +26,7 @@ export function describeRecognized(path: string, draft: ProfileDraft): { label: 
     case 'constraints.nights':
       value = typeof v === 'number' ? formatNights(v) : '—';
       break;
-    case 'constraints.budget_usd':
+    case 'constraints.budget_byn':
       value = typeof v === 'number' ? formatMoney(v) : 'не ограничен';
       break;
     case 'constraints.max_flight_hours':

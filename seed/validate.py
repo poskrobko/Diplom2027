@@ -213,7 +213,7 @@ def main() -> int:
         w = f"cities.json[{i}]"
         if not check_fields(w, c, {"key": (nonempty_str,), "country_iso": (nonempty_str,), "name": (nonempty_str,),
                                    "latitude": (is_num,), "longitude": (is_num,), "description": (any_str,),
-                                   "avg_daily_cost_usd": (is_num,), "flight_price_usd": (is_num,),
+                                   "avg_daily_cost_byn": (is_num,), "flight_price_byn": (is_num,),
                                    "flight_hours": (is_num,), "scores": (is_dict,)}):
             continue
         w = f"cities.json[{c['key']}]"
@@ -224,8 +224,8 @@ def main() -> int:
         if c["country_iso"] not in country_iso:
             R.err(w, f"страна {c['country_iso']} отсутствует в countries.json")
         check_coords(w, c["latitude"], c["longitude"], nullable=False)
-        check_range(w, "avg_daily_cost_usd", c["avg_daily_cost_usd"], 0, lo_strict=True, numeric=(8, 2))
-        check_range(w, "flight_price_usd", c["flight_price_usd"], 0, numeric=(8, 2))
+        check_range(w, "avg_daily_cost_byn", c["avg_daily_cost_byn"], 0, lo_strict=True, numeric=(8, 2))
+        check_range(w, "flight_price_byn", c["flight_price_byn"], 0, numeric=(8, 2))
         check_range(w, "flight_hours", c["flight_hours"], 0, 24, lo_strict=True, numeric=(4, 1))
         n_sent = sentences(c["description"])
         if not 3 <= n_sent <= 5:
@@ -287,7 +287,7 @@ def main() -> int:
     for i, h in enumerate(hotels):
         w = f"hotels.json[{i}]"
         if not check_fields(w, h, {"city_key": (nonempty_str,), "name": (nonempty_str,), "stars": (is_int,),
-                                   "rating": (is_num,), "price_per_night_usd": (is_num,),
+                                   "rating": (is_num,), "price_per_night_byn": (is_num,),
                                    "distance_center_km": (is_num,), "latitude": (is_num, is_null),
                                    "longitude": (is_num, is_null), "description": (any_str,),
                                    "amenities": (is_list,)}):
@@ -300,7 +300,7 @@ def main() -> int:
         hotel_names[(h["city_key"], h["name"])] += 1
         check_range(w, "stars", h["stars"], 1, 5)
         check_range(w, "rating", h["rating"], 0, 10, numeric=(3, 1))
-        check_range(w, "price_per_night_usd", h["price_per_night_usd"], 0, lo_strict=True, numeric=(8, 2))
+        check_range(w, "price_per_night_byn", h["price_per_night_byn"], 0, lo_strict=True, numeric=(8, 2))
         check_range(w, "distance_center_km", h["distance_center_km"], 0, numeric=(5, 2))
         check_coords(w, h["latitude"], h["longitude"], nullable=True)
         codes = h["amenities"]
@@ -329,7 +329,7 @@ def main() -> int:
         if not check_fields(w, a, {"city_key": (nonempty_str,), "name": (nonempty_str,), "category": (nonempty_str,),
                                    "description": (nonempty_str,), "latitude": (is_num, is_null),
                                    "longitude": (is_num, is_null), "visit_duration_min": (is_int,),
-                                   "price_usd": (is_num,), "popularity": (is_int,),
+                                   "price_byn": (is_num,), "popularity": (is_int,),
                                    "opening_hours": (nonempty_str, is_null)}):
             continue
         w = f"attractions.json[{a['city_key']}/{a['name']}]"
@@ -342,7 +342,7 @@ def main() -> int:
         if a["category"] not in categories:
             R.err(w, f"категория «{a['category']}» не из справочника")
         check_range(w, "visit_duration_min", a["visit_duration_min"], 0, 32767, lo_strict=True)
-        check_range(w, "price_usd", a["price_usd"], 0, numeric=(7, 2))
+        check_range(w, "price_byn", a["price_byn"], 0, numeric=(7, 2))
         check_range(w, "popularity", a["popularity"], 1, 10)
         check_coords(w, a["latitude"], a["longitude"], nullable=True)
         oh = a["opening_hours"]

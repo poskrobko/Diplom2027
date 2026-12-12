@@ -50,9 +50,13 @@ def fmt_number(value: float, digits: int = 1) -> str:
     return f"{rounded:.{digits}f}".rstrip("0").replace(".", ",")
 
 
+# Знак белорусского рубля ещё не включён в Unicode: символ личной области, его рисует шрифт клиента (byn-sign).
+BYN_SIGN = "\ue000"
+
+
 def fmt_money(value: float) -> str:
-    """Сумма в долларах с разделением разрядов: 1850 → «1 850 $»."""
-    return f"{round_int(float(value)):,}".replace(",", " ") + " $"
+    """Сумма в белорусских рублях с разделением разрядов и знаком рубля после числа: 1850 → «1 850 ⟨знак⟩»."""
+    return f"{round_int(float(value)):,}".replace(",", " ") + " " + BYN_SIGN
 
 
 def fmt_score(value: float) -> str:

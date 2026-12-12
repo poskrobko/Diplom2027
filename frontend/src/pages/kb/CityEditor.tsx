@@ -21,8 +21,8 @@ const citySchema = z.object({
   latitude: num('Укажите широту').min(-90, 'От −90 до 90').max(90, 'От −90 до 90'),
   longitude: num('Укажите долготу').min(-180, 'От −180 до 180').max(180, 'От −180 до 180'),
   description: z.string().max(5000, 'Не более 5000 символов'),
-  avg_daily_cost_usd: num('Укажите расходы').positive('Больше 0'),
-  flight_price_usd: num('Укажите цену перелёта').min(0, 'Не меньше 0'),
+  avg_daily_cost_byn: num('Укажите расходы').positive('Больше 0'),
+  flight_price_byn: num('Укажите цену перелёта').min(0, 'Не меньше 0'),
   flight_hours: num('Укажите время перелёта').positive('Больше 0').max(48, 'Не более 48 ч'),
 });
 type CityForm = z.infer<typeof citySchema>;
@@ -41,8 +41,8 @@ function MainForm({ city, onSaved }: { city: CityDetail | null; onSaved: (id: nu
           latitude: city.latitude,
           longitude: city.longitude,
           description: city.description ?? '',
-          avg_daily_cost_usd: city.avg_daily_cost_usd,
-          flight_price_usd: city.flight_price_usd,
+          avg_daily_cost_byn: city.avg_daily_cost_byn,
+          flight_price_byn: city.flight_price_byn,
           flight_hours: city.flight_hours,
         }
       : { name: '', description: '' },
@@ -100,8 +100,8 @@ function MainForm({ city, onSaved }: { city: CityDetail | null; onSaved: (id: nu
           <TextInput label="Название" withAsterisk {...form.register('name')} error={form.formState.errors.name?.message} />
           {numberField('latitude', 'Широта', { decimalScale: 6, min: -90, max: 90 })}
           {numberField('longitude', 'Долгота', { decimalScale: 6, min: -180, max: 180 })}
-          {numberField('avg_daily_cost_usd', 'Расходы в день на взрослого, $', { decimalScale: 2, min: 0 })}
-          {numberField('flight_price_usd', 'Перелёт туда-обратно на взрослого, $', { decimalScale: 2, min: 0 })}
+          {numberField('avg_daily_cost_byn', 'Расходы в день на взрослого, \uE000', { decimalScale: 2, min: 0 })}
+          {numberField('flight_price_byn', 'Перелёт туда-обратно на взрослого, \uE000', { decimalScale: 2, min: 0 })}
           {numberField('flight_hours', 'Время перелёта из Минска, ч', { decimalScale: 1, min: 0, step: 0.5 })}
         </SimpleGrid>
         <OsmLookupSlot

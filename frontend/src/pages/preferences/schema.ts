@@ -12,7 +12,7 @@ export const profileSchema = z.object({
     nights: z.number({ error: 'Укажите число ночей' }).int('Целое число').min(1, 'От 1 до 30 ночей').max(30, 'От 1 до 30 ночей'),
     adults: z.number({ error: 'Укажите число взрослых' }).int('Целое число').min(1, 'От 1 до 10 взрослых').max(10, 'От 1 до 10 взрослых'),
     children: z.number({ error: 'Укажите число детей' }).int('Целое число').min(0, 'От 0 до 10 детей').max(10, 'От 0 до 10 детей'),
-    budget_usd: z.number().min(100, 'Бюджет — от 100 до 100 000 $').max(100000, 'Бюджет — от 100 до 100 000 $').nullable(),
+    budget_byn: z.number().min(300, 'Бюджет — от 300 до 300 000 \uE000').max(300000, 'Бюджет — от 300 до 300 000 \uE000').nullable(),
     visa_free_only: z.boolean(),
     max_flight_hours: z.number().min(1, 'От 1 до 24 часов').max(24, 'От 1 до 24 часов').nullable(),
     preferred_climate: z.enum(['hot', 'warm', 'mild', 'cool']).nullable(),

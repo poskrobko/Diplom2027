@@ -57,8 +57,8 @@ class CityRow(_Row):
     latitude: float
     longitude: float
     description: str = ""
-    avg_daily_cost_usd: float = Field(gt=0)
-    flight_price_usd: float = Field(ge=0)
+    avg_daily_cost_byn: float = Field(gt=0)
+    flight_price_byn: float = Field(ge=0)
     flight_hours: float = Field(gt=0)
     scores: dict[str, float] = Field(default_factory=dict)
 
@@ -76,7 +76,7 @@ class HotelRow(_Row):
     name: str = Field(min_length=1)
     stars: int = Field(ge=1, le=5)
     rating: float = Field(ge=0, le=10)
-    price_per_night_usd: float = Field(gt=0)
+    price_per_night_byn: float = Field(gt=0)
     distance_center_km: float = Field(ge=0)
     latitude: float | None = None
     longitude: float | None = None
@@ -92,7 +92,7 @@ class AttractionRow(_Row):
     latitude: float | None = None
     longitude: float | None = None
     visit_duration_min: int = Field(gt=0)
-    price_usd: float = Field(0, ge=0)
+    price_byn: float = Field(0, ge=0)
     popularity: int = Field(5, ge=1, le=10)
     opening_hours: str | None = None
 
@@ -202,8 +202,8 @@ async def _load(session, report, countries_rows, cities_rows, climate_rows, hote
                 latitude=row.latitude,
                 longitude=row.longitude,
                 description=row.description,
-                avg_daily_cost_usd=row.avg_daily_cost_usd,
-                flight_price_usd=row.flight_price_usd,
+                avg_daily_cost_byn=row.avg_daily_cost_byn,
+                flight_price_byn=row.flight_price_byn,
                 flight_hours=row.flight_hours,
             )
             city.climate, city.scores = [], []
@@ -255,7 +255,7 @@ async def _load(session, report, countries_rows, cities_rows, climate_rows, hote
             name=row.name,
             stars=row.stars,
             rating=row.rating,
-            price_per_night_usd=row.price_per_night_usd,
+            price_per_night_byn=row.price_per_night_byn,
             distance_center_km=row.distance_center_km,
             latitude=row.latitude,
             longitude=row.longitude,
@@ -287,7 +287,7 @@ async def _load(session, report, countries_rows, cities_rows, climate_rows, hote
                 latitude=row.latitude,
                 longitude=row.longitude,
                 visit_duration_min=row.visit_duration_min,
-                price_usd=row.price_usd,
+                price_byn=row.price_byn,
                 popularity=row.popularity,
                 opening_hours=row.opening_hours,
             )

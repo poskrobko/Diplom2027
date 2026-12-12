@@ -191,7 +191,7 @@ class FakeAIService:
                             "nights": None,
                             "adults": None,
                             "children": 1,
-                            "budget_usd": 2000,
+                            "budget_byn": 2000,
                             "visa_free_only": True,
                             "max_flight_hours": None,
                             "preferred_climate": "warm",
@@ -204,7 +204,7 @@ class FakeAIService:
                     "recognized": [
                         "constraints.month",
                         "constraints.children",
-                        "constraints.budget_usd",
+                        "constraints.budget_byn",
                         "constraints.visa_free_only",
                         "weights.beach",
                     ],

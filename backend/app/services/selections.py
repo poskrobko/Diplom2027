@@ -138,7 +138,7 @@ def _cost(
                 "hotel": {"weights": {"price_per_night": 1}},
             }
         )
-    price = float(hotel.price_per_night_usd) if hotel is not None else None
+    price = float(hotel.price_per_night_byn) if hotel is not None else None
     return EstimatedCost(**city_trip_cost(city, profile, price).rounded())
 
 

@@ -71,7 +71,7 @@ async def test_ai_log_and_stats(
 async def test_system_info(client: httpx.AsyncClient, admin: dict, fake_ai: FakeAIService) -> None:
     info = (await client.get("/api/admin/system", headers=admin)).json()
     assert info["edition"] == "coursework" and info["db"]["status"] == "ok"
-    assert info["db"]["migrations"] == "cw0001"
+    assert info["db"]["migrations"] == "cw0002"
     assert info["ai_service"]["status"] == "ok" and info["ai_service"]["llm"]["model"] == "fake-llm"
     fake_ai.down.add("all")
     info = (await client.get("/api/admin/system", headers=admin)).json()

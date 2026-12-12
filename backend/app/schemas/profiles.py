@@ -67,13 +67,13 @@ class Constraints(BaseModel):
     nights: int = Field(_DEFAULTS["nights"], ge=1, le=30, title="Ночей")
     adults: int = Field(_DEFAULTS["adults"], ge=1, le=10, title="Взрослых")
     children: int = Field(_DEFAULTS["children"], ge=0, le=10, title="Детей")
-    budget_usd: float | None = Field(None, ge=100, le=100000, title="Бюджет на всю группу, USD")
+    budget_byn: float | None = Field(None, ge=300, le=300000, title="Бюджет на всю группу, BYN")
     visa_free_only: bool = Field(False, title="Только без оформления визы заранее")
     max_flight_hours: float | None = Field(None, ge=1, le=24, title="Максимальное время перелёта, ч")
     preferred_climate: Climate | None = Field(None, title="Желаемый климат")
     excluded_country_ids: list[int] = Field(default_factory=list, title="Исключённые страны")
 
-    @field_validator("budget_usd")
+    @field_validator("budget_byn")
     @classmethod
     def _round_budget(cls, value: float | None) -> float | None:
         return None if value is None else round(value, 2)

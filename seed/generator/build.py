@@ -11,6 +11,13 @@ import data_a, data_b, data_c  # noqa: E402
 
 OUT = Path(sys.argv[1])
 
+# Исходные оценки цен в data_a/b/c — в долларах; в seed/*.json попадают белорусские рубли (курс НБРБ на 05.11.2026).
+USD_TO_BYN = 2.98
+
+
+def byn(usd):
+    return float(int(usd * USD_TO_BYN + 0.5))
+
 COUNTRIES = [
     dict(iso_code="RU", name="Россия", visa_regime="none", currency_code="RUB",
          description="Союзное государство: граждане Беларуси въезжают по паспорту без виз и миграционных ограничений для туристов. Короткие перелёты в Москву и Санкт-Петербург, черноморский курорт Сочи и многонациональная Казань. Привычный язык и расчёты в рублях; карты, выпущенные в Беларуси, как правило, работают."),
@@ -157,7 +164,7 @@ def make_hotel(c, h):
     order = ["wifi", "breakfast", "pool", "parking", "beach_access", "spa", "gym",
              "family_rooms", "airport_shuttle", "kitchen"]
     return dict(city_key=c["key"], name=name, stars=stars, rating=rating,
-                price_per_night_usd=float(price), distance_center_km=dist,
+                price_per_night_byn=byn(price), distance_center_km=dist,
                 latitude=lat, longitude=lon, description=text,
                 amenities=[x for x in order if x in am])
 
@@ -169,7 +176,7 @@ def main():
     for c in cities_src:
         cities.append(dict(key=c["key"], country_iso=c["country"], name=c["name"],
                            latitude=c["lat"], longitude=c["lon"], description=c["desc"],
-                           avg_daily_cost_usd=float(c["daily"]), flight_price_usd=float(c["flight"]),
+                           avg_daily_cost_byn=byn(c["daily"]), flight_price_byn=byn(c["flight"]),
                            flight_hours=float(c["hours"]),
                            scores={k: float(v) for k, v in zip(keys, c["scores"])}))
         for m in range(12):
@@ -182,7 +189,7 @@ def main():
             name, cat, lat, lon, dur, price, pop, hours, desc = a
             attractions.append(dict(city_key=c["key"], name=name, category=cat, description=desc,
                                     latitude=lat, longitude=lon, visit_duration_min=dur,
-                                    price_usd=float(price), popularity=pop, opening_hours=hours))
+                                    price_byn=byn(price), popularity=pop, opening_hours=hours))
     OUT.mkdir(parents=True, exist_ok=True)
     for fname, data in [("countries.json", COUNTRIES), ("cities.json", cities), ("climate.json", climate),
                         ("hotels.json", hotels), ("attractions.json", attractions)]:

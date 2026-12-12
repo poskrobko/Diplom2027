@@ -30,14 +30,14 @@ FIELD_MESSAGES = {
     "month": "Месяц должен быть от 1 до 12",
     "latitude": "Широта должна быть от −90 до 90",
     "longitude": "Долгота должна быть от −180 до 180",
-    "price_per_night_usd": "Цена за ночь должна быть больше 0",
+    "price_per_night_byn": "Цена за ночь должна быть больше 0",
     "distance_center_km": "Расстояние до центра не может быть отрицательным",
-    "avg_daily_cost_usd": "Ежедневные расходы должны быть больше 0",
-    "flight_price_usd": "Стоимость перелёта не может быть отрицательной",
+    "avg_daily_cost_byn": "Ежедневные расходы должны быть больше 0",
+    "flight_price_byn": "Стоимость перелёта не может быть отрицательной",
     "flight_hours": "Время перелёта должно быть больше 0",
     "precipitation_mm": "Осадки не могут быть отрицательными",
     "visit_duration_min": "Длительность посещения — от 1 до 1440 минут",
-    "price_usd": "Цена не может быть отрицательной",
+    "price_byn": "Цена не может быть отрицательной",
     "country_iso": "Код страны — две латинские буквы",
 }
 RANGE_ERRORS = {"greater_than", "greater_than_equal", "less_than", "less_than_equal", "string_pattern_mismatch"}
@@ -68,8 +68,8 @@ class CityRow(_Row):
     latitude: float = Field(ge=-90, le=90)
     longitude: float = Field(ge=-180, le=180)
     description: str = Field("", max_length=5000)
-    avg_daily_cost_usd: float = Field(gt=0, le=100000)
-    flight_price_usd: float = Field(ge=0, le=100000)
+    avg_daily_cost_byn: float = Field(gt=0, le=100000)
+    flight_price_byn: float = Field(ge=0, le=100000)
     flight_hours: float = Field(gt=0, le=99)
     scores: dict[str, float] = Field(default_factory=dict)
 
@@ -106,7 +106,7 @@ class HotelRow(CityRefRow):
     name: str = Field(min_length=1, max_length=200)
     stars: int = Field(ge=1, le=5)
     rating: float = Field(ge=0, le=10)
-    price_per_night_usd: float = Field(gt=0, le=100000)
+    price_per_night_byn: float = Field(gt=0, le=100000)
     distance_center_km: float = Field(ge=0, le=999)
     latitude: float | None = Field(None, ge=-90, le=90)
     longitude: float | None = Field(None, ge=-180, le=180)
@@ -129,7 +129,7 @@ class AttractionRow(CityRefRow):
     latitude: float | None = Field(None, ge=-90, le=90)
     longitude: float | None = Field(None, ge=-180, le=180)
     visit_duration_min: int = Field(ge=1, le=1440)
-    price_usd: float = Field(0, ge=0, le=100000)
+    price_byn: float = Field(0, ge=0, le=100000)
     popularity: int = Field(5, ge=1, le=10)
     opening_hours: str | None = Field(None, max_length=500)
 
@@ -152,16 +152,16 @@ MODELS: dict[str, type[_Row]] = {
 SCALES = {
     "latitude": 6,
     "longitude": 6,
-    "avg_daily_cost_usd": 2,
-    "flight_price_usd": 2,
+    "avg_daily_cost_byn": 2,
+    "flight_price_byn": 2,
     "flight_hours": 1,
     "avg_temp_c": 1,
     "precipitation_mm": 1,
     "sea_temp_c": 1,
     "rating": 1,
-    "price_per_night_usd": 2,
+    "price_per_night_byn": 2,
     "distance_center_km": 2,
-    "price_usd": 2,
+    "price_byn": 2,
 }
 
 
@@ -336,11 +336,11 @@ def _assign(obj: Any, values: dict[str, Any]) -> bool:
     return changed
 
 
-CITY_FIELDS = ("latitude", "longitude", "description", "avg_daily_cost_usd", "flight_price_usd", "flight_hours")
+CITY_FIELDS = ("latitude", "longitude", "description", "avg_daily_cost_byn", "flight_price_byn", "flight_hours")
 HOTEL_FIELDS = (
     "stars",
     "rating",
-    "price_per_night_usd",
+    "price_per_night_byn",
     "distance_center_km",
     "latitude",
     "longitude",
@@ -353,7 +353,7 @@ ATTRACTION_FIELDS = (
     "latitude",
     "longitude",
     "visit_duration_min",
-    "price_usd",
+    "price_byn",
     "popularity",
     "opening_hours",
 )

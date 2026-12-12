@@ -23,7 +23,7 @@ const schema = z.object({
   name: z.string().trim().min(1, 'Укажите название').max(150),
   stars: n('Укажите звёздность').int().min(1, 'От 1 до 5').max(5, 'От 1 до 5'),
   rating: n('Укажите рейтинг').min(0, 'От 0 до 10').max(10, 'От 0 до 10'),
-  price_per_night_usd: n('Укажите цену').positive('Больше 0'),
+  price_per_night_byn: n('Укажите цену').positive('Больше 0'),
   distance_center_km: n('Укажите расстояние').min(0, 'Не меньше 0'),
   latitude: z.number().min(-90).max(90).nullable(),
   longitude: z.number().min(-180).max(180).nullable(),
@@ -31,7 +31,7 @@ const schema = z.object({
   amenity_codes: z.array(z.string()),
 });
 type FormValues = z.infer<typeof schema>;
-type NumKey = 'stars' | 'rating' | 'price_per_night_usd' | 'distance_center_km' | 'latitude' | 'longitude';
+type NumKey = 'stars' | 'rating' | 'price_per_night_byn' | 'distance_center_km' | 'latitude' | 'longitude';
 
 function HotelForm({ hotel, onClose }: { hotel: Hotel | null; onClose: () => void }) {
   const save = useSaveHotel();
@@ -43,7 +43,7 @@ function HotelForm({ hotel, onClose }: { hotel: Hotel | null; onClose: () => voi
           name: hotel.name,
           stars: hotel.stars,
           rating: hotel.rating,
-          price_per_night_usd: hotel.price_per_night_usd,
+          price_per_night_byn: hotel.price_per_night_byn,
           distance_center_km: hotel.distance_center_km,
           latitude: hotel.latitude,
           longitude: hotel.longitude,
@@ -93,7 +93,7 @@ function HotelForm({ hotel, onClose }: { hotel: Hotel | null; onClose: () => voi
         <SimpleGrid cols={{ base: 1, sm: 2 }}>
           {numberField('stars', 'Звёзд', { min: 1, max: 5, allowDecimal: false })}
           {numberField('rating', 'Рейтинг гостей (0–10)', { min: 0, max: 10, decimalScale: 1, step: 0.1 })}
-          {numberField('price_per_night_usd', 'Цена номера за ночь, $', { min: 0, decimalScale: 2 })}
+          {numberField('price_per_night_byn', 'Цена номера за ночь, \uE000', { min: 0, decimalScale: 2 })}
           {numberField('distance_center_km', 'До центра, км', { min: 0, decimalScale: 2, step: 0.1 })}
           {numberField('latitude', 'Широта', { decimalScale: 6 }, false)}
           {numberField('longitude', 'Долгота', { decimalScale: 6 }, false)}
@@ -208,7 +208,7 @@ export function HotelsTab() {
                       <Stars value={h.stars} size={14} />
                     </Table.Td>
                     <Table.Td ta="right">{formatNumber(h.rating, 1)}</Table.Td>
-                    <Table.Td ta="right">{formatMoney(h.price_per_night_usd)}</Table.Td>
+                    <Table.Td ta="right">{formatMoney(h.price_per_night_byn)}</Table.Td>
                     <Table.Td ta="right">{formatKm(h.distance_center_km)}</Table.Td>
                     <Table.Td>
                       <StatusBadge archived={h.is_archived} />

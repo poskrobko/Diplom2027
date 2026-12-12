@@ -34,7 +34,7 @@
 
 **countries**: id PK; name text NOT NULL UNIQUE; iso_code char(2) NOT NULL UNIQUE; visa_regime text NOT NULL CHECK in (`none`,`on_arrival`,`evisa`,`required`); currency_code char(3) NOT NULL; description text NOT NULL default ''; is_archived boolean NOT NULL default false; created_at, updated_at.
 
-**cities**: id PK; country_id FK → countries; name text NOT NULL; latitude numeric(9,6) NOT NULL; longitude numeric(9,6) NOT NULL; description text NOT NULL default ''; avg_daily_cost_usd numeric(8,2) NOT NULL CHECK > 0 (питание, транспорт, развлечения на 1 взрослого в день); flight_price_usd numeric(8,2) NOT NULL CHECK ≥ 0 (туда-обратно из Минска на 1 взрослого); flight_hours numeric(4,1) NOT NULL CHECK > 0 (в одну сторону, с учётом пересадок); is_archived; created_at, updated_at. UNIQUE (country_id, name).
+**cities**: id PK; country_id FK → countries; name text NOT NULL; latitude numeric(9,6) NOT NULL; longitude numeric(9,6) NOT NULL; description text NOT NULL default ''; avg_daily_cost_byn numeric(8,2) NOT NULL CHECK > 0 (питание, транспорт, развлечения на 1 взрослого в день); flight_price_byn numeric(8,2) NOT NULL CHECK ≥ 0 (туда-обратно из Минска на 1 взрослого); flight_hours numeric(4,1) NOT NULL CHECK > 0 (в одну сторону, с учётом пересадок); is_archived; created_at, updated_at. UNIQUE (country_id, name).
 
 **city_climate**: city_id FK → cities ON DELETE CASCADE; month smallint CHECK 1–12; avg_temp_c numeric(4,1) NOT NULL; precipitation_mm numeric(5,1) NOT NULL CHECK ≥ 0; sea_temp_c numeric(4,1) NULL. PK (city_id, month).
 
@@ -44,19 +44,19 @@
 
 **amenities**: id PK; code UNIQUE; name.
 
-**hotels**: id PK; city_id FK → cities; name text NOT NULL; stars smallint CHECK 1–5; rating numeric(3,1) CHECK 0–10; price_per_night_usd numeric(8,2) CHECK > 0 (за номер); distance_center_km numeric(5,2) CHECK ≥ 0; latitude, longitude numeric(9,6) NULL; description text default ''; is_demo boolean NOT NULL default true; is_archived; created_at, updated_at.
+**hotels**: id PK; city_id FK → cities; name text NOT NULL; stars smallint CHECK 1–5; rating numeric(3,1) CHECK 0–10; price_per_night_byn numeric(8,2) CHECK > 0 (за номер); distance_center_km numeric(5,2) CHECK ≥ 0; latitude, longitude numeric(9,6) NULL; description text default ''; is_demo boolean NOT NULL default true; is_archived; created_at, updated_at.
 
 **hotel_amenities**: hotel_id FK → hotels ON DELETE CASCADE; amenity_id FK → amenities. PK (hotel_id, amenity_id).
 
 **attraction_categories**: id PK; code UNIQUE; name.
 
-**attractions**: id PK; city_id FK → cities; category_id FK → attraction_categories; name text NOT NULL; description text NOT NULL; latitude, longitude numeric(9,6) NULL; visit_duration_min smallint CHECK > 0; price_usd numeric(7,2) CHECK ≥ 0 default 0; popularity smallint CHECK 1–10 default 5; opening_hours text NULL (формат OSM `opening_hours`, используется в дипломе); is_archived; created_at, updated_at.
+**attractions**: id PK; city_id FK → cities; category_id FK → attraction_categories; name text NOT NULL; description text NOT NULL; latitude, longitude numeric(9,6) NULL; visit_duration_min smallint CHECK > 0; price_byn numeric(7,2) CHECK ≥ 0 default 0; popularity smallint CHECK 1–10 default 5; opening_hours text NULL (формат OSM `opening_hours`, используется в дипломе); is_archived; created_at, updated_at.
 
 **attraction_embeddings**: attraction_id PK FK → attractions ON DELETE CASCADE; model text NOT NULL; dim smallint NOT NULL; vector real[] NOT NULL; source_hash text NOT NULL (SHA-256 текста, по которому построен вектор — для обнаружения устаревших); updated_at.
 
 ## 3. Профили предпочтений
 
-**preference_profiles**: id PK; user_id FK → users ON DELETE CASCADE; name text NOT NULL; source text CHECK in (`form`,`text`); month smallint CHECK 1–12 NOT NULL; nights smallint CHECK 1–30; adults smallint CHECK 1–10; children smallint CHECK 0–10 default 0; budget_usd numeric(10,2) NULL; visa_free_only boolean default false; max_flight_hours numeric(4,1) NULL; preferred_climate text NULL CHECK in (`hot`,`warm`,`mild`,`cool`); interests_text_enc 🔒 bytea NULL; min_stars smallint NULL CHECK 1–5; created_at, updated_at.
+**preference_profiles**: id PK; user_id FK → users ON DELETE CASCADE; name text NOT NULL; source text CHECK in (`form`,`text`); month smallint CHECK 1–12 NOT NULL; nights smallint CHECK 1–30; adults smallint CHECK 1–10; children smallint CHECK 0–10 default 0; budget_byn numeric(10,2) NULL; visa_free_only boolean default false; max_flight_hours numeric(4,1) NULL; preferred_climate text NULL CHECK in (`hot`,`warm`,`mild`,`cool`); interests_text_enc 🔒 bytea NULL; min_stars smallint NULL CHECK 1–5; created_at, updated_at.
 
 **profile_weights**: profile_id FK → preference_profiles ON DELETE CASCADE; criterion_id FK → criteria; weight smallint CHECK 0–5. PK (profile_id, criterion_id). Хранит веса и критериев города, и критериев отеля.
 

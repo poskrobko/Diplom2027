@@ -26,7 +26,7 @@ def round_int(value: float) -> int:
 
 @dataclass(frozen=True)
 class TripCost:
-    """Оценка стоимости поездки на всю группу, USD (без округления)."""
+    """Оценка стоимости поездки на всю группу, BYN (без округления)."""
 
     flight: float
     lodging: float
@@ -54,8 +54,8 @@ def median_price(prices: Sequence[float]) -> float:
 
 
 def trip_cost(
-    flight_price_usd: float,
-    avg_daily_cost_usd: float,
+    flight_price_byn: float,
+    avg_daily_cost_byn: float,
     hotel_price: float,
     adults: int,
     children: int,
@@ -63,9 +63,9 @@ def trip_cost(
 ) -> TripCost:
     """flight = цена × (взрослые + 0,75 × дети); lodging = цена отеля × ночи × номера;
     daily = дневные расходы × (ночи + 1) × (взрослые + 0,5 × дети)."""
-    flight = flight_price_usd * (adults + 0.75 * children)
+    flight = flight_price_byn * (adults + 0.75 * children)
     lodging = hotel_price * nights * rooms_needed(adults, children)
-    daily = avg_daily_cost_usd * (nights + 1) * (adults + 0.5 * children)
+    daily = avg_daily_cost_byn * (nights + 1) * (adults + 0.5 * children)
     return TripCost(flight=flight, lodging=lodging, daily=daily)
 
 

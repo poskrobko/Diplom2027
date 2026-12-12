@@ -80,8 +80,10 @@ app/
 migrations/
   env.py             асинхронное окружение Alembic
   versions/coursework/cw0001_*.py   базовая схема (branch label coursework)
+  versions/coursework/cw0002_*.py   переход на белорусские рубли (пересчёт цен, *_usd → *_byn)
   versions/diploma/dp0001_*.py      корень дипломной ветки (depends_on cw0001)
   versions/diploma/dp0002_*.py      таблицы дипломной редакции (контракт 08 §11)
+  versions/diploma/dp0003_*.py      белорусские рубли в дипломных таблицах (depends_on cw0002)
 tests/               pytest; fixtures/seed/ — небольшой набор демо-данных
 ```
 
@@ -140,7 +142,7 @@ $env:EDITION = 'diploma'
 Курсовая редакция продолжает работать на базе с дипломными таблицами: она их не читает и не пишет,
 а `migrate` при `EDITION=coursework` (`coursework@head`) ничего не меняет. При `EDITION=coursework` API,
 ответы и тексты — как в теге `coursework-baseline`; добавлены только поля `latitude`/`longitude` в `CityShort`
-(для карты каталога). В таблице `alembic_version` дипломной базы хранится одна ревизия `dp0002`: `cw0001` —
+(для карты каталога). В таблице `alembic_version` дипломной базы хранится одна ревизия `dp0003`: `cw0002` —
 её зависимость (`depends_on`).
 
 `GET /api/config` в дипломе: все флаги `true`, `methods: ["topsis", "saw", "vikor"]`.

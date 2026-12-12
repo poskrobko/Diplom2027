@@ -8,12 +8,12 @@ from app.llm.base import ProviderError
 from app.services.profile_schema import LLMRawProfile, build_llm_schema
 from tests.conftest import FakeLLM
 
-TEXT = "Хочу в мае на море с ребёнком, до 2000 долларов, без визы"
+TEXT = "Хочу в мае на море с ребёнком, до 2000 рублей, без визы"
 
 
 def llm_answer(**fields) -> str:
     base = {
-        "month": None, "nights": None, "adults": None, "children": None, "budget_usd": None,
+        "month": None, "nights": None, "adults": None, "children": None, "budget_byn": None,
         "visa_free_only": None, "max_flight_hours": None, "preferred_climate": None,
         "city_weights": {}, "interest_categories": [], "interests_text": None,
         "hotel_weights": {}, "min_stars": None, "amenities": [],
@@ -23,7 +23,7 @@ def llm_answer(**fields) -> str:
 
 
 GOOD = llm_answer(
-    month=5, children=1, budget_usd=2000, visa_free_only=True, preferred_climate="warm",
+    month=5, children=1, budget_byn=2000, visa_free_only=True, preferred_climate="warm",
     city_weights={"beach": 5, "family_friendly": 5, "trip_cost": 4},
     interest_categories=["beach", "family"], interests_text="море, пляж, отдых с ребёнком",
 )
@@ -41,7 +41,7 @@ def test_llm_success(make_client, auth) -> None:
     d = body["draft"]
     assert d["constraints"]["month"] == 5
     assert d["constraints"]["children"] == 1
-    assert d["constraints"]["budget_usd"] == 2000
+    assert d["constraints"]["budget_byn"] == 2000
     assert d["constraints"]["visa_free_only"] is True
     assert d["constraints"]["nights"] is None and d["constraints"]["adults"] is None
     assert d["weights"] == {"beach": 5, "family_friendly": 5, "trip_cost": 4}
@@ -61,7 +61,7 @@ def test_llm_success(make_client, auth) -> None:
 
 def test_garbage_and_out_of_range_values_are_clamped(make_client, auth) -> None:
     answer = llm_answer(
-        month=13, nights=45, adults=0, children="двое", budget_usd=50, visa_free_only="да",
+        month=13, nights=45, adults=0, children="двое", budget_byn=50, visa_free_only="да",
         max_flight_hours=100, preferred_climate="tropical",
         city_weights={"beach": 9, "culture": -2, "unknown_code": 5, "nature": "4", "safety": None},
         interest_categories=["beach", "space_travel", "beach", None],
@@ -69,13 +69,13 @@ def test_garbage_and_out_of_range_values_are_clamped(make_client, auth) -> None:
         hotel_weights={"stars": 3.6, "bogus": 2}, min_stars=7, amenities=["pool", "helipad"],
     )
     body = parse(make_client(llm=FakeLLM([answer]), parse_hybrid=False), auth,
-                 text="на море с детьми на 45 ночей, 4 звезды, без визы, бюджет 50$, лететь до 100 часов").json()
+                 text="на море с детьми на 45 ночей, 4 звезды, без визы, бюджет 50 рублей, лететь до 100 часов").json()
     c = body["draft"]["constraints"]
     assert body["meta"]["mode"] == "llm"
     assert c["month"] is None  # 13 — недопустимый месяц, отброшен
     assert c["nights"] == 30 and c["adults"] == 1
     assert c["children"] is None  # «двое» не число — не распознано
-    assert c["budget_usd"] == 100 and c["max_flight_hours"] == 24
+    assert c["budget_byn"] == 300 and c["max_flight_hours"] == 24
     assert c["visa_free_only"] is True and c["preferred_climate"] is None
     assert body["draft"]["weights"] == {"beach": 5, "culture": 0, "nature": 4}
     assert body["draft"]["interest_categories"] == ["beach"]
@@ -86,11 +86,11 @@ def test_garbage_and_out_of_range_values_are_clamped(make_client, auth) -> None:
 
 
 def test_grounding_drops_invented_values(make_client, auth) -> None:
-    answer = llm_answer(month=7, budget_usd=1500, children=2, visa_free_only=True, max_flight_hours=4, min_stars=4)
+    answer = llm_answer(month=7, budget_byn=1500, children=2, visa_free_only=True, max_flight_hours=4, min_stars=4)
     body = parse(make_client(llm=FakeLLM([answer]), parse_hybrid=False), auth, text="Хочу летом в горы").json()
     c = body["draft"]["constraints"]
     assert c["month"] == 7
-    assert c["budget_usd"] is None and c["children"] is None
+    assert c["budget_byn"] is None and c["children"] is None
     assert c["visa_free_only"] is None and c["max_flight_hours"] is None
     assert body["draft"]["hotel"]["min_stars"] is None
     assert any("не подтверждается текстом" in n for n in body["notes"])
@@ -114,7 +114,7 @@ def test_wrong_shape_twice_goes_fallback(make_client, auth) -> None:
     assert body["meta"]["mode"] == "fallback"
     assert "не прошёл проверку" in body["meta"]["error"]
     c = body["draft"]["constraints"]
-    assert c["month"] == 5 and c["children"] == 1 and c["budget_usd"] == 2000 and c["visa_free_only"] is True
+    assert c["month"] == 5 and c["children"] == 1 and c["budget_byn"] == 2000 and c["visa_free_only"] is True
 
 
 def test_provider_error_goes_fallback(make_client, auth) -> None:
@@ -144,7 +144,7 @@ def test_cache_hit(make_client, auth) -> None:
     llm = FakeLLM([GOOD])
     client = make_client(llm=llm)
     first = parse(client, auth).json()
-    second = parse(client, auth, text="  ХОЧУ в мае на море с ребёнком,   до 2000 долларов, без визы ").json()
+    second = parse(client, auth, text="  ХОЧУ в мае на море с ребёнком,   до 2000 рублей, без визы ").json()
     assert len(llm.calls) == 1
     assert second["meta"]["cached"] is True and first["meta"]["cached"] is False
     assert second["draft"] == first["draft"]
@@ -192,6 +192,13 @@ def test_llm_schema_structure() -> None:
     assert schema["properties"]["city_weights"]["properties"]["beach"]["enum"] == [0, 1, 2, 3, 4, 5]
 
 
+def test_foreign_budget_is_converted_by_rules(make_client, auth) -> None:
+    # Умножение на курс не доверяется модели: сумма в $ всегда пересчитывается правилами.
+    llm = FakeLLM([llm_answer(month=5, budget_byn=2000)])
+    body = parse(make_client(llm=llm), auth, text="В мае на море, до 2000 долларов").json()
+    assert body["draft"]["constraints"]["budget_byn"] == 5960
+
+
 def test_hybrid_supplements_llm_gaps(make_client, auth) -> None:
     # Модель распознала только месяц — бюджет, детей, визу и веса дополняют правила.
     llm = FakeLLM([llm_answer(month=5, city_weights={"beach": 4})])
@@ -199,7 +206,7 @@ def test_hybrid_supplements_llm_gaps(make_client, auth) -> None:
     d = body["draft"]
     assert body["meta"]["mode"] == "llm"
     assert d["constraints"]["month"] == 5
-    assert d["constraints"]["budget_usd"] == 2000 and d["constraints"]["children"] == 1
+    assert d["constraints"]["budget_byn"] == 2000 and d["constraints"]["children"] == 1
     assert d["constraints"]["visa_free_only"] is True
     assert d["weights"]["beach"] == 4  # значение модели не перезаписывается
     assert d["weights"]["family_friendly"] == 5
@@ -210,7 +217,7 @@ def test_hybrid_supplements_llm_gaps(make_client, auth) -> None:
 def test_pure_llm_mode_does_not_supplement(make_client, auth) -> None:
     llm = FakeLLM([llm_answer(month=5)])
     body = parse(make_client(llm=llm, parse_hybrid=False), auth).json()
-    assert body["draft"]["constraints"]["budget_usd"] is None
+    assert body["draft"]["constraints"]["budget_byn"] is None
     assert body["draft"]["weights"] == {}
 
 

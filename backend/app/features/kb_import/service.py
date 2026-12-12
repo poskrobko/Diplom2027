@@ -184,8 +184,8 @@ TEMPLATES: dict[str, list[dict[str, Any]]] = {
             "latitude": 36.8969,
             "longitude": 30.7133,
             "description": "Курорт на Средиземном море: пляжи, старый город Калеичи, античные руины и водопады.",
-            "avg_daily_cost_usd": 45,
-            "flight_price_usd": 420,
+            "avg_daily_cost_byn": 134,
+            "flight_price_byn": 1252,
             "flight_hours": 3.5,
             "scores": {
                 "beach": 9,
@@ -215,7 +215,7 @@ TEMPLATES: dict[str, list[dict[str, Any]]] = {
             "name": "Отель «Пример»",
             "stars": 4,
             "rating": 8.6,
-            "price_per_night_usd": 95,
+            "price_per_night_byn": 283,
             "distance_center_km": 2.5,
             "latitude": 36.8841,
             "longitude": 30.7056,
@@ -233,7 +233,7 @@ TEMPLATES: dict[str, list[dict[str, Any]]] = {
             "latitude": 36.8853,
             "longitude": 30.6800,
             "visit_duration_min": 120,
-            "price_usd": 15,
+            "price_byn": 45,
             "popularity": 8,
             "opening_hours": "Tu-Su 09:00-19:00",
         }

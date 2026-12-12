@@ -2,6 +2,12 @@
 
 Машиночитаемые версии: `shared/criteria.json`, `shared/reference.json`, `shared/features.json`. JSON-схему профиля сервер экспортирует из Pydantic-модели в `shared/profile.schema.json` (команда `python -m app.cli export-schema`). При изменении этого документа обновлять и их.
 
+## 0. Денежная единица
+
+Все цены и бюджеты — в белорусских рублях (BYN), поля `*_byn`, округление до целых рублей. Демонстрационные данные и данные существовавших баз пересчитаны из долларов по курсу НБРБ на 05.11.2026: 1 USD = 2,98 BYN (миграции `cw0002`, `dp0003`). Суммы в долларах и евро в свободном тексте туриста переводятся в рубли по ориентировочным курсам 2,98 и 3,36.
+
+Знак рубля выводится после числа. На момент реализации он не включён в Unicode, поэтому в строках API (`display_value`, тексты причин и обоснований) и в клиенте используется символ личной области U+E000, который отображает шрифт клиента `BYN Sign` (`frontend/src/assets/fonts`, сборка — `docs/tools/build_byn_font.py`). В примерах контрактов этот символ записан как `Br`. Когда знак получит код Unicode, достаточно заменить код и пересобрать шрифт. В фактах для языковой модели знак заменяется на «руб.».
+
 ## 1. Профиль предпочтений
 
 Профиль принадлежит туристу. В курсовой у туриста **один** профиль (флаг `multi_profiles` выключен), но API и БД изначально допускают несколько.
@@ -22,7 +28,7 @@
     "nights": 7,
     "adults": 2,
     "children": 1,
-    "budget_usd": 2500,
+    "budget_byn": 2500,
     "visa_free_only": true,
     "max_flight_hours": 5,
     "preferred_climate": "warm",
@@ -45,7 +51,7 @@
 
 Правила валидации (сервер):
 - `month` 1–12 (обязателен), `nights` 1–30, `adults` 1–10, `children` 0–10.
-- `budget_usd` — `null` или 100–100000; `max_flight_hours` — `null` или 1–24.
+- `budget_byn` — `null` или 300–300000; `max_flight_hours` — `null` или 1–24.
 - `preferred_climate` — `null` | `hot` | `warm` | `mild` | `cool`.
 - Все веса — целые 0–5; хотя бы один вес критерия города > 0; хотя бы один вес отеля > 0.
 - Коды критериев, категорий и удобств — только из справочников.
@@ -57,7 +63,7 @@
 
 | Код | Название | Направление | Источник значения | Шкала |
 |---|---|---|---|---|
-| `trip_cost` | Стоимость поездки | min | расчёт сервера | USD |
+| `trip_cost` | Стоимость поездки | min | расчёт сервера | BYN |
 | `climate_comfort` | Климат в выбранный месяц | max | расчёт сервера | 0–10 |
 | `beach` | Пляжный отдых | max | оценка эксперта × поправка на температуру моря | 0–10 |
 | `culture` | Культура и история | max | оценка эксперта | 0–10 |
@@ -71,15 +77,15 @@
 
 ### Расчёт значений (сервер)
 
-**Стоимость поездки** (`trip_cost`), USD:
+**Стоимость поездки** (`trip_cost`), BYN:
 
 ```
 travelers   = adults + children
 rooms       = ceil(travelers / 2)
-flight      = cities.flight_price_usd × (adults + 0.75 × children)        # туда-обратно
-hotel_price = медиана price_per_night_usd отелей города, удовлетворяющих min_stars
+flight      = cities.flight_price_byn × (adults + 0.75 × children)        # туда-обратно
+hotel_price = медиана price_per_night_byn отелей города, удовлетворяющих min_stars
 lodging     = hotel_price × nights × rooms
-daily       = cities.avg_daily_cost_usd × (nights + 1) × (adults + 0.5 × children)
+daily       = cities.avg_daily_cost_byn × (nights + 1) × (adults + 0.5 × children)
 trip_cost   = round(flight + lodging + daily)
 ```
 
@@ -115,7 +121,7 @@ climate_comfort = max(0, temp − penalty), округление до 0,1
 | `flight` | `max_flight_hours` задан и `flight_hours` > `max_flight_hours` | «Перелёт дольше N ч» |
 | `country_excluded` | страна в `excluded_country_ids` | «Страна исключена вами» |
 | `no_hotel` | нет отелей с `stars ≥ min_stars` | «Нет отелей нужной звёздности» |
-| `budget` | `budget_usd` задан и `trip_cost` > `budget_usd` | «Оценочная стоимость X $ превышает бюджет Y $» |
+| `budget` | `budget_byn` задан и `trip_cost` > `budget_byn` | «Оценочная стоимость X Br превышает бюджет Y Br» |
 
 Визовый режим (`countries.visa_regime`) указывается **для граждан Республики Беларусь**: `none` — без визы, `on_arrival` — виза по прибытии, `evisa` — электронная виза заранее, `required` — виза в консульстве.
 
@@ -123,7 +129,7 @@ climate_comfort = max(0, temp − penalty), округление до 0,1
 
 | Код | Название | Направление | Значение |
 |---|---|---|---|
-| `price_per_night` | Цена за ночь | min | `hotels.price_per_night_usd` |
+| `price_per_night` | Цена за ночь | min | `hotels.price_per_night_byn` |
 | `stars` | Звёздность | max | 1–5 |
 | `rating` | Рейтинг гостей | max | 0–10 |
 | `distance_center` | Расстояние до центра | min | км |

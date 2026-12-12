@@ -99,20 +99,20 @@
 ### `POST /v1/profile/parse` — свободный текст → черновик профиля
 ```json
 // запрос
-{ "text": "Хочу в мае на море с ребёнком, до 2000 долларов, без визы",
+{ "text": "Хочу в мае на море с ребёнком, до 2000 рублей, без визы",
   "today": "2026-10-27",
   "criteria": [ { "code": "beach", "name": "Пляжный отдых", "level": "city" } ],
   "categories": [ { "code": "beach", "name": "Пляжи" } ],
   "amenities": [ { "code": "pool", "name": "Бассейн" } ] }
 // ответ
 { "draft": {
-    "constraints": { "month": 5, "nights": null, "adults": null, "children": 1, "budget_usd": 2000, "visa_free_only": true,
+    "constraints": { "month": 5, "nights": null, "adults": null, "children": 1, "budget_byn": 2000, "visa_free_only": true,
                      "max_flight_hours": null, "preferred_climate": "warm" },
     "weights": { "beach": 5, "family_friendly": 5, "trip_cost": 4 },
     "interests_text": "море, пляж, отдых с ребёнком",
     "interest_categories": ["beach", "family"],
     "hotel": { "weights": {}, "min_stars": null, "amenities": [] } },
-  "recognized": ["constraints.month", "constraints.children", "constraints.budget_usd", "constraints.visa_free_only", "weights.beach"],
+  "recognized": ["constraints.month", "constraints.children", "constraints.budget_byn", "constraints.visa_free_only", "weights.beach"],
   "notes": ["«в мае» → месяц 5"],
   "meta": { "mode": "llm", ... } }
 ```

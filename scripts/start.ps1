@@ -36,17 +36,12 @@ try {
 
     Start-PgCluster
 
-    # При смене редакции применяем её миграции (дипломная ветка добавляет таблицы поверх курсовой).
-    $appliedFile = Join-Path $Runtime 'edition.applied'
-    $applied = Get-Content $appliedFile -ErrorAction SilentlyContinue
-    if (-not $applied -or $applied.Trim() -ne $edition) {
-        Write-Step "Миграции базы данных для редакции $edition"
-        Push-Location (Join-Path $Root 'backend')
-        try {
-            if ((Invoke-Native (Get-VenvPython 'backend') @('-m', 'app.cli', 'migrate')) -ne 0) { throw 'Миграции не применены' }
-        } finally { Pop-Location }
-        Set-Content -Path $appliedFile -Value $edition -Encoding ASCII
-    }
+    # Миграции применяются при каждом запуске: новые ревизии (и смена редакции) подхватываются сами, повтор безопасен.
+    Write-Step "Миграции базы данных для редакции $edition"
+    Push-Location (Join-Path $Root 'backend')
+    try {
+        if ((Invoke-Native (Get-VenvPython 'backend') @('-m', 'app.cli', 'migrate')) -ne 0) { throw 'Миграции не применены' }
+    } finally { Pop-Location }
     Start-OllamaIfNeeded
     Start-PythonService 'ai-service' 'ai-service' ([int]$vars['AI_SERVICE_PORT']) "http://127.0.0.1:$($vars['AI_SERVICE_PORT'])/v1/health"
     Start-PythonService 'backend' 'backend' ([int]$vars['BACKEND_PORT']) "http://127.0.0.1:$($vars['BACKEND_PORT'])/api/health"

@@ -32,14 +32,14 @@ async def test_profile_crud_and_limit(client: httpx.AsyncClient, tourist: dict) 
         headers=tourist,
         json=profile_payload(
             name="Осень",
-            constraints={"month": 10, "budget_usd": None},
+            constraints={"month": 10, "budget_byn": None},
             interest_categories=["museum"],
             hotel={"weights": {"stars": 5}, "min_stars": None, "amenities": []},
         ),
     )
     assert updated.status_code == 200, updated.text
     body = updated.json()
-    assert body["name"] == "Осень" and body["constraints"]["month"] == 10 and body["constraints"]["budget_usd"] is None
+    assert body["name"] == "Осень" and body["constraints"]["month"] == 10 and body["constraints"]["budget_byn"] is None
     assert body["interest_categories"] == ["museum"] and body["hotel"]["weights"]["price_per_night"] == 0
 
     assert (await client.delete(f"/api/profiles/{profile['id']}", headers=tourist)).status_code == 204
@@ -61,7 +61,7 @@ async def test_profile_validation_messages(client: httpx.AsyncClient, tourist: d
             "nights": 0,
             "adults": 1,
             "children": 11,
-            "budget_usd": 50,
+            "budget_byn": 50,
             "max_flight_hours": 30,
             "preferred_climate": "arctic",
         },
@@ -75,7 +75,7 @@ async def test_profile_validation_messages(client: httpx.AsyncClient, tourist: d
     assert fields["constraints.month"] == "Значение должно быть не больше 12"
     assert fields["constraints.nights"] == "Значение должно быть не меньше 1"
     assert fields["constraints.children"] == "Значение должно быть не больше 10"
-    assert fields["constraints.budget_usd"] == "Значение должно быть не меньше 100"
+    assert fields["constraints.budget_byn"] == "Значение должно быть не меньше 300"
     assert fields["constraints.max_flight_hours"] == "Значение должно быть не больше 24"
     assert fields["constraints.preferred_climate"] == "Недопустимое значение"
     assert fields["weights.beach"] == "Значение должно быть не больше 5"
@@ -105,7 +105,7 @@ async def test_parse_text(client: httpx.AsyncClient, tourist: dict, fake_ai: Fak
     resp = await client.post(
         "/api/profiles/parse-text",
         headers=tourist,
-        json={"text": "Хочу в мае на море с ребёнком, до 2000 долларов, без визы"},
+        json={"text": "Хочу в мае на море с ребёнком, до 2000 рублей, без визы"},
     )
     assert resp.status_code == 200, resp.text
     body = resp.json()
@@ -117,7 +117,7 @@ async def test_parse_text(client: httpx.AsyncClient, tourist: dict, fake_ai: Fak
         "nights": 7,
         "adults": 2,
         "children": 1,
-        "budget_usd": 2000.0,
+        "budget_byn": 2000.0,
         "visa_free_only": True,
         "max_flight_hours": None,
         "preferred_climate": "warm",
@@ -166,11 +166,11 @@ async def test_parse_text_fallback_and_unavailable(
 
 def test_complete_draft_clips_values() -> None:
     draft, recognized, notes = complete_draft(
-        {"constraints": {"month": 12, "nights": 99, "adults": 0, "budget_usd": 10}, "weights": {"beach": 9}},
+        {"constraints": {"month": 12, "nights": 99, "adults": 0, "budget_byn": 10}, "weights": {"beach": 9}},
         date(2026, 10, 27),
     )
     assert draft.constraints.month == 12 and draft.constraints.nights == 7 and draft.constraints.adults == 2
-    assert draft.constraints.budget_usd is None and "Бюджет не указан" in notes
+    assert draft.constraints.budget_byn is None and "Бюджет не указан" in notes
     assert draft.city_weights()["beach"] == 3 and recognized == {"constraints.month"}
     draft, _, notes = complete_draft({}, date(2026, 12, 5))
     assert draft.constraints.month == 1 and notes[0].startswith("Месяц не указан — подставлен январь")

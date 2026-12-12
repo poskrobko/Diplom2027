@@ -55,7 +55,7 @@ async def test_models_match_diploma_migrations() -> None:
         heads = set((await conn.execute(text("SELECT version_num FROM alembic_version"))).scalars())
     await engine.dispose()
     assert changes == []
-    assert tables >= DIPLOMA_TABLES and heads == {"dp0002"}  # cw0001 — зависимость (depends_on), отдельно не хранится
+    assert tables >= DIPLOMA_TABLES and heads == {"dp0003"}  # cw0002 — зависимость (depends_on), отдельно не хранится
 
 
 async def test_check_constraints(session) -> None:

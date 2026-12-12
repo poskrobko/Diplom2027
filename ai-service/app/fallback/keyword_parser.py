@@ -129,17 +129,19 @@ _CHEAP_RE = re.compile(
 _MONEY_RE = re.compile(
     r"(?P<pre>\$|€)?\s*(?P<num>\d{1,3}(?:[  ]\d{3})+|\d+(?:[.,]\d+)?)\s*"
     r"(?P<mult>тысяч\w*|тыс\.?|тыщ\w*|к\b|k\b)?\s*"
-    r"(?P<cur>\$|€|долл\w*|бакс\w*|usd\b|у\.\s?е\.|евро\b|eur\b|€)?"
+    r"(?P<cur>руб\w*|br\b|byn\b|\ue000|\$|€|долл\w*|бакс\w*|usd\b|у\.\s?е\.|евро\b|eur\b|€)?"
 )
 _MONEY_WORDS_RE = re.compile(
     r"(?P<num>полторы|одна|две|три|четыре|пять|шесть|семь|восемь|девять|десять)?\s*"
-    r"(?P<mult>тысяч[аиу]?|тыщ[аиу]?)\s*(?P<cur>долл\w*|бакс\w*|\$|usd\b|евро\b|€)"
+    r"(?P<mult>тысяч[аиу]?|тыщ[аиу]?)\s*(?P<cur>руб\w*|br\b|byn\b|\ue000|долл\w*|бакс\w*|\$|usd\b|евро\b|€)"
 )
 _MONEY_WORD_VALUES = {
     None: 1, "одна": 1, "полторы": 1.5, "две": 2, "три": 3, "четыре": 4, "пять": 5,
     "шесть": 6, "семь": 7, "восемь": 8, "девять": 9, "десять": 10,
 }
-EUR_TO_USD = 1.1
+# Ориентировочные курсы для сумм в иностранной валюте (НБРБ на 05.11.2026).
+USD_TO_BYN = 2.98
+EUR_TO_BYN = 3.36
 
 
 @dataclass
@@ -299,8 +301,29 @@ def _parse_visa(t: str, notes: list[str]) -> bool | None:
     return None
 
 
+_RATES = {"$": USD_TO_BYN, "€": EUR_TO_BYN}
+
+
+def _foreign_currency(cur: str | None) -> str:
+    """«$» или «€» для суммы в иностранной валюте; пустая строка — белорусские рубли."""
+    if not cur:
+        return ""
+    if cur.startswith("евро") or cur in ("€", "eur"):
+        return "€"
+    if cur.startswith(("долл", "бакс", "у.")) or cur in ("$", "usd"):
+        return "$"
+    return ""
+
+
+def has_foreign_budget(t: str) -> bool:
+    """Есть ли в тексте сумма в иностранной валюте (её пересчитывают правила, а не модель)."""
+    return any(_foreign_currency(m.group("pre") or m.group("cur")) for m in _MONEY_RE.finditer(t)) or any(
+        _foreign_currency(m.group("cur")) for m in _MONEY_WORDS_RE.finditer(t)
+    )
+
+
 def _parse_budget(t: str, notes: list[str]) -> float | None:
-    candidates: list[tuple[float, str, bool]] = []
+    candidates: list[tuple[float, str, str]] = []
     for m in _MONEY_RE.finditer(t):
         pre, cur, mult = m.group("pre"), m.group("cur"), m.group("mult")
         # Без валюты сумма принимается только после слова «бюджет».
@@ -311,20 +334,19 @@ def _parse_budget(t: str, notes: list[str]) -> float | None:
         num = float(m.group("num").replace(" ", "").replace(" ", "").replace(",", "."))
         if mult:
             num *= 1000
-        eur = (pre == "€") or bool(cur and (cur.startswith("евро") or cur in ("€", "eur")))
-        if eur:
-            num *= EUR_TO_USD
-        candidates.append((num, m.group(0).strip(), eur))
+        foreign = _foreign_currency(pre or cur)
+        candidates.append((num * _RATES.get(foreign, 1), m.group(0).strip(), foreign))
     for m in _MONEY_WORDS_RE.finditer(t):
         num = _MONEY_WORD_VALUES.get(m.group("num"), 1) * 1000
-        eur = m.group("cur").startswith("евро") or m.group("cur") == "€"
-        candidates.append((num * (EUR_TO_USD if eur else 1), m.group(0).strip(), eur))
+        foreign = _foreign_currency(m.group("cur"))
+        candidates.append((num * _RATES.get(foreign, 1), m.group(0).strip(), foreign))
     if not candidates:
         return None
-    value, fragment, eur = max(candidates, key=lambda c: c[0])
-    note = f"«{fragment}» → бюджет до {round(value)} $"
-    if eur:
-        note += f" (пересчёт по ориентировочному курсу 1 € = {EUR_TO_USD} $)"
+    value, fragment, foreign = max(candidates, key=lambda c: c[0])
+    note = f"«{fragment}» → бюджет до {round(value)} руб."
+    if foreign:
+        rate = str(_RATES[foreign]).replace(".", ",")
+        note += f" (пересчёт по ориентировочному курсу 1 {foreign} = {rate} руб.)"
     notes.append(note)
     return round(value)
 
@@ -473,7 +495,7 @@ def parse_text(text: str, today: date | None = None) -> KeywordParseResult:
         "nights": nights,
         "adults": adults,
         "children": children,
-        "budget_usd": budget,
+        "budget_byn": budget,
         "visa_free_only": visa,
         "max_flight_hours": max_flight,
         "preferred_climate": climate,

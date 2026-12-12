@@ -25,10 +25,13 @@ export function formatNumber(value: number, maxFractionDigits = 1): string {
   return `${negative ? '−' : ''}${grouped}${frac ? ',' + frac : ''}`;
 }
 
-/** Деньги в USD: 1850 → «1 850 $». Округление до целых. */
+/** Знак белорусского рубля ещё не включён в Unicode: символ личной области, его рисует шрифт byn-sign. */
+export const BYN_SIGN = '\uE000';
+
+/** Деньги в белорусских рублях со знаком рубля после числа. Округление до целых. */
 export function formatMoney(value: number | null | undefined): string {
   if (value === null || value === undefined || !Number.isFinite(value)) return '—';
-  return `${formatNumber(Math.round(value), 0)}${NBSP}$`;
+  return `${formatNumber(Math.round(value), 0)}${NBSP}${BYN_SIGN}`;
 }
 
 export const MONTHS_NOMINATIVE = [

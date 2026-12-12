@@ -114,14 +114,14 @@ async def load_city_data(session: AsyncSession, profile: ProfileInput) -> list[C
                 visa_regime=city.country.visa_regime,
                 is_archived=city.is_archived or city.country.is_archived,
                 flight_hours=float(city.flight_hours),
-                flight_price_usd=float(city.flight_price_usd),
-                avg_daily_cost_usd=float(city.avg_daily_cost_usd),
+                flight_price_byn=float(city.flight_price_byn),
+                avg_daily_cost_byn=float(city.avg_daily_cost_byn),
                 avg_temp_c=None if climate is None else float(climate.avg_temp_c),
                 precipitation_mm=None if climate is None else float(climate.precipitation_mm),
                 sea_temp_c=None if climate is None or climate.sea_temp_c is None else float(climate.sea_temp_c),
                 expert_scores={s.criterion.code: float(s.value) for s in city.scores},
                 hotel_prices=[
-                    float(h.price_per_night_usd) for h in city.hotels if not h.is_archived and h.stars >= min_stars
+                    float(h.price_per_night_byn) for h in city.hotels if not h.is_archived and h.stars >= min_stars
                 ],
                 attractions=attractions,
             )

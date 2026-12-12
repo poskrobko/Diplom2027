@@ -216,7 +216,7 @@ def profile_payload(**overrides) -> dict:
             "nights": 7,
             "adults": 2,
             "children": 1,
-            "budget_usd": 4000,
+            "budget_byn": 4000,
             "visa_free_only": True,
             "max_flight_hours": 5,
             "preferred_climate": "warm",

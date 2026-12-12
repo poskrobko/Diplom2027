@@ -65,7 +65,7 @@ def _fmt(key: str, value: Any) -> str:
         return "да" if value else "нет"
     if key == "month":
         return MONTHS_NOMINATIVE[int(value) - 1]
-    if key == "budget_usd":
+    if key == "budget_byn":
         return fmt_money(value)
     if isinstance(value, float):
         return fmt_number(value)
@@ -77,7 +77,7 @@ CONSTRAINT_LABELS = {
     "nights": "ночей",
     "adults": "взрослых",
     "children": "детей",
-    "budget_usd": "бюджет",
+    "budget_byn": "бюджет",
     "visa_free_only": "только без визы",
     "max_flight_hours": "макс. перелёт, ч",
     "preferred_climate": "климат",

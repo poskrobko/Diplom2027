@@ -13,8 +13,8 @@ CITY = {
     "latitude": 38.42,
     "longitude": 27.14,
     "description": "Город на Эгейском море.",
-    "avg_daily_cost_usd": 50,
-    "flight_price_usd": 450,
+    "avg_daily_cost_byn": 50,
+    "flight_price_byn": 450,
     "flight_hours": 4,
 }
 
@@ -144,7 +144,7 @@ async def test_kb_hotels_and_attractions(
             "name": "Новый отель",
             "stars": 4,
             "rating": 8.8,
-            "price_per_night_usd": 95,
+            "price_per_night_byn": 95,
             "distance_center_km": 1.2,
             "amenity_codes": ["wifi", "pool"],
         },
@@ -159,7 +159,7 @@ async def test_kb_hotels_and_attractions(
             "name": "Ещё",
             "stars": 4,
             "rating": 8,
-            "price_per_night_usd": 95,
+            "price_per_night_byn": 95,
             "distance_center_km": 1,
             "amenity_codes": ["helipad"],
         },

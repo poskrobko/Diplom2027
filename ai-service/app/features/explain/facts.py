@@ -24,9 +24,13 @@ def method_name(req: ExplainRequest) -> str:
     return req.method_name or METHOD_NAMES.get(req.method, req.method)
 
 
+BYN_SIGN = "\ue000"
+
+
 def _factor(f: ExplainFactor) -> str:
     if f.display:
-        return f"{f.name} ({f.display})"
+        # Символ знака рубля модели неизвестен (его рисует шрифт клиента), в фактах — словами.
+        return f"{f.name} ({f.display.replace(BYN_SIGN, 'руб.')})"
     if f.value is not None:
         return f"{f.name} ({num(f.value)})"
     return f.name
@@ -48,8 +52,8 @@ def facts_text(req: ExplainRequest) -> str:
         prof.append(f"взрослых — {p.adults}")
     if p.children:
         prof.append(f"детей — {p.children}")
-    if p.budget_usd:
-        prof.append(f"бюджет — до {num(p.budget_usd)} долларов")
+    if p.budget_byn:
+        prof.append(f"бюджет — до {num(p.budget_byn)} белорусских рублей")
     if p.visa_free_only:
         prof.append("только страны без визы")
     if p.max_flight_hours:

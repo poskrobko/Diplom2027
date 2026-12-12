@@ -55,7 +55,7 @@ export function HotelCard({ hotel, extra, footer, highlightAmenities, className 
           <Group gap={4}>
             <IconMoon size={16} color="var(--c-ink-muted)" />
             <Text fz="sm" fw={700}>
-              {formatMoney(hotel.price_per_night_usd)}
+              {formatMoney(hotel.price_per_night_byn)}
             </Text>
             <Text fz="sm" c="dimmed">
               за ночь (номер)

@@ -32,7 +32,7 @@ entity preference_profiles {
   * nights : smallint 1–30
   * adults : smallint 1–10
   * children : smallint 0–10
-  budget_usd : numeric(10,2) 100–100000
+  budget_byn : numeric(10,2) 300–300000
   * visa_free_only : boolean
   max_flight_hours : numeric(4,1) 1–24
   preferred_climate : text {hot, warm, mild, cool}

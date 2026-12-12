@@ -16,14 +16,14 @@ describe('профиль', () => {
     const next = applyDraft(
       current,
       {
-        constraints: { month: 5, nights: 3, budget_usd: 1500 },
+        constraints: { month: 5, nights: 3, budget_byn: 1500 },
         weights: { beach: 5, culture: 1 },
         interest_categories: ['beach'],
       },
-      ['constraints.month', 'constraints.budget_usd', 'weights.beach', 'interest_categories'],
+      ['constraints.month', 'constraints.budget_byn', 'weights.beach', 'interest_categories'],
     );
     expect(next.constraints.month).toBe(5);
-    expect(next.constraints.budget_usd).toBe(1500);
+    expect(next.constraints.budget_byn).toBe(1500);
     expect(next.constraints.nights).toBe(10); // не распознано — осталось
     expect(next.weights.beach).toBe(5);
     expect(next.weights.culture).toBe(3);

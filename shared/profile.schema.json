@@ -126,11 +126,11 @@
           "title": "Детей",
           "type": "integer"
         },
-        "budget_usd": {
+        "budget_byn": {
           "anyOf": [
             {
-              "maximum": 100000,
-              "minimum": 100,
+              "maximum": 300000,
+              "minimum": 300,
               "type": "number"
             },
             {
@@ -138,7 +138,7 @@
             }
           ],
           "default": null,
-          "title": "Бюджет на всю группу, USD"
+          "title": "Бюджет на всю группу, BYN"
         },
         "visa_free_only": {
           "default": false,
@@ -243,7 +243,7 @@
       "properties": {
         "price_per_night": {
           "default": 0,
-          "description": "Стоимость номера за ночь, USD",
+          "description": "Стоимость номера за ночь, ",
           "maximum": 5,
           "minimum": 0,
           "title": "Цена за ночь",

@@ -1,8 +1,11 @@
 @startuml 2-6-varianty-ispolzovaniya
-' Диаграмма вариантов использования — курсовая редакция «ТурПодбор»
+' Диаграмма вариантов использования «ТурПодбор»: компактная раскладка под лист А4
 !include ../../common/style.iuml
+skinparam nodesep 9
+skinparam ranksep 34
+skinparam defaultFontSize 15
+skinparam packageFontSize 15
 left to right direction
-
 
 actor "Пользователь" as U
 actor "Гость" as G
@@ -17,37 +20,37 @@ A -up-|> E
 
 rectangle "Программное средство «ТурПодбор»" {
   package "Каталог и доступ" {
-    usecase "UC-01\nПросматривать каталог\nстран, городов, отелей\nи достопримечательностей" as UC01
-    usecase "UC-02\nЗарегистрироваться" as UC02
-    usecase "UC-03\nВойти в систему" as UC03
+    usecase "UC-01 Просматривать\nкаталог" as UC01
+    usecase "UC-02 Зарегистрироваться" as UC02
+    usecase "UC-03 Войти в систему" as UC03
   }
   package "Предпочтения и подбор" {
-    usecase "UC-04\nЗаполнить анкету\nпредпочтений" as UC04
-    usecase "UC-05\nОписать поездку\nсвоими словами" as UC05
+    usecase "UC-04 Заполнить анкету\nпредпочтений" as UC04
+    usecase "UC-05 Описать поездку\nсвоими словами" as UC05
     usecase "Разобрать текст\nязыковой моделью" as INC_PARSE
-    usecase "UC-06\nПодобрать направления" as UC06
+    usecase "UC-06 Подобрать\nнаправления" as UC06
     usecase "Отфильтровать\nпо ограничениям" as INC_FILTER
-    usecase "Ранжировать\nметодом TOPSIS" as INC_TOPSIS
     usecase "Оценить соответствие\nинтересам" as INC_MATCH
-    usecase "UC-07\nИзучить результаты\nи обоснование" as UC07
-    usecase "UC-08\nПодобрать отель\nи достопримечательности" as UC08
-    usecase "UC-09\nСохранить подборку" as UC09
-    usecase "UC-10\nПросматривать\nи удалять подборки" as UC10
-    usecase "UC-11\nПросматривать\nисторию подборов" as UC11
+    usecase "Ранжировать\nметодом TOPSIS" as INC_TOPSIS
+    usecase "UC-07 Изучить результаты\nи обоснование" as UC07
+    usecase "UC-08 Подобрать отель\nи достопримечательности" as UC08
+    usecase "UC-09 Сохранить\nподборку" as UC09
+    usecase "UC-10 Просматривать\nи удалять подборки" as UC10
+    usecase "UC-11 Просматривать\nисторию подборов" as UC11
   }
   package "База знаний" {
-    usecase "UC-12\nВести страны" as UC12
-    usecase "UC-13\nВести города, климат\nи экспертные оценки" as UC13
-    usecase "UC-14\nВести отели" as UC14
-    usecase "UC-15\nВести достопримечательности" as UC15
-    usecase "UC-16\nПересчитать векторы\nдостопримечательностей" as UC16
+    usecase "UC-12 Вести страны" as UC12
+    usecase "UC-13 Вести города, климат\nи экспертные оценки" as UC13
+    usecase "UC-14 Вести отели" as UC14
+    usecase "UC-15 Вести\nдостопримечательности" as UC15
+    usecase "UC-16 Пересчитать векторы\nдостопримечательностей" as UC16
   }
   package "Администрирование" {
-    usecase "UC-17\nУправлять пользователями\nи ролями" as UC17
-    usecase "UC-18\nУправлять критериями" as UC18
-    usecase "UC-19\nПросматривать журнал\nвызовов ИИ" as UC19
-    usecase "UC-20\nСоздавать резервные\nкопии" as UC20
-    usecase "UC-21\nПросматривать\nсостояние системы" as UC21
+    usecase "UC-17 Управлять\nпользователями и ролями" as UC17
+    usecase "UC-18 Управлять\nкритериями" as UC18
+    usecase "UC-19 Просматривать\nжурнал вызовов ИИ" as UC19
+    usecase "UC-20 Создавать\nрезервные копии" as UC20
+    usecase "UC-21 Просматривать\nсостояние системы" as UC21
   }
 }
 
@@ -72,7 +75,7 @@ A --> UC20
 A --> UC21
 
 UC04 <.. UC05 : <<extend>>
-UC05 ..> INC_PARSE : <<include>>
+UC05 .right.> INC_PARSE : <<include>>
 UC06 ..> INC_FILTER : <<include>>
 UC06 ..> INC_MATCH : <<include>>
 UC06 ..> INC_TOPSIS : <<include>>

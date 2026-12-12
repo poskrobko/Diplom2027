@@ -13,7 +13,7 @@ export function AttractionMeta({ a }: { a: Attraction }) {
       </Group>
       <Group gap={4}>
         <IconTicket size={16} color="var(--c-ink-muted)" />
-        <Text fz="sm">{a.price_usd > 0 ? formatMoney(a.price_usd) : 'Бесплатно'}</Text>
+        <Text fz="sm">{a.price_byn > 0 ? formatMoney(a.price_byn) : 'Бесплатно'}</Text>
       </Group>
       <Group gap={4}>
         <IconFlame size={16} color="var(--c-ink-muted)" />

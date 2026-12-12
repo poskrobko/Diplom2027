@@ -25,12 +25,12 @@ const schema = z.object({
   latitude: z.number().min(-90).max(90).nullable(),
   longitude: z.number().min(-180).max(180).nullable(),
   visit_duration_min: n('Укажите длительность').int().positive('Больше 0'),
-  price_usd: n('Укажите цену (0 — бесплатно)').min(0, 'Не меньше 0'),
+  price_byn: n('Укажите цену (0 — бесплатно)').min(0, 'Не меньше 0'),
   popularity: n('Укажите популярность').int().min(1, 'От 1 до 10').max(10, 'От 1 до 10'),
   opening_hours: z.string().max(255).nullable(),
 });
 type FormValues = z.infer<typeof schema>;
-type NumKey = 'latitude' | 'longitude' | 'visit_duration_min' | 'price_usd' | 'popularity';
+type NumKey = 'latitude' | 'longitude' | 'visit_duration_min' | 'price_byn' | 'popularity';
 
 function AttractionForm({ item, onClose }: { item: Attraction | null; onClose: () => void }) {
   const save = useSaveAttraction();
@@ -45,11 +45,11 @@ function AttractionForm({ item, onClose }: { item: Attraction | null; onClose: (
           latitude: item.latitude,
           longitude: item.longitude,
           visit_duration_min: item.visit_duration_min,
-          price_usd: item.price_usd,
+          price_byn: item.price_byn,
           popularity: item.popularity,
           opening_hours: item.opening_hours,
         }
-      : { name: '', description: '', latitude: null, longitude: null, price_usd: 0, popularity: 5, visit_duration_min: 60, opening_hours: null },
+      : { name: '', description: '', latitude: null, longitude: null, price_byn: 0, popularity: 5, visit_duration_min: 60, opening_hours: null },
   });
   const [watchName, watchCity] = useWatch({ control: form.control, name: ['name', 'city_id'] });
   const onSubmit = form.handleSubmit(async (values) => {
@@ -120,7 +120,7 @@ function AttractionForm({ item, onClose }: { item: Attraction | null; onClose: (
         />
         <SimpleGrid cols={{ base: 1, sm: 3 }}>
           {numberField('visit_duration_min', 'Длительность, мин', { min: 1, allowDecimal: false, step: 15 })}
-          {numberField('price_usd', 'Билет, $', { min: 0, decimalScale: 2 })}
+          {numberField('price_byn', 'Билет, \uE000', { min: 0, decimalScale: 2 })}
           {numberField('popularity', 'Популярность (1–10)', { min: 1, max: 10, allowDecimal: false })}
           {numberField('latitude', 'Широта', { decimalScale: 6 }, false)}
           {numberField('longitude', 'Долгота', { decimalScale: 6 }, false)}
@@ -231,7 +231,7 @@ export function AttractionsTab() {
                       </Badge>
                     </Table.Td>
                     <Table.Td ta="right">{formatDuration(a.visit_duration_min)}</Table.Td>
-                    <Table.Td ta="right">{a.price_usd > 0 ? formatMoney(a.price_usd) : 'Бесплатно'}</Table.Td>
+                    <Table.Td ta="right">{a.price_byn > 0 ? formatMoney(a.price_byn) : 'Бесплатно'}</Table.Td>
                     <Table.Td ta="right">{a.popularity}/10</Table.Td>
                     <Table.Td>
                       <StatusBadge archived={a.is_archived} />

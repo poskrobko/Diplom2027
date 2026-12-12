@@ -16,7 +16,7 @@ repeat :Взять следующий город;
   4 flight — flight_hours > max_flight_hours
   5 country_excluded — страна исключена туристом
   6 no_hotel — нет отелей нужной звёздности
-  7 budget — оценочная trip_cost > budget_usd;
+  7 budget — оценочная trip_cost > budget_byn;
   if (Нарушено ограничение?) then (да)
     if (Причина archived?) then (да)
       :Не показывать город;

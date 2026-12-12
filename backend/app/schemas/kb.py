@@ -28,8 +28,8 @@ class CityInput(_Input):
     latitude: float = Field(ge=-90, le=90)
     longitude: float = Field(ge=-180, le=180)
     description: str = Field("", max_length=5000)
-    avg_daily_cost_usd: float = Field(gt=0, le=100000)
-    flight_price_usd: float = Field(ge=0, le=100000)
+    avg_daily_cost_byn: float = Field(gt=0, le=100000)
+    flight_price_byn: float = Field(ge=0, le=100000)
     flight_hours: float = Field(gt=0, le=99)
 
 
@@ -50,7 +50,7 @@ class HotelInput(_Input):
     name: str = Field(min_length=1, max_length=200)
     stars: int = Field(ge=1, le=5)
     rating: float = Field(ge=0, le=10)
-    price_per_night_usd: float = Field(gt=0, le=100000)
+    price_per_night_byn: float = Field(gt=0, le=100000)
     distance_center_km: float = Field(ge=0, le=999)
     latitude: float | None = Field(None, ge=-90, le=90)
     longitude: float | None = Field(None, ge=-180, le=180)
@@ -68,7 +68,7 @@ class AttractionInput(_Input):
     latitude: float | None = Field(None, ge=-90, le=90)
     longitude: float | None = Field(None, ge=-180, le=180)
     visit_duration_min: int = Field(ge=1, le=1440)
-    price_usd: float = Field(0, ge=0, le=100000)
+    price_byn: float = Field(0, ge=0, le=100000)
     popularity: int = Field(5, ge=1, le=10)
     opening_hours: str | None = Field(None, max_length=500)
 

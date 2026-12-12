@@ -33,12 +33,12 @@ async function api(method, url, token, body) {
 
 const PROFILES = [
   { name: 'Летний отпуск', source: 'form',
-    constraints: { month: 6, nights: 7, adults: 2, children: 0, budget_usd: 4000, visa_free_only: false, max_flight_hours: 8, preferred_climate: 'warm', excluded_country_ids: [] },
+    constraints: { month: 6, nights: 7, adults: 2, children: 0, budget_byn: 12000, visa_free_only: false, max_flight_hours: 8, preferred_climate: 'warm', excluded_country_ids: [] },
     weights: { trip_cost: 4, climate_comfort: 4, beach: 4, culture: 5, nature: 2, gastronomy: 4, nightlife: 1, safety: 4, family_friendly: 0, interests_match: 4, flight_time: 2 },
     interests_text: 'старинная архитектура, музеи, вкусная местная кухня и тёплое море', interest_categories: ['history', 'museum', 'food', 'beach'],
     hotel: { weights: { price_per_night: 4, stars: 3, rating: 5, distance_center: 3, amenities_match: 3 }, min_stars: 3, amenities: ['wifi', 'breakfast'] } },
   { name: 'Осенние выходные с семьёй', source: 'form',
-    constraints: { month: 10, nights: 4, adults: 2, children: 1, budget_usd: 2500, visa_free_only: true, max_flight_hours: 4, preferred_climate: 'mild', excluded_country_ids: [] },
+    constraints: { month: 10, nights: 4, adults: 2, children: 1, budget_byn: 7500, visa_free_only: true, max_flight_hours: 4, preferred_climate: 'mild', excluded_country_ids: [] },
     weights: { trip_cost: 5, climate_comfort: 3, beach: 1, culture: 3, nature: 4, gastronomy: 3, nightlife: 0, safety: 5, family_friendly: 5, interests_match: 3, flight_time: 4 },
     interests_text: 'парки, зоопарки, природа и спокойные прогулки', interest_categories: ['nature', 'family'],
     hotel: { weights: { price_per_night: 5, stars: 2, rating: 4, distance_center: 3, amenities_match: 4 }, min_stars: 3, amenities: ['family_rooms', 'breakfast'] } },

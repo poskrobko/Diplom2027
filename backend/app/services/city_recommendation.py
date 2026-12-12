@@ -66,7 +66,7 @@ async def _load_city(session: AsyncSession, city_id: int) -> City:
 def hotel_value(code: str, hotel: Hotel, desired_amenities: list[str]) -> float:
     """Значение критерия уровня 2 (01-domain.md §4)."""
     if code == "price_per_night":
-        return float(hotel.price_per_night_usd)
+        return float(hotel.price_per_night_byn)
     if code == "stars":
         return float(hotel.stars)
     if code == "rating":
@@ -83,12 +83,12 @@ def city_trip_cost(city: City, profile: ProfileInput, hotel_price: float | None 
     c = profile.constraints
     if hotel_price is None:
         min_stars = profile.hotel.min_stars or 1
-        prices = [float(h.price_per_night_usd) for h in city.hotels if not h.is_archived and h.stars >= min_stars]
+        prices = [float(h.price_per_night_byn) for h in city.hotels if not h.is_archived and h.stars >= min_stars]
         if not prices:
-            prices = [float(h.price_per_night_usd) for h in city.hotels if not h.is_archived] or [0.0]
+            prices = [float(h.price_per_night_byn) for h in city.hotels if not h.is_archived] or [0.0]
         hotel_price = median_price(prices)
     return trip_cost(
-        float(city.flight_price_usd), float(city.avg_daily_cost_usd), hotel_price, c.adults, c.children, c.nights
+        float(city.flight_price_byn), float(city.avg_daily_cost_byn), hotel_price, c.adults, c.children, c.nights
     )
 
 

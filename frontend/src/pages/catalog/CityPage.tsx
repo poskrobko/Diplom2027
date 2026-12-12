@@ -82,8 +82,8 @@ export function CityPage() {
 
       <SimpleGrid cols={{ base: 1, xs: 2, md: 4 }} spacing="md" mb="xl">
         <Fact icon={IconPlaneDeparture} label="Перелёт из Минска" value={formatHours(c.flight_hours)} />
-        <Fact icon={IconTicket} label="Билет туда-обратно" value={`от ${formatMoney(c.flight_price_usd)}`} />
-        <Fact icon={IconWallet} label="Расходы в день на взрослого" value={formatMoney(c.avg_daily_cost_usd)} />
+        <Fact icon={IconTicket} label="Билет туда-обратно" value={`от ${formatMoney(c.flight_price_byn)}`} />
+        <Fact icon={IconWallet} label="Расходы в день на взрослого" value={formatMoney(c.avg_daily_cost_byn)} />
         <Fact icon={IconMapPin} label="Координаты" value={`${formatNumber(c.latitude, 2)}, ${formatNumber(c.longitude, 2)}`} />
       </SimpleGrid>
 

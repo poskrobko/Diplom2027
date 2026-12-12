@@ -10,7 +10,7 @@ from tests.diploma.conftest import table_counts
 from tests.fake_ai import FakeAIService
 
 HOTELS_CSV = (
-    "country_iso;city;name;stars;rating;price_per_night_usd;distance_center_km;latitude;longitude;description;amenities\n"
+    "country_iso;city;name;stars;rating;price_per_night_byn;distance_center_km;latitude;longitude;description;amenities\n"
     "TR;Анталья;Новый отель;4;8,7;110;1,5;36,88;30,70;Описание;wifi|pool\n"
     "TR;Анталья;Плохой отель;7;8;100;1;;;;\n"
     "TR;Атлантида;Отель-призрак;3;7;50;1;;;;\n"
@@ -93,7 +93,7 @@ async def test_json_seed_format_and_direct_import(
             "latitude": 36.884,
             "longitude": 30.704,
             "visit_duration_min": 60,
-            "price_usd": 5,
+            "price_byn": 5,
             "popularity": 6,
             "opening_hours": "Tu-Su 09:00-18:00",
         },
@@ -136,8 +136,8 @@ async def test_json_seed_format_and_direct_import(
             "name": "Сиде",
             "latitude": 36.77,
             "longitude": 31.39,
-            "avg_daily_cost_usd": 40,
-            "flight_price_usd": 400,
+            "avg_daily_cost_byn": 40,
+            "flight_price_byn": 400,
             "flight_hours": 3.7,
             "scores": {"beach": 9, "culture": 6, "magic": 3},
         },
@@ -146,8 +146,8 @@ async def test_json_seed_format_and_direct_import(
             "name": "Нигде",
             "latitude": 0,
             "longitude": 0,
-            "avg_daily_cost_usd": 40,
-            "flight_price_usd": 400,
+            "avg_daily_cost_byn": 40,
+            "flight_price_byn": 400,
             "flight_hours": 3,
         },
     ]

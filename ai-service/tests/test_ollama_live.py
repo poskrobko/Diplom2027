@@ -53,11 +53,11 @@ def test_match_items_live(live) -> None:
 def test_parse_profile_live(live) -> None:
     r = live.post(
         "/v1/profile/parse",
-        json={"text": "Хочу в мае на море с ребёнком, до 2000 долларов, без визы", "today": "2026-10-27"},
+        json={"text": "Хочу в мае на море с ребёнком, до 2000 рублей, без визы", "today": "2026-10-27"},
         headers=H,
     )
     body = r.json()
     assert body["meta"]["mode"] == "llm", body["meta"]
     c = body["draft"]["constraints"]
-    assert c["month"] == 5 and c["children"] == 1 and c["budget_usd"] == 2000 and c["visa_free_only"] is True
+    assert c["month"] == 5 and c["children"] == 1 and c["budget_byn"] == 2000 and c["visa_free_only"] is True
     assert "beach" in body["draft"]["interest_categories"]

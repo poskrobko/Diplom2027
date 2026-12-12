@@ -16,8 +16,8 @@ TODAY = date(2026, 10, 27)
 #  "categories" — обязательные категории)
 CASES: list[tuple[str, dict]] = [
     (
-        "Хочу в мае на море с ребёнком, до 2000 долларов, без визы",
-        {"month": 5, "children": 1, "budget_usd": 2000, "visa_free_only": True,
+        "Хочу в мае на море с ребёнком, до 2000 рублей, без визы",
+        {"month": 5, "children": 1, "budget_byn": 2000, "visa_free_only": True,
          "weights": {"beach": 5, "family_friendly": 5}, "categories": ["beach", "family"]},
     ),
     ("Поедем в январе", {"month": 1}),
@@ -32,11 +32,15 @@ CASES: list[tuple[str, dict]] = [
     ("На 5 ночей в декабре, хочется жары", {"nights": 5, "month": 12, "preferred_climate": "hot"}),
     ("Куда-нибудь, где прохладно, природа и горы",
      {"preferred_climate": "cool", "categories": ["nature"], "weights": {"nature": 5}}),
-    ("Тепло, пляж, до $1500", {"preferred_climate": "warm", "budget_usd": 1500, "categories": ["beach"]}),
-    ("Бюджет 1200 usd, недорого", {"budget_usd": 1200, "weights": {"trip_cost": 5}}),
-    ("до 3 тысяч долларов на всех", {"budget_usd": 3000}),
-    ("полторы тысячи долларов максимум", {"budget_usd": 1500}),
-    ("до 1000 евро", {"budget_usd": 1100}),
+    ("Тепло, пляж, до $1500", {"preferred_climate": "warm", "budget_byn": 4470, "categories": ["beach"]}),
+    ("Бюджет 1200 usd, недорого", {"budget_byn": 3576, "weights": {"trip_cost": 5}}),
+    ("до 3 тысяч долларов на всех", {"budget_byn": 8940}),
+    ("до 3 тысяч рублей на всех", {"budget_byn": 3000}),
+    ("бюджет 7500 Br", {"budget_byn": 7500}),
+    (f"бюджет 7500 {chr(0xE000)}", {"budget_byn": 7500}),
+    ("три тысячи byn", {"budget_byn": 3000}),
+    ("полторы тысячи долларов максимум", {"budget_byn": 4470}),
+    ("до 1000 евро", {"budget_byn": 3360}),
     ("Без тусовок, спокойный отдых", {"weights": {"nightlife": 0, "safety": 5}}),
     ("Не жарко, вкусная еда и вино", {"preferred_climate": "mild", "categories": ["food"]}),
     ("Отель не ниже 4 звёзд с бассейном и завтраком",
@@ -66,7 +70,7 @@ def test_keyword_parser(text: str, expected: dict) -> None:
 
 def test_parser_does_not_invent_values() -> None:
     raw = parse_text("Хочу куда-нибудь отдохнуть", TODAY).raw
-    for key in ("month", "nights", "adults", "children", "budget_usd", "visa_free_only",
+    for key in ("month", "nights", "adults", "children", "budget_byn", "visa_free_only",
                 "max_flight_hours", "preferred_climate", "min_stars"):
         assert raw[key] is None, key
     assert raw["interest_categories"] == [] and raw["amenities"] == []
@@ -84,7 +88,7 @@ def test_notes_contain_fragments() -> None:
 
 def test_numbers_not_confused_with_budget() -> None:
     raw = parse_text("На 10 дней, отель 4 звезды", TODAY).raw
-    assert raw["budget_usd"] is None
+    assert raw["budget_byn"] is None
     assert raw["nights"] == 10 and raw["min_stars"] == 4
 
 

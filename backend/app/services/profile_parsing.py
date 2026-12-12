@@ -76,7 +76,7 @@ def complete_draft(raw: dict[str, Any], today: date) -> tuple[ProfileInput, set[
         recognized.add("constraints.month")
     climate = cons.get("preferred_climate") if cons.get("preferred_climate") in CLIMATES else None
     visa = cons.get("visa_free_only") if isinstance(cons.get("visa_free_only"), bool) else None
-    budget = _float_in(cons.get("budget_usd"), 100, 100000)
+    budget = _float_in(cons.get("budget_byn"), 300, 300000)
     if budget is None:
         notes.append("Бюджет не указан")
     constraints = {
@@ -84,7 +84,7 @@ def complete_draft(raw: dict[str, Any], today: date) -> tuple[ProfileInput, set[
         "nights": take("nights", _int_in(cons.get("nights"), 1, 30), defaults["nights"]),
         "adults": take("adults", _int_in(cons.get("adults"), 1, 10), defaults["adults"]),
         "children": take("children", _int_in(cons.get("children"), 0, 10), defaults["children"]),
-        "budget_usd": take("budget_usd", budget, None),
+        "budget_byn": take("budget_byn", budget, None),
         "visa_free_only": take("visa_free_only", visa, False),
         "max_flight_hours": take("max_flight_hours", _float_in(cons.get("max_flight_hours"), 1, 24), None),
         "preferred_climate": take("preferred_climate", climate, None),

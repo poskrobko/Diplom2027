@@ -78,7 +78,7 @@ export function CitiesTab() {
                     <Table.Td fw={700}>{c.name}</Table.Td>
                     <Table.Td>{c.country.name}</Table.Td>
                     <Table.Td ta="right">{formatHours(c.flight_hours)}</Table.Td>
-                    <Table.Td ta="right">{formatMoney(c.avg_daily_cost_usd)}</Table.Td>
+                    <Table.Td ta="right">{formatMoney(c.avg_daily_cost_byn)}</Table.Td>
                     <Table.Td>
                       <StatusBadge archived={c.is_archived} />
                     </Table.Td>

@@ -7,7 +7,7 @@
   "latitude": null,
   "longitude": null,
   "visit_duration_min": 90,
-  "price_usd": 0,
+  "price_byn": 0,
   "popularity": 9,
   "opening_hours": null
  },
@@ -19,7 +19,7 @@
   "latitude": null,
   "longitude": null,
   "visit_duration_min": 240,
-  "price_usd": 30,
+  "price_byn": 30,
   "popularity": 8,
   "opening_hours": null
  },
@@ -31,7 +31,7 @@
   "latitude": null,
   "longitude": null,
   "visit_duration_min": 30,
-  "price_usd": 0,
+  "price_byn": 0,
   "popularity": 7,
   "opening_hours": null
  },
@@ -43,7 +43,7 @@
   "latitude": null,
   "longitude": null,
   "visit_duration_min": 90,
-  "price_usd": 0,
+  "price_byn": 0,
   "popularity": 10,
   "opening_hours": null
  },
@@ -55,7 +55,7 @@
   "latitude": null,
   "longitude": null,
   "visit_duration_min": 120,
-  "price_usd": 0,
+  "price_byn": 0,
   "popularity": 9,
   "opening_hours": null
  },
@@ -67,7 +67,7 @@
   "latitude": null,
   "longitude": null,
   "visit_duration_min": 180,
-  "price_usd": 25,
+  "price_byn": 25,
   "popularity": 9,
   "opening_hours": null
  },
@@ -79,7 +79,7 @@
   "latitude": null,
   "longitude": null,
   "visit_duration_min": 120,
-  "price_usd": 30,
+  "price_byn": 30,
   "popularity": 10,
   "opening_hours": null
  },
@@ -91,7 +91,7 @@
   "latitude": null,
   "longitude": null,
   "visit_duration_min": 90,
-  "price_usd": 0,
+  "price_byn": 0,
   "popularity": 8,
   "opening_hours": null
  },
@@ -103,7 +103,7 @@
   "latitude": null,
   "longitude": null,
   "visit_duration_min": 60,
-  "price_usd": 0,
+  "price_byn": 0,
   "popularity": 8,
   "opening_hours": null
  },
@@ -115,7 +115,7 @@
   "latitude": null,
   "longitude": null,
   "visit_duration_min": 180,
-  "price_usd": 20,
+  "price_byn": 20,
   "popularity": 10,
   "opening_hours": null
  },
@@ -127,7 +127,7 @@
   "latitude": null,
   "longitude": null,
   "visit_duration_min": 40,
-  "price_usd": 0,
+  "price_byn": 0,
   "popularity": 9,
   "opening_hours": null
  },
@@ -139,7 +139,7 @@
   "latitude": null,
   "longitude": null,
   "visit_duration_min": 90,
-  "price_usd": 15,
+  "price_byn": 15,
   "popularity": 7,
   "opening_hours": null
  },
@@ -151,7 +151,7 @@
   "latitude": null,
   "longitude": null,
   "visit_duration_min": 90,
-  "price_usd": 0,
+  "price_byn": 0,
   "popularity": 9,
   "opening_hours": null
  },
@@ -163,7 +163,7 @@
   "latitude": null,
   "longitude": null,
   "visit_duration_min": 180,
-  "price_usd": 5,
+  "price_byn": 5,
   "popularity": 8,
   "opening_hours": null
  },
@@ -175,7 +175,7 @@
   "latitude": null,
   "longitude": null,
   "visit_duration_min": 90,
-  "price_usd": 0,
+  "price_byn": 0,
   "popularity": 7,
   "opening_hours": null
  }

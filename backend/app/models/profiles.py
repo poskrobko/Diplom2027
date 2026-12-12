@@ -26,7 +26,7 @@ class PreferenceProfile(Base):
         CheckConstraint("nights BETWEEN 1 AND 30", name="nights_range"),
         CheckConstraint("adults BETWEEN 1 AND 10", name="adults_range"),
         CheckConstraint("children BETWEEN 0 AND 10", name="children_range"),
-        CheckConstraint("budget_usd IS NULL OR budget_usd BETWEEN 100 AND 100000", name="budget_range"),
+        CheckConstraint("budget_byn IS NULL OR budget_byn BETWEEN 300 AND 300000", name="budget_range"),
         CheckConstraint("max_flight_hours IS NULL OR max_flight_hours BETWEEN 1 AND 24", name="max_flight_hours_range"),
         CheckConstraint(
             "preferred_climate IS NULL OR preferred_climate IN ('hot', 'warm', 'mild', 'cool')",
@@ -43,7 +43,7 @@ class PreferenceProfile(Base):
     nights: Mapped[int] = mapped_column(SmallInteger)
     adults: Mapped[int] = mapped_column(SmallInteger)
     children: Mapped[int] = mapped_column(SmallInteger, server_default=text("0"), default=0)
-    budget_usd: Mapped[Decimal | None] = mapped_column(Numeric(10, 2))
+    budget_byn: Mapped[Decimal | None] = mapped_column(Numeric(10, 2))
     visa_free_only: Mapped[bool] = mapped_column(Boolean, server_default=text("false"), default=False)
     max_flight_hours: Mapped[Decimal | None] = mapped_column(Numeric(4, 1))
     preferred_climate: Mapped[str | None] = mapped_column(Text)
